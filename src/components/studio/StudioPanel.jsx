@@ -1,6 +1,7 @@
 "use client";
 import RotaryKnob from "./RotaryKnob";
 import EqualizerSwitch from "./EqualizerSwitch";
+import LyricsStyleSelector from "./LyricsStyleSelector";
 import {
     Settings2,
     Volume2,
@@ -86,34 +87,7 @@ export default function StudioPanel() {
 
 
             {/* Lyrics Style Selector */}
-            <section className="lyrics-style-section">
-
-                <div className="lyrics-style-heading">
-                    <span>LYRICS STYLE</span>
-                    <span>01 / 05</span>
-                </div>
-
-                <div className="lyrics-style-selector">
-
-                    <button aria-label="Previous lyrics style">
-                        <ChevronLeft size={23} />
-                    </button>
-
-                    <div className="lyrics-style-preview">
-                        <span>CINEMATIC FLOW</span>
-                    </div>
-
-                    <button aria-label="Next lyrics style">
-                        <ChevronRight size={23} />
-                    </button>
-
-                </div>
-
-                <p className="lyrics-style-description">
-                    Experience every word in motion.
-                </p>
-
-            </section>
+            <LyricsStyleSelector />
 
             {/* Studio Footer */}
             <div className="studio-footer">

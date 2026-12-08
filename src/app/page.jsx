@@ -7,6 +7,7 @@ import MusicGrid from "@/components/dashboard/MusicGrid";
 import MadeForYou from "@/components/dashboard/MadeForYou";
 import FilterBar from "@/components/dashboard/FilterBar";
 import StudioPanel from "@/components/studio/StudioPanel";
+import BottomPlayer from "@/components/player/BottomPlayer";
 
 export default function HomePage() {
   return (
@@ -14,7 +15,7 @@ export default function HomePage() {
     <AppShell
       sidebar={<Sidebar />}
       studio={<StudioPanel />}
-      player={<div>Music Player</div>}
+      player={<BottomPlayer />}
     >
       <div className="dashboard-content">
         <Topbar />
