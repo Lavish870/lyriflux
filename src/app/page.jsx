@@ -6,13 +6,14 @@ import HeroSection from "@/components/dashboard/HeroSection";
 import MusicGrid from "@/components/dashboard/MusicGrid";
 import MadeForYou from "@/components/dashboard/MadeForYou";
 import FilterBar from "@/components/dashboard/FilterBar";
+import StudioPanel from "@/components/studio/StudioPanel";
 
 export default function HomePage() {
   return (
 
     <AppShell
       sidebar={<Sidebar />}
-      studio={<div>Studio Panel</div>}
+      studio={<StudioPanel />}
       player={<div>Music Player</div>}
     >
       <div className="dashboard-content">
