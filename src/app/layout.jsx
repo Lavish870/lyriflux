@@ -1,5 +1,6 @@
 
 import "./globals.css";
+import { AudioPlayerProvider } from "@/hooks/AudioPlayerContext";
 
 export const metadata = {
   title: "LYRIFLUX — Feel the Words in Motion",
@@ -10,7 +11,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AudioPlayerProvider>
+          {children}
+        </AudioPlayerProvider>
+      </body>
     </html>
   );
 }
