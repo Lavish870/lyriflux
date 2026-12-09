@@ -3,15 +3,26 @@
 
 import { ArrowRight } from "lucide-react";
 import MusicCard from "./MusicCard";
-import { musicLibrary } from "@/lib/mockData";
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 
-export default function MusicGrid() {
-  const { playTrack } = useAudioPlayer();
+function formatDuration(seconds) {
+  if (!seconds || !Number.isFinite(Number(seconds))) {
+    return "--:--";
+  }
 
-  const handlePlay = (song) => {
-    playTrack(song);
-  };
+  const minutes = Math.floor(Number(seconds) / 60);
+  const remainingSeconds = Math.floor(Number(seconds) % 60);
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
+export default function MusicGrid() {
+  const {
+    songs,
+    isLoadingSongs,
+    songsError,
+    playTrack,
+  } = useAudioPlayer();
 
   return (
     <section className="music-section">
@@ -26,23 +37,45 @@ export default function MusicGrid() {
           <p>Pick up right where the music left you.</p>
         </div>
 
-        <button className="view-all-button">
+        <button className="view-all-button" type="button">
           View All
           <ArrowRight size={16} />
         </button>
       </div>
 
-      <div className="music-grid">
-        {musicLibrary.map((song) => (
-          <MusicCard
-            key={song.id}
-            title={song.title}
-            artist={song.artist}
-            image={song.image}
-            duration={song.duration}
-            onPlay={() => handlePlay(song)}
-          />
-        ))}
+      <div className="music-grid" aria-live="polite">
+        {isLoadingSongs && (
+          <p className="music-grid-message">
+            Loading your music collection...
+          </p>
+        )}
+
+        {!isLoadingSongs && songsError && (
+          <p className="music-grid-message" role="alert">
+            Unable to load songs: {songsError}
+          </p>
+        )}
+
+        {!isLoadingSongs &&
+          !songsError &&
+          songs.length === 0 && (
+            <p className="music-grid-message">
+              Your music collection is empty.
+            </p>
+          )}
+
+        {!isLoadingSongs &&
+          !songsError &&
+          songs.map((song) => (
+            <MusicCard
+              key={song.id}
+              title={song.title}
+              artist={song.artist}
+              image={song.image}
+              duration={formatDuration(song.duration)}
+              onPlay={() => playTrack(song)}
+            />
+          ))}
       </div>
     </section>
   );

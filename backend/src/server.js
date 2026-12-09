@@ -9,6 +9,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const app = express();
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -17,8 +18,7 @@ const audioDirectory = path.resolve(
   "../../alignment-worker/uploads"
 );
 
-app.use("/audio", express.static(audioDirectory));
-
+// CORS must run before audio and API routes.
 app.use(
   cors({
     origin: process.env.FRONTEND_ORIGIN || "http://localhost:3000",
@@ -26,9 +26,15 @@ app.use(
 );
 
 app.use(express.json());
+
+// AUDIO FILES
+app.use("/audio", express.static(audioDirectory));
+
+// API ROUTES
 app.use("/api/songs", songRoutes);
 app.use("/api/lyrics", lyricsRoutes);
 
+// HEALTH CHECK
 app.get("/health", (req, res) => {
   res.json({
     status: "ok",

@@ -3729,3 +3729,12 @@ button:active {
     opacity: .9;
   }
 }
+
+/* TEMPORARY PERFORMANCE TEST */
+.vinyl-record {
+  animation: none !important;
+}
+
+.hero-glow {
+  filter: none !important;
+}

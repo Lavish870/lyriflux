@@ -54,7 +54,7 @@ export function AudioPlayerProvider({ children }) {
   const [isShuffleOn, setIsShuffleOn] = useState(false);
   const [repeatMode, setRepeatMode] = useState("off");
 
-  // LOAD SONGS FROM BACKEND
+  // LOAD SONGS
   useEffect(() => {
     let isMounted = true;
 
@@ -108,6 +108,9 @@ export function AudioPlayerProvider({ children }) {
     audio.preload = "metadata";
     audio.volume = volume;
 
+    // Important: set before assigning audio source.
+    audio.crossOrigin = "anonymous";
+
     audioRef.current = audio;
 
     const updateTime = () => {
@@ -121,11 +124,16 @@ export function AudioPlayerProvider({ children }) {
     };
 
     const handleEnded = () => {
+      stopMeter();
       onEndedRef.current?.();
     };
 
     const handlePlay = () => setIsPlaying(true);
-    const handlePause = () => setIsPlaying(false);
+
+    const handlePause = () => {
+      setIsPlaying(false);
+      stopMeter();
+    };
 
     audio.addEventListener("timeupdate", updateTime);
     audio.addEventListener("loadedmetadata", updateDuration);
@@ -149,11 +157,12 @@ export function AudioPlayerProvider({ children }) {
       }
 
       audioContextRef.current?.close();
+
       audioRef.current = null;
     };
   }, []);
 
-  // WEB AUDIO API + EQUALIZER
+  // WEB AUDIO API
   const setupAnalyser = useCallback(async () => {
     if (audioContextRef.current) {
       if (audioContextRef.current.state === "suspended") {
@@ -170,11 +179,12 @@ export function AudioPlayerProvider({ children }) {
       window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContextClass) {
-      console.error("Web Audio API is not supported.");
+      console.warn("Web Audio API unavailable.");
       return;
     }
 
     const audioContext = new AudioContextClass();
+
     const source = audioContext.createMediaElementSource(audio);
 
     const bass = audioContext.createBiquadFilter();
@@ -218,14 +228,23 @@ export function AudioPlayerProvider({ children }) {
     await audioContext.resume();
   }, [balance, equalizer]);
 
-  // LIVE AUDIO METER
+  // AUDIO METER
   const startMeter = useCallback(() => {
     const analyser = analyserRef.current;
     if (!analyser) return;
 
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
+
     const data = new Uint8Array(analyser.fftSize);
 
     const updateMeter = () => {
+      if (!audioRef.current || audioRef.current.paused) {
+        animationFrameRef.current = null;
+        return;
+      }
+
       analyser.getByteTimeDomainData(data);
 
       let sum = 0;
@@ -236,17 +255,12 @@ export function AudioPlayerProvider({ children }) {
       }
 
       const rms = Math.sqrt(sum / data.length);
-      const level = Math.min(100, Math.round(rms * 250));
 
-      setAudioLevel(level);
+      setAudioLevel(Math.min(100, Math.round(rms * 250)));
 
       animationFrameRef.current =
         requestAnimationFrame(updateMeter);
     };
-
-    if (animationFrameRef.current) {
-      cancelAnimationFrame(animationFrameRef.current);
-    }
 
     updateMeter();
   }, []);
@@ -281,7 +295,7 @@ export function AudioPlayerProvider({ children }) {
     stopMeter();
   }, [stopMeter]);
 
-  // PLAY / PAUSE TOGGLE
+  // TOGGLE PLAY / PAUSE
   const togglePlay = useCallback(() => {
     if (audioRef.current?.paused) {
       play();
@@ -290,7 +304,7 @@ export function AudioPlayerProvider({ children }) {
     }
   }, [play, pause]);
 
-  // SELECT TRACK WITHOUT PLAYING
+  // SELECT WITHOUT PLAYING
   const selectTrack = useCallback((track) => {
     const audio = audioRef.current;
 
@@ -308,21 +322,22 @@ export function AudioPlayerProvider({ children }) {
     setIsPlaying(false);
   }, [stopMeter]);
 
-  // SELECT AND PLAY TRACK
+  // SELECT AND PLAY
   const playTrack = useCallback(async (track) => {
     const audio = audioRef.current;
 
     if (!audio || !track?.audioSrc) return;
 
     audio.pause();
-    audio.src = track.audioSrc;
-    audio.load();
-
     stopMeter();
 
     setCurrentTrack(track);
     setCurrentTime(0);
     setDuration(0);
+
+    // crossOrigin was configured before this source assignment.
+    audio.src = track.audioSrc;
+    audio.load();
 
     try {
       await setupAnalyser();
@@ -340,10 +355,7 @@ export function AudioPlayerProvider({ children }) {
 
     if (!audio || !Number.isFinite(audio.duration)) return;
 
-    const safeTime = Math.max(
-      0,
-      Math.min(time, audio.duration)
-    );
+    const safeTime = Math.max(0, Math.min(time, audio.duration));
 
     audio.currentTime = safeTime;
     setCurrentTime(safeTime);
@@ -360,7 +372,7 @@ export function AudioPlayerProvider({ children }) {
     setVolumeState(safeVolume);
   }, []);
 
-  // LEFT / RIGHT BALANCE
+  // BALANCE
   const setBalance = useCallback((value) => {
     const safeValue = Math.max(0, Math.min(100, value));
 
@@ -372,7 +384,7 @@ export function AudioPlayerProvider({ children }) {
     }
   }, []);
 
-  // EQUALIZER CONTROLS
+  // EQUALIZER
   const setEqBand = useCallback((band, enabled) => {
     if (!Object.hasOwn(EQ_GAINS, band)) return;
 
@@ -397,7 +409,7 @@ export function AudioPlayerProvider({ children }) {
     setIsShuffleOn((previous) => !previous);
   }, []);
 
-  // REPEAT: OFF -> ALL -> ONE -> OFF
+  // REPEAT
   const toggleRepeat = useCallback(() => {
     setRepeatMode((previous) => {
       if (previous === "off") return "all";
@@ -406,7 +418,7 @@ export function AudioPlayerProvider({ children }) {
     });
   }, []);
 
-  // NEXT TRACK
+  // NEXT
   const nextTrack = useCallback(() => {
     if (!currentTrack || songs.length === 0) return;
 
@@ -434,7 +446,7 @@ export function AudioPlayerProvider({ children }) {
     playTrack(songs[nextIndex]);
   }, [currentTrack, songs, isShuffleOn, playTrack]);
 
-  // PREVIOUS TRACK
+  // PREVIOUS
   const previousTrack = useCallback(() => {
     if (!currentTrack || songs.length === 0) return;
 
@@ -455,7 +467,7 @@ export function AudioPlayerProvider({ children }) {
     playTrack(songs[previousIndex]);
   }, [currentTrack, songs, playTrack, seek]);
 
-  // HANDLE SONG END
+  // TRACK ENDED
   const handleTrackEnded = useCallback(() => {
     if (repeatMode === "one") {
       if (currentTrack) playTrack(currentTrack);
@@ -466,8 +478,7 @@ export function AudioPlayerProvider({ children }) {
       (song) => song.id === currentTrack?.id
     );
 
-    const isLastTrack =
-      currentIndex === songs.length - 1;
+    const isLastTrack = currentIndex === songs.length - 1;
 
     if (
       repeatMode === "off" &&
@@ -491,7 +502,7 @@ export function AudioPlayerProvider({ children }) {
 
   onEndedRef.current = handleTrackEnded;
 
-  // SHARED PLAYER STATE
+  // CONTEXT VALUE
   const value = useMemo(() => ({
     currentTrack,
     songs,
@@ -528,7 +539,6 @@ export function AudioPlayerProvider({ children }) {
     songs,
     isLoadingSongs,
     songsError,
-
     isPlaying,
     currentTime,
     duration,
@@ -536,10 +546,8 @@ export function AudioPlayerProvider({ children }) {
     audioLevel,
     balance,
     equalizer,
-
     isShuffleOn,
     repeatMode,
-
     play,
     pause,
     togglePlay,
@@ -549,7 +557,6 @@ export function AudioPlayerProvider({ children }) {
     setVolume,
     setBalance,
     setEqBand,
-
     toggleShuffle,
     toggleRepeat,
     nextTrack,
@@ -563,7 +570,6 @@ export function AudioPlayerProvider({ children }) {
   );
 }
 
-// CUSTOM HOOK
 export function useAudioPlayer() {
   const context = useContext(AudioPlayerContext);
 

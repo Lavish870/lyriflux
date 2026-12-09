@@ -1,89 +1,63 @@
 
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import MusicCard from "./MusicCard";
-import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { Play, Heart, MoreHorizontal } from "lucide-react";
 
-function formatDuration(seconds) {
-  if (!seconds || !Number.isFinite(Number(seconds))) {
-    return "--:--";
-  }
-
-  const minutes = Math.floor(Number(seconds) / 60);
-  const remainingSeconds = Math.floor(Number(seconds) % 60);
-
-  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
-}
-
-export default function MusicGrid() {
-  const {
-    songs,
-    isLoadingSongs,
-    songsError,
-    playTrack,
-  } = useAudioPlayer();
-
-  const handlePlay = (song) => {
-    playTrack(song);
-  };
-
+export default function MusicCard({
+  title,
+  artist,
+  image,
+  duration,
+  isLiked = false,
+  onPlay,
+}) {
   return (
-    <section className="music-section">
-      <div className="music-section-heading">
-        <div>
-          <span className="section-eyebrow">
-            YOUR PERSONAL COLLECTION
-          </span>
+    <article className="music-card">
+      <div className="music-card-artwork">
+        <img
+          src={image}
+          alt={`${title} album artwork`}
+          loading="lazy"
+        />
 
-          <h2>Continue Listening</h2>
-
-          <p>Pick up right where the music left you.</p>
+        <div className="music-card-overlay">
+          <button
+            className="music-card-play"
+            onClick={onPlay}
+            aria-label={`Play ${title}`}
+          >
+            <Play size={19} fill="currentColor" />
+          </button>
         </div>
 
         <button
-          className="view-all-button"
-          type="button"
-          onClick={() => {}}
+          className={`music-card-like ${isLiked ? "liked" : ""}`}
+          aria-label="Like song"
         >
-          View All
-          <ArrowRight size={16} />
+          <Heart
+            size={17}
+            fill={isLiked ? "currentColor" : "none"}
+          />
+        </button>
+
+        <span className="music-card-duration">
+          {duration}
+        </span>
+      </div>
+
+      <div className="music-card-info">
+        <div className="music-card-text">
+          <h3>{title}</h3>
+          <p>{artist}</p>
+        </div>
+
+        <button
+          className="music-card-more"
+          aria-label="More options"
+        >
+          <MoreHorizontal size={19} />
         </button>
       </div>
-
-      <div className="music-grid" aria-live="polite">
-        {isLoadingSongs && (
-          <p className="music-grid-message">
-            Loading your music collection...
-          </p>
-        )}
-
-        {!isLoadingSongs && songsError && (
-          <p className="music-grid-message" role="alert">
-            Unable to load songs: {songsError}
-          </p>
-        )}
-
-        {!isLoadingSongs && !songsError && songs.length === 0 && (
-          <p className="music-grid-message">
-            Your music collection is empty. Check back when songs
-            have been added.
-          </p>
-        )}
-
-        {!isLoadingSongs &&
-          !songsError &&
-          songs.map((song) => (
-            <MusicCard
-              key={song.id}
-              title={song.title}
-              artist={song.artist}
-              image={song.image}
-              duration={formatDuration(song.duration)}
-              onPlay={() => handlePlay(song)}
-            />
-          ))}
-      </div>
-    </section>
+    </article>
   );
 }
