@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 
-import { musicLibrary } from "@/lib/mockData";
+import { getSongs } from "@/lib/api";
 
 const AudioPlayerContext = createContext(null);
 
