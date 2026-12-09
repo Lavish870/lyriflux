@@ -11,17 +11,30 @@ import {
   Search,
   Clock3,
   LoaderCircle,
+  Plus,
+  Trash2,
+  Eye,
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import { getSongLyrics } from "@/lib/api";
 
 function formatTime(seconds) {
-  const safeSeconds = Number(seconds) || 0;
-  const minutes = Math.floor(safeSeconds / 60);
-  const remaining = Math.floor(safeSeconds % 60);
+  const value = Math.max(0, Number(seconds) || 0);
+  const minutes = Math.floor(value / 60);
+  const remaining = value % 60;
 
-  return `${minutes}:${String(remaining).padStart(2, "0")}`;
+  return `${minutes}:${remaining.toFixed(2).padStart(5, "0")}`;
+}
+
+function createWord(text, start, end) {
+  return {
+    text,
+    start,
+    end,
+    lineId: 1,
+    confidence: 1,
+  };
 }
 
 export default function LyricsEditor() {
@@ -43,6 +56,7 @@ export default function LyricsEditor() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [selectedWordIndex, setSelectedWordIndex] = useState(null);
 
   const selectedSong = useMemo(
     () => songs.find((song) => song.id === selectedSongId),
@@ -68,14 +82,13 @@ export default function LyricsEditor() {
         setLoading(true);
         setError("");
         setWords([]);
+        setSelectedWordIndex(null);
 
         const data = await getSongLyrics(selectedSongId);
 
         if (!cancelled) {
           setWords(
-            (data.words || []).map((word) => ({
-              ...word,
-            }))
+            (data.words || []).map((word) => ({ ...word }))
           );
         }
       } catch (err) {
@@ -106,14 +119,33 @@ export default function LyricsEditor() {
     }
   }
 
-  function handleWordChange(index, value) {
+  function updateWord(index, field, value) {
     setWords((previous) =>
       previous.map((word, wordIndex) =>
         wordIndex === index
-          ? { ...word, text: value }
+          ? {
+              ...word,
+              [field]:
+                field === "text" ? value : Number(value),
+            }
           : word
       )
     );
+  }
+
+  function previewWord(index) {
+    const word = words[index];
+
+    if (!word || !selectedSong) return;
+
+    if (currentTrack?.id !== selectedSong.id) {
+      playTrack(selectedSong);
+      seek(word.start);
+      return;
+    }
+
+    seek(word.start);
+    play();
   }
 
   function handlePlayPause() {
@@ -135,11 +167,42 @@ export default function LyricsEditor() {
     seek(Number(event.target.value));
   }
 
-  const filteredWords = words
-    .map((word, index) => ({ ...word, originalIndex: index }))
-    .filter((word) =>
-      word.text.toLowerCase().includes(search.toLowerCase())
+  function addWord() {
+    const lastWord = words[words.length - 1];
+
+    const start = lastWord
+      ? Number(lastWord.end) || 0
+      : currentTime;
+
+    const newWord = createWord("New word", start, start + 0.3);
+
+    setWords((previous) => [...previous, newWord]);
+    setSelectedWordIndex(words.length);
+  }
+
+  function deleteWord(index) {
+    setWords((previous) =>
+      previous.filter((_, wordIndex) => wordIndex !== index)
     );
+
+    setSelectedWordIndex(null);
+  }
+
+  const filteredWords = words
+    .map((word, index) => ({
+      ...word,
+      originalIndex: index,
+    }))
+    .filter((word) =>
+      String(word.text || "")
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+
+  const selectedWord =
+    selectedWordIndex !== null
+      ? words[selectedWordIndex]
+      : null;
 
   return (
     <main className="lyrics-editor">
@@ -207,7 +270,7 @@ export default function LyricsEditor() {
                 className="editor-play-button"
                 onClick={handlePlayPause}
                 disabled={!selectedSong}
-                aria-label={isPlaying ? "Pause" : "Play"}
+                aria-label="Play or pause"
               >
                 {isPlaying && currentTrack?.id === selectedSongId
                   ? <Pause size={20} />
@@ -222,7 +285,11 @@ export default function LyricsEditor() {
                   step="0.01"
                   value={Math.min(currentTime, duration || 1)}
                   onChange={handleSeek}
-                  disabled={!selectedSong || !duration}
+                  disabled={
+                    !selectedSong ||
+                    currentTrack?.id !== selectedSongId ||
+                    !duration
+                  }
                 />
 
                 <div className="editor-time">
@@ -233,7 +300,7 @@ export default function LyricsEditor() {
             </div>
           </div>
 
-          <div className="editor-card lyrics-list-card">
+          <div className="editor-card">
             <div className="editor-card-heading">
               <div>
                 <span className="editor-eyebrow">WORD TRANSCRIPT</span>
@@ -245,13 +312,24 @@ export default function LyricsEditor() {
               </span>
             </div>
 
-            <div className="editor-search">
-              <Search size={17} />
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search a word..."
-              />
+            <div className="editor-toolbar">
+              <div className="editor-search">
+                <Search size={17} />
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search a word..."
+                />
+              </div>
+
+              <button
+                className="editor-add-button"
+                onClick={addWord}
+                disabled={!selectedSongId}
+              >
+                <Plus size={16} />
+                Add Word
+              </button>
             </div>
 
             {loading ? (
@@ -269,7 +347,7 @@ export default function LyricsEditor() {
               </div>
             ) : words.length === 0 ? (
               <div className="editor-message">
-                No lyrics found for this song.
+                No lyrics found. You can add your first word.
               </div>
             ) : filteredWords.length === 0 ? (
               <div className="editor-message">
@@ -277,39 +355,89 @@ export default function LyricsEditor() {
               </div>
             ) : (
               <div className="editor-word-list">
-                {filteredWords.map((word) => (
-                  <div
-                    className="editor-word-row"
-                    key={`${word.originalIndex}-${word.start}`}
-                  >
-                    <span className="editor-word-number">
-                      {word.originalIndex + 1}
-                    </span>
+                {filteredWords.map((word) => {
+                  const index = word.originalIndex;
+                  const active = selectedWordIndex === index;
 
-                    <input
-                      className="editor-word-input"
-                      value={word.text}
-                      onChange={(event) =>
-                        handleWordChange(
-                          word.originalIndex,
-                          event.target.value
-                        )
-                      }
-                      aria-label={`Edit word ${word.originalIndex + 1}`}
-                    />
+                  return (
+                    <div
+                      className={`editor-word-row ${active ? "selected" : ""}`}
+                      key={`${index}-${word.start}`}
+                      onClick={() => setSelectedWordIndex(index)}
+                    >
+                      <span className="editor-word-number">
+                        {index + 1}
+                      </span>
 
-                    <span className="editor-word-time">
-                      <Clock3 size={13} />
-                      {formatTime(word.start)}
-                    </span>
-                  </div>
-                ))}
+                      <input
+                        className="editor-word-input"
+                        value={word.text}
+                        onClick={(event) => event.stopPropagation()}
+                        onChange={(event) =>
+                          updateWord(index, "text", event.target.value)
+                        }
+                        aria-label={`Edit word ${index + 1}`}
+                      />
+
+                      <label className="editor-time-field">
+                        <span>START</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={word.start}
+                          onClick={(event) => event.stopPropagation()}
+                          onChange={(event) =>
+                            updateWord(index, "start", event.target.value)
+                          }
+                        />
+                      </label>
+
+                      <label className="editor-time-field">
+                        <span>END</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={word.end}
+                          onClick={(event) => event.stopPropagation()}
+                          onChange={(event) =>
+                            updateWord(index, "end", event.target.value)
+                          }
+                        />
+                      </label>
+
+                      <button
+                        className="editor-icon-button preview"
+                        title="Preview word"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSelectedWordIndex(index);
+                          previewWord(index);
+                        }}
+                      >
+                        <Eye size={16} />
+                      </button>
+
+                      <button
+                        className="editor-icon-button delete"
+                        title="Delete word"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          deleteWord(index);
+                        }}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             )}
 
             <p className="editor-note">
-              Changes are currently local only. They will not be saved
-              to the database until the Save feature is added.
+              Changes are currently local only. Database saving
+              will be added in the next stage.
             </p>
           </div>
         </div>
@@ -335,13 +463,41 @@ export default function LyricsEditor() {
             </div>
           </div>
 
+          <div className="editor-card editor-selected-word">
+            <span className="editor-eyebrow">SELECTED WORD</span>
+
+            {selectedWord ? (
+              <>
+                <h3>{selectedWord.text || "Empty word"}</h3>
+                <div className="editor-stat">
+                  <span>Start</span>
+                  <strong>{formatTime(selectedWord.start)}</strong>
+                </div>
+                <div className="editor-stat">
+                  <span>End</span>
+                  <strong>{formatTime(selectedWord.end)}</strong>
+                </div>
+                <button
+                  className="editor-preview-large"
+                  onClick={() => previewWord(selectedWordIndex)}
+                >
+                  <Play size={15} />
+                  Preview Word
+                </button>
+              </>
+            ) : (
+              <p className="editor-note">
+                Select a word from the transcript to inspect it.
+              </p>
+            )}
+          </div>
+
           <div className="editor-tip">
             <Music2 size={21} />
             <h3>Precision matters.</h3>
             <p>
-              Correct the transcript first. In the next stage,
-              we will add precise word timing controls and
-              database saving.
+              Edit timestamps in seconds. Use Preview to jump
+              to the selected word without jumping during editing.
             </p>
           </div>
         </aside>

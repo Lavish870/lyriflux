@@ -3743,12 +3743,21 @@ button:active {
    LYRIFLUX — LYRICS CORRECTION EDITOR
 ========================================= */
 
+
 .lyrics-editor {
-  min-height: 100vh;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
   padding: 34px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
   background: #21191f;
   color: #fff1d6;
 }
+
 
 .editor-header {
   display: flex;
@@ -4137,5 +4146,129 @@ button:active {
     grid-template-columns: 25px minmax(0, 1fr) 65px;
     gap: 5px;
     padding: 6px;
+  }
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.editor-toolbar .editor-search {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.editor-add-button,
+.editor-preview-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ff986b, #e97953);
+  color: #21191f;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.editor-add-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editor-word-row.selected {
+  border-color: #ff986b;
+  background: rgba(255, 152, 107, 0.1);
+}
+
+.editor-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 82px;
+  flex-shrink: 0;
+}
+
+.editor-time-field span {
+  color: #bca9a7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.editor-time-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 5px;
+  border: 1px solid rgba(213, 185, 140, 0.2);
+  border-radius: 7px;
+  outline: none;
+  background: #21191f;
+  color: #fff1d6;
+  font-size: 11px;
+}
+
+.editor-time-field input:focus {
+  border-color: #ff986b;
+}
+
+.editor-icon-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid rgba(213, 185, 140, 0.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  color: #fff1d6;
+  cursor: pointer;
+}
+
+.editor-icon-button.preview:hover {
+  color: #ff986b;
+  border-color: #ff986b;
+}
+
+.editor-icon-button.delete:hover {
+  color: #ff7777;
+  border-color: #ff7777;
+}
+
+.editor-selected-word h3 {
+  margin: 15px 0;
+  color: #fff1d6;
+  font-size: 22px;
+}
+
+.editor-preview-large {
+  width: 100%;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .editor-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .editor-word-row {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .editor-word-input {
+    min-width: 100px;
+    flex: 1;
+  }
+
+  .editor-time-field {
+    width: calc(50% - 25px);
   }
 }
