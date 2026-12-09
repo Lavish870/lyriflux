@@ -2,7 +2,11 @@
 import express from "express";
 import multer from "multer";
 import mongoose from "mongoose";
-import { Agent, fetch as undiciFetch } from "undici";
+import {
+  Agent,
+  fetch as undiciFetch,
+  FormData as UndiciFormData,
+} from "undici";
 
 import Song from "../models/Song.js";
 import Lyrics from "../models/Lyrics.js";
@@ -66,7 +70,7 @@ router.post(
         process.env.ALIGNMENT_WORKER_URL ||
         "http://127.0.0.1:8000";
 
-      const formData = new FormData();
+     const formData = new UndiciFormData();
 
       const audioBlob = new Blob(
         [req.file.buffer],

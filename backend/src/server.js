@@ -5,8 +5,19 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import songRoutes from "./routes/songRoutes.js";
 import lyricsRoutes from "./routes/lyricsRoutes.js";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const audioDirectory = path.resolve(
+  __dirname,
+  "../../alignment-worker/uploads"
+);
+
+app.use("/audio", express.static(audioDirectory));
 
 app.use(
   cors({
