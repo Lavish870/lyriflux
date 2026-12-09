@@ -4272,3 +4272,67 @@ button:active {
     width: calc(50% - 25px);
   }
 }
+
+.editor-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(213, 185, 140, 0.16);
+}
+
+.editor-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 145px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ff986b, #e97953);
+  color: #21191f;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.editor-save-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editor-feedback {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.editor-feedback.success {
+  color: #9be0ad;
+  background: rgba(60, 170, 95, 0.12);
+  border: 1px solid rgba(60, 170, 95, 0.25);
+}
+
+.editor-feedback.error {
+  color: #ff9999;
+  background: rgba(220, 70, 70, 0.1);
+  border: 1px solid rgba(220, 70, 70, 0.25);
+}
+
+@media (max-width: 600px) {
+  .editor-save-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .editor-save-button {
+    width: 100%;
+  }
+}

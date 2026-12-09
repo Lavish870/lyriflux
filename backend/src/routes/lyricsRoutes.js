@@ -9,9 +9,10 @@ import {
 } from "undici";
 
 import Song from "../models/Song.js";
-import Lyrics from "../models/Lyrics.js";
+import Lyrics from "../models/lyrics.js";
 
 const router = express.Router();
+
 const workerDispatcher = new Agent({
   headersTimeout: 30 * 60 * 1000,
   bodyTimeout: 30 * 60 * 1000,
@@ -29,9 +30,7 @@ const upload = multer({
       .toLowerCase();
 
     if (!allowedExtensions.includes(extension)) {
-      return callback(
-        new Error("Unsupported audio format.")
-      );
+      return callback(new Error("Unsupported audio format."));
     }
 
     callback(null, true);
@@ -67,21 +66,16 @@ router.post(
       }
 
       const workerUrl =
-        process.env.ALIGNMENT_WORKER_URL ||
-        "http://127.0.0.1:8000";
+        process.env.ALIGNMENT_WORKER_URL || "http://127.0.0.1:8000";
 
-     const formData = new UndiciFormData();
+      const formData = new UndiciFormData();
 
       const audioBlob = new Blob(
         [req.file.buffer],
         { type: req.file.mimetype }
       );
 
-      formData.append(
-        "file",
-        audioBlob,
-        req.file.originalname
-      );
+      formData.append("file", audioBlob, req.file.originalname);
 
       const workerResponse = await undiciFetch(
         `${workerUrl}/process`,
@@ -104,10 +98,7 @@ router.post(
         });
       }
 
-      if (
-        !Array.isArray(result.words) ||
-        result.words.length === 0
-      ) {
+      if (!Array.isArray(result.words) || result.words.length === 0) {
         return res.status(422).json({
           message: "No aligned lyrics were returned.",
         });
@@ -186,7 +177,7 @@ router.get("/:songId", async (req, res) => {
 router.put("/:songId", async (req, res) => {
   try {
     const { songId } = req.params;
-    const { words, language, source } = req.body;
+    const { words, language } = req.body;
 
     if (!mongoose.Types.ObjectId.isValid(songId)) {
       return res.status(400).json({
@@ -202,9 +193,9 @@ router.put("/:songId", async (req, res) => {
       });
     }
 
-    if (!Array.isArray(words) || words.length === 0) {
+    if (!Array.isArray(words)) {
       return res.status(400).json({
-        message: "A non-empty words array is required.",
+        message: "A words array is required.",
       });
     }
 
@@ -236,19 +227,22 @@ router.put("/:songId", async (req, res) => {
       }
     }
 
+    const existingLyrics = await Lyrics.findOne({ songId });
+
     const lyrics = await Lyrics.findOneAndUpdate(
       { songId },
       {
         songId,
         words,
-        language: language || "en",
-        source: source || "manual",
+        language: language || existingLyrics?.language || "en",
+        source: "manual",
         status: "completed",
       },
       {
         new: true,
         upsert: true,
         runValidators: true,
+        setDefaultsOnInsert: true,
       }
     );
 
@@ -260,6 +254,8 @@ router.put("/:songId", async (req, res) => {
       lyrics,
     });
   } catch (error) {
+    console.error("Save Lyrics Error:", error);
+
     return res.status(500).json({
       message: "Failed to save lyrics.",
       error: error.message,

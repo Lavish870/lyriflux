@@ -9,15 +9,20 @@ import {
   Pause,
   Music2,
   Search,
-  Clock3,
   LoaderCircle,
   Plus,
   Trash2,
   Eye,
+  Save,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
-import { getSongLyrics } from "@/lib/api";
+import {
+  getSongLyrics,
+  updateSongLyrics,
+} from "@/lib/api";
 
 function formatTime(seconds) {
   const value = Math.max(0, Number(seconds) || 0);
@@ -33,8 +38,12 @@ function createWord(text, start, end) {
     start,
     end,
     lineId: 1,
-    confidence: 1,
+    confidence: null,
   };
+}
+
+function makeSnapshot(words, language, source) {
+  return JSON.stringify({ words, language, source });
 }
 
 export default function LyricsEditor() {
@@ -53,15 +62,24 @@ export default function LyricsEditor() {
 
   const [selectedSongId, setSelectedSongId] = useState("");
   const [words, setWords] = useState([]);
+  const [language, setLanguage] = useState("en");
+  const [source, setSource] = useState("automatic");
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [saveMessage, setSaveMessage] = useState("");
   const [search, setSearch] = useState("");
   const [selectedWordIndex, setSelectedWordIndex] = useState(null);
+  const [savedSnapshot, setSavedSnapshot] = useState("");
 
   const selectedSong = useMemo(
     () => songs.find((song) => song.id === selectedSongId),
     [songs, selectedSongId]
   );
+
+  const currentSnapshot = makeSnapshot(words, language, source);
+  const hasUnsavedChanges =
+    Boolean(savedSnapshot) && currentSnapshot !== savedSnapshot;
 
   useEffect(() => {
     if (!selectedSongId && currentTrack?.id) {
@@ -72,6 +90,7 @@ export default function LyricsEditor() {
   useEffect(() => {
     if (!selectedSongId) {
       setWords([]);
+      setSavedSnapshot("");
       return;
     }
 
@@ -81,24 +100,33 @@ export default function LyricsEditor() {
       try {
         setLoading(true);
         setError("");
+        setSaveMessage("");
         setWords([]);
+        setSavedSnapshot("");
         setSelectedWordIndex(null);
 
         const data = await getSongLyrics(selectedSongId);
 
-        if (!cancelled) {
-          setWords(
-            (data.words || []).map((word) => ({ ...word }))
-          );
-        }
+        if (cancelled) return;
+
+        const loadedWords = (data.words || []).map((word) => ({
+          ...word,
+        }));
+        const loadedLanguage = data.language || "en";
+        const loadedSource = data.source || "automatic";
+
+        setWords(loadedWords);
+        setLanguage(loadedLanguage);
+        setSource(loadedSource);
+        setSavedSnapshot(
+          makeSnapshot(loadedWords, loadedLanguage, loadedSource)
+        );
       } catch (err) {
         if (!cancelled) {
           setError(err.message || "Could not load lyrics.");
         }
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled) setLoading(false);
       }
     }
 
@@ -111,6 +139,7 @@ export default function LyricsEditor() {
 
   function handleSongChange(songId) {
     setSelectedSongId(songId);
+    setSearch("");
 
     const song = songs.find((item) => item.id === songId);
 
@@ -131,6 +160,8 @@ export default function LyricsEditor() {
           : word
       )
     );
+
+    setSaveMessage("");
   }
 
   function previewWord(index) {
@@ -156,11 +187,8 @@ export default function LyricsEditor() {
       return;
     }
 
-    if (isPlaying) {
-      pause();
-    } else {
-      play();
-    }
+    if (isPlaying) pause();
+    else play();
   }
 
   function handleSeek(event) {
@@ -168,8 +196,9 @@ export default function LyricsEditor() {
   }
 
   function addWord() {
-    const lastWord = words[words.length - 1];
+    if (!selectedSongId) return;
 
+    const lastWord = words[words.length - 1];
     const start = lastWord
       ? Number(lastWord.end) || 0
       : currentTime;
@@ -178,6 +207,8 @@ export default function LyricsEditor() {
 
     setWords((previous) => [...previous, newWord]);
     setSelectedWordIndex(words.length);
+    setSearch("");
+    setSaveMessage("");
   }
 
   function deleteWord(index) {
@@ -186,6 +217,84 @@ export default function LyricsEditor() {
     );
 
     setSelectedWordIndex(null);
+    setSaveMessage("");
+  }
+
+  async function handleSave() {
+    if (!selectedSongId || saving || loading) return;
+
+    setError("");
+    setSaveMessage("");
+
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+
+      if (!String(word.text || "").trim()) {
+        setError(`Word ${i + 1} has empty text.`);
+        setSelectedWordIndex(i);
+        return;
+      }
+
+      if (
+        !Number.isFinite(Number(word.start)) ||
+        !Number.isFinite(Number(word.end)) ||
+        Number(word.start) < 0 ||
+        Number(word.end) <= Number(word.start)
+      ) {
+        setError(`Word ${i + 1} has invalid timestamps.`);
+        setSelectedWordIndex(i);
+        return;
+      }
+
+      if (
+        i > 0 &&
+        Number(word.start) < Number(words[i - 1].start)
+      ) {
+        setError(
+          `Word ${i + 1} starts before the previous word. Check the timeline order.`
+        );
+        setSelectedWordIndex(i);
+        return;
+      }
+    }
+
+    const payloadWords = words.map((word) => ({
+      ...word,
+      text: String(word.text).trim(),
+      start: Number(word.start),
+      end: Number(word.end),
+      lineId: Number.isInteger(Number(word.lineId))
+        ? Number(word.lineId)
+        : 1,
+    }));
+
+    try {
+      setSaving(true);
+
+      const result = await updateSongLyrics(selectedSongId, {
+        words: payloadWords,
+        language,
+        source: "manual",
+      });
+
+      const savedWords = (result.lyrics?.words || payloadWords).map(
+        (word) => ({ ...word })
+      );
+      const savedLanguage = result.lyrics?.language || language;
+      const savedSource = result.lyrics?.source || "manual";
+
+      setWords(savedWords);
+      setLanguage(savedLanguage);
+      setSource(savedSource);
+      setSavedSnapshot(
+        makeSnapshot(savedWords, savedLanguage, savedSource)
+      );
+      setSaveMessage("Lyrics saved successfully.");
+    } catch (err) {
+      setError(err.message || "Could not save lyrics.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const filteredWords = words
@@ -220,7 +329,7 @@ export default function LyricsEditor() {
 
         <div className="editor-status">
           <span className="editor-status-dot" />
-          Editing Workspace
+          {hasUnsavedChanges ? "Unsaved Changes" : "All Changes Saved"}
         </div>
       </header>
 
@@ -238,12 +347,10 @@ export default function LyricsEditor() {
             <select
               className="editor-song-select"
               value={selectedSongId}
-              onChange={(event) =>
-                handleSongChange(event.target.value)
-              }
+              onChange={(event) => handleSongChange(event.target.value)}
+              disabled={saving}
             >
               <option value="">Choose a song...</option>
-
               {songs.map((song) => (
                 <option key={song.id} value={song.id}>
                   {song.title} — {song.artist}
@@ -253,11 +360,7 @@ export default function LyricsEditor() {
 
             {selectedSong && (
               <div className="editor-track">
-                <img
-                  src={selectedSong.image}
-                  alt={selectedSong.title}
-                />
-
+                <img src={selectedSong.image} alt={selectedSong.title} />
                 <div className="editor-track-info">
                   <strong>{selectedSong.title}</strong>
                   <span>{selectedSong.artist}</span>
@@ -306,7 +409,6 @@ export default function LyricsEditor() {
                 <span className="editor-eyebrow">WORD TRANSCRIPT</span>
                 <h2>Lyrics words</h2>
               </div>
-
               <span className="editor-word-count">
                 {words.length} words
               </span>
@@ -325,7 +427,7 @@ export default function LyricsEditor() {
               <button
                 className="editor-add-button"
                 onClick={addWord}
-                disabled={!selectedSongId}
+                disabled={!selectedSongId || loading || saving}
               >
                 <Plus size={16} />
                 Add Word
@@ -337,22 +439,18 @@ export default function LyricsEditor() {
                 <LoaderCircle className="editor-spinner" size={24} />
                 Loading lyrics...
               </div>
-            ) : error ? (
-              <div className="editor-message editor-error">
-                {error}
-              </div>
+            ) : error && words.length === 0 ? (
+              <div className="editor-message editor-error">{error}</div>
             ) : !selectedSongId ? (
               <div className="editor-message">
                 Select a song to load its lyrics.
               </div>
             ) : words.length === 0 ? (
               <div className="editor-message">
-                No lyrics found. You can add your first word.
+                No words yet. Add a word to begin editing.
               </div>
             ) : filteredWords.length === 0 ? (
-              <div className="editor-message">
-                No matching words.
-              </div>
+              <div className="editor-message">No matching words.</div>
             ) : (
               <div className="editor-word-list">
                 {filteredWords.map((word) => {
@@ -372,6 +470,7 @@ export default function LyricsEditor() {
                       <input
                         className="editor-word-input"
                         value={word.text}
+                        disabled={saving}
                         onClick={(event) => event.stopPropagation()}
                         onChange={(event) =>
                           updateWord(index, "text", event.target.value)
@@ -386,6 +485,7 @@ export default function LyricsEditor() {
                           min="0"
                           step="0.01"
                           value={word.start}
+                          disabled={saving}
                           onClick={(event) => event.stopPropagation()}
                           onChange={(event) =>
                             updateWord(index, "start", event.target.value)
@@ -400,6 +500,7 @@ export default function LyricsEditor() {
                           min="0"
                           step="0.01"
                           value={word.end}
+                          disabled={saving}
                           onClick={(event) => event.stopPropagation()}
                           onChange={(event) =>
                             updateWord(index, "end", event.target.value)
@@ -410,6 +511,7 @@ export default function LyricsEditor() {
                       <button
                         className="editor-icon-button preview"
                         title="Preview word"
+                        disabled={saving}
                         onClick={(event) => {
                           event.stopPropagation();
                           setSelectedWordIndex(index);
@@ -422,6 +524,7 @@ export default function LyricsEditor() {
                       <button
                         className="editor-icon-button delete"
                         title="Delete word"
+                        disabled={saving}
                         onClick={(event) => {
                           event.stopPropagation();
                           deleteWord(index);
@@ -435,10 +538,45 @@ export default function LyricsEditor() {
               </div>
             )}
 
-            <p className="editor-note">
-              Changes are currently local only. Database saving
-              will be added in the next stage.
-            </p>
+            {error && words.length > 0 && (
+              <div className="editor-feedback error">
+                <AlertCircle size={17} />
+                {error}
+              </div>
+            )}
+
+            {saveMessage && (
+              <div className="editor-feedback success">
+                <CheckCircle2 size={17} />
+                {saveMessage}
+              </div>
+            )}
+
+            <div className="editor-save-row">
+              <span className="editor-note">
+                {hasUnsavedChanges
+                  ? "You have unsaved edits."
+                  : "Your latest changes are saved."}
+              </span>
+
+              <button
+                className="editor-save-button"
+                onClick={handleSave}
+                disabled={
+                  !selectedSongId ||
+                  loading ||
+                  saving ||
+                  !hasUnsavedChanges
+                }
+              >
+                {saving ? (
+                  <LoaderCircle className="editor-spinner" size={17} />
+                ) : (
+                  <Save size={17} />
+                )}
+                {saving ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -451,15 +589,19 @@ export default function LyricsEditor() {
               <span>Total words</span>
               <strong>{words.length}</strong>
             </div>
-
             <div className="editor-stat">
               <span>Current position</span>
               <strong>{formatTime(currentTime)}</strong>
             </div>
-
             <div className="editor-stat">
               <span>Audio duration</span>
               <strong>{formatTime(duration)}</strong>
+            </div>
+            <div className="editor-stat">
+              <span>Save status</span>
+              <strong>
+                {hasUnsavedChanges ? "Pending" : "Saved"}
+              </strong>
             </div>
           </div>
 
@@ -496,8 +638,8 @@ export default function LyricsEditor() {
             <Music2 size={21} />
             <h3>Precision matters.</h3>
             <p>
-              Edit timestamps in seconds. Use Preview to jump
-              to the selected word without jumping during editing.
+              Edit timestamps in seconds. Preview a word, then save
+              your changes to keep them permanently.
             </p>
           </div>
         </aside>
