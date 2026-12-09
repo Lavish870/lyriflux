@@ -4,18 +4,15 @@ const API_BASE_URL = (
 ).replace(/\/+$/, "");
 
 export async function apiRequest(endpoint, options = {}) {
-  const response = await fetch(
-    `${API_BASE_URL}${endpoint}`,
-    {
-      ...options,
-      headers: {
-        ...(options.body instanceof FormData
-          ? {}
-          : { "Content-Type": "application/json" }),
-        ...options.headers,
-      },
-    }
-  );
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      ...(options.body instanceof FormData
+        ? {}
+        : { "Content-Type": "application/json" }),
+      ...options.headers,
+    },
+  });
 
   const data = await response.json().catch(() => ({}));
 
@@ -34,4 +31,11 @@ export function getSongs() {
 
 export function getSongLyrics(songId) {
   return apiRequest(`/api/lyrics/${songId}`);
+}
+
+export function updateSongLyrics(songId, payload) {
+  return apiRequest(`/api/lyrics/${songId}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
 }
