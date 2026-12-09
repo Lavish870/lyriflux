@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useEffect } from "react";
 import {
   Shuffle,
   SkipBack,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
-import { musicLibrary } from "@/lib/mockData";
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -27,6 +25,7 @@ function formatTime(seconds) {
 
 export default function BottomPlayer() {
   const router = useRouter();
+
   const {
     currentTrack,
     isPlaying,
@@ -34,7 +33,6 @@ export default function BottomPlayer() {
     duration,
     volume,
     togglePlay,
-    selectTrack,
     seek,
     setVolume,
     isShuffleOn,
@@ -44,12 +42,6 @@ export default function BottomPlayer() {
     nextTrack,
     previousTrack,
   } = useAudioPlayer();
-
-  useEffect(() => {
-    if (!currentTrack && musicLibrary.length > 0) {
-      selectTrack(musicLibrary[0]);
-    }
-  }, [currentTrack, selectTrack]);
 
   if (!currentTrack) return null;
 
@@ -132,6 +124,7 @@ export default function BottomPlayer() {
             value={Math.min(currentTime, duration || 0)}
             onChange={(event) => seek(Number(event.target.value))}
             aria-label="Song progress"
+            disabled={!duration}
           />
 
           <span>{formatTime(duration)}</span>

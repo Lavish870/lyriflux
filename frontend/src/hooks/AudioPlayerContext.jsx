@@ -40,6 +40,7 @@ export function AudioPlayerProvider({ children }) {
   const [songs, setSongs] = useState([]);
   const [isLoadingSongs, setIsLoadingSongs] = useState(true);
   const [songsError, setSongsError] = useState("");
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -72,7 +73,8 @@ export function AudioPlayerProvider({ children }) {
               title: song.title,
               artist: song.artist,
               album: song.album || "",
-              image: song.artworkUrl || "/images/default-cover.jpg",
+              image:
+                song.artworkUrl || "/images/default-cover.jpg",
               audioSrc: song.audioUrl,
               duration: song.duration || 0,
               lyricsId: song.lyricsId || null,
@@ -81,7 +83,9 @@ export function AudioPlayerProvider({ children }) {
         }
       } catch (error) {
         if (isMounted) {
-          setSongsError(error.message || "Failed to load songs.");
+          setSongsError(
+            error.message || "Failed to load songs."
+          );
         }
       } finally {
         if (isMounted) {
@@ -145,7 +149,6 @@ export function AudioPlayerProvider({ children }) {
       }
 
       audioContextRef.current?.close();
-
       audioRef.current = null;
     };
   }, []);
@@ -172,7 +175,6 @@ export function AudioPlayerProvider({ children }) {
     }
 
     const audioContext = new AudioContextClass();
-
     const source = audioContext.createMediaElementSource(audio);
 
     const bass = audioContext.createBiquadFilter();
@@ -211,11 +213,7 @@ export function AudioPlayerProvider({ children }) {
     analyserRef.current = analyser;
     pannerRef.current = panner;
 
-    filtersRef.current = {
-      bass,
-      mid,
-      treble,
-    };
+    filtersRef.current = { bass, mid, treble };
 
     await audioContext.resume();
   }, [balance, equalizer]);
@@ -265,7 +263,6 @@ export function AudioPlayerProvider({ children }) {
   // PLAY
   const play = useCallback(async () => {
     const audio = audioRef.current;
-
     if (!audio || !audio.src) return;
 
     try {
@@ -428,7 +425,7 @@ export function AudioPlayerProvider({ children }) {
 
       nextIndex =
         availableIndexes[
-        Math.floor(Math.random() * availableIndexes.length)
+          Math.floor(Math.random() * availableIndexes.length)
         ];
     } else {
       nextIndex = (currentIndex + 1) % songs.length;
@@ -469,7 +466,8 @@ export function AudioPlayerProvider({ children }) {
       (song) => song.id === currentTrack?.id
     );
 
-    const isLastTrack = currentIndex === songs.length - 1;
+    const isLastTrack =
+      currentIndex === songs.length - 1;
 
     if (
       repeatMode === "off" &&
@@ -499,9 +497,7 @@ export function AudioPlayerProvider({ children }) {
     songs,
     isLoadingSongs,
     songsError,
-    songs,
-    isLoadingSongs,
-    songsError,
+
     isPlaying,
     currentTime,
     duration,
@@ -529,6 +525,10 @@ export function AudioPlayerProvider({ children }) {
     previousTrack,
   }), [
     currentTrack,
+    songs,
+    isLoadingSongs,
+    songsError,
+
     isPlaying,
     currentTime,
     duration,

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 const MIN_ANGLE = -135;
 const MAX_ANGLE = 135;
@@ -10,9 +10,12 @@ const CENTER = 120;
 function polarPoint(angle, radius) {
   const radians = (angle * Math.PI) / 180;
 
+  // Fixed precision prevents server/client SVG hydration mismatches.
+  const round = (number) => Number(number.toFixed(4));
+
   return {
-    x: CENTER + radius * Math.sin(radians),
-    y: CENTER - radius * Math.cos(radians),
+    x: round(CENTER + radius * Math.sin(radians)),
+    y: round(CENTER - radius * Math.cos(radians)),
   };
 }
 
@@ -28,7 +31,7 @@ export default function RotaryKnob({
 }) {
   const [internalValue, setInternalValue] = useState(initial);
   const [dragging, setDragging] = useState(false);
-  const dialRef = useState(null);
+  const dialRef = useRef(null);
 
   const gradientId = useId().replace(/:/g, "");
 
@@ -36,7 +39,6 @@ export default function RotaryKnob({
   const value = isControlled ? controlledValue : internalValue;
 
   const stepCount = Math.max(1, detents);
-
   const safeValue = Math.max(min, Math.min(max, value));
 
   const index = Math.round(
@@ -60,9 +62,9 @@ export default function RotaryKnob({
   };
 
   const handlePointerMove = (event) => {
-    if (!dragging || !dialRef[0]) return;
+    if (!dragging || !dialRef.current) return;
 
-    const rect = dialRef[0].getBoundingClientRect();
+    const rect = dialRef.current.getBoundingClientRect();
 
     const dx = event.clientX - (rect.left + rect.width / 2);
     const dy = event.clientY - (rect.top + rect.height / 2);
@@ -110,10 +112,7 @@ export default function RotaryKnob({
     <div className="rotary-control">
       <div
         className={`rotary-dial ${dragging ? "is-dragging" : ""}`}
-        ref={(element) => {
-          dialRef[1] = element;
-          dialRef[0] = element;
-        }}
+        ref={dialRef}
         onPointerDown={(event) => {
           event.preventDefault();
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -167,7 +166,9 @@ export default function RotaryKnob({
               y1={tick.inner.y}
               x2={tick.outer.x}
               y2={tick.outer.y}
-              className={tick.active ? "dial-tick active" : "dial-tick"}
+              className={
+                tick.active ? "dial-tick active" : "dial-tick"
+              }
             />
           ))}
 
@@ -181,7 +182,12 @@ export default function RotaryKnob({
             <circle r="3" fill="#8d7059" />
           </g>
 
-          <circle cx="120" cy="120" r="67" className="dial-center-shadow" />
+          <circle
+            cx="120"
+            cy="120"
+            r="67"
+            className="dial-center-shadow"
+          />
 
           <circle
             cx="120"
@@ -191,9 +197,26 @@ export default function RotaryKnob({
             className="dial-center"
           />
 
-          <circle cx="120" cy="120" r="53" className="dial-center-inner" />
-          <circle cx="120" cy="120" r="47" className="dial-center-face" />
-          <circle cx="120" cy="120" r="3" className="dial-center-dot" />
+          <circle
+            cx="120"
+            cy="120"
+            r="53"
+            className="dial-center-inner"
+          />
+
+          <circle
+            cx="120"
+            cy="120"
+            r="47"
+            className="dial-center-face"
+          />
+
+          <circle
+            cx="120"
+            cy="120"
+            r="3"
+            className="dial-center-dot"
+          />
         </svg>
 
         <div className="rotary-value">
