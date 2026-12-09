@@ -12,23 +12,7 @@ import {
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
-
-// Temporary animation demo.
-// Replace with licensed, word-timed lyrics later.
-const demoLyrics = [
-  { word: "FEEL", start: 0.5, end: 1.0 },
-  { word: "THE", start: 1.0, end: 1.35 },
-  { word: "MUSIC", start: 1.35, end: 2.0 },
-  { word: "IN", start: 2.0, end: 2.3 },
-  { word: "EVERY", start: 2.3, end: 2.9 },
-  { word: "MOMENT", start: 2.9, end: 3.8 },
-  { word: "LET", start: 4.0, end: 4.4 },
-  { word: "IT", start: 4.4, end: 4.7 },
-  { word: "TAKE", start: 4.7, end: 5.2 },
-  { word: "YOU", start: 5.2, end: 6.0 },
-];
-
-const CYCLE_DURATION = 6.4;
+import { getSongLyrics } from "@/lib/api";
 
 export default function LyricsExperience() {
   const {
@@ -41,19 +25,74 @@ export default function LyricsExperience() {
   const [coverColor, setCoverColor] = useState("150, 140, 125");
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const artwork = currentTrack?.image;
+  const [lyrics, setLyrics] = useState([]);
+  const [isLoadingLyrics, setIsLoadingLyrics] = useState(false);
+  const [lyricsError, setLyricsError] = useState("");
 
-  // Extract the dominant colour from the current album cover.
+  const artwork = currentTrack?.image;
+  const songId = currentTrack?.songId || currentTrack?.id;
+
+  // LOAD REAL WORD-TIMED LYRICS
+  useEffect(() => {
+    let isCurrentRequest = true;
+
+    async function loadLyrics() {
+      if (!songId) {
+        setLyrics([]);
+        setLyricsError("");
+        setIsLoadingLyrics(false);
+        return;
+      }
+
+      try {
+        setIsLoadingLyrics(true);
+        setLyricsError("");
+        setLyrics([]);
+
+        const data = await getSongLyrics(songId);
+
+        if (!isCurrentRequest) return;
+
+        if (!Array.isArray(data.words)) {
+          throw new Error("Invalid lyrics data received.");
+        }
+
+        setLyrics(data.words);
+      } catch (error) {
+        if (isCurrentRequest) {
+          setLyrics([]);
+          setLyricsError(
+            error.message || "Unable to load lyrics."
+          );
+        }
+      } finally {
+        if (isCurrentRequest) {
+          setIsLoadingLyrics(false);
+        }
+      }
+    }
+
+    loadLyrics();
+
+    return () => {
+      isCurrentRequest = false;
+    };
+  }, [songId]);
+
+  // EXTRACT DOMINANT COLOUR FROM ARTWORK
   useEffect(() => {
     if (!artwork) return;
 
     const image = new Image();
+    image.crossOrigin = "anonymous";
     image.src = artwork;
 
     image.onload = () => {
       try {
         const canvas = document.createElement("canvas");
         const context = canvas.getContext("2d");
+
+        if (!context) return;
 
         canvas.width = 32;
         canvas.height = 32;
@@ -74,8 +113,6 @@ export default function LyricsExperience() {
           const g = pixels[i + 1];
           const b = pixels[i + 2];
 
-          // Ignore almost-black pixels so the glow
-          // follows the artwork's visible colours.
           if (r + g + b < 75) continue;
 
           red += r;
@@ -95,27 +132,37 @@ export default function LyricsExperience() {
     };
   }, [artwork]);
 
+  // FIND THE WORD THAT MATCHES THE AUDIO TIMELINE
   const activeIndex = useMemo(() => {
-    const time = currentTime % CYCLE_DURATION;
+    return lyrics.findIndex((item) => {
+      const start = Number(item.start);
+      const end = Number(item.end);
 
-    return demoLyrics.findIndex(
-      (item) => time >= item.start && time < item.end
-    );
-  }, [currentTime]);
+      return (
+        Number.isFinite(start) &&
+        Number.isFinite(end) &&
+        currentTime >= start &&
+        currentTime < end
+      );
+    });
+  }, [lyrics, currentTime]);
 
   const activeWord =
-    activeIndex >= 0 ? demoLyrics[activeIndex].word : "";
+    activeIndex >= 0
+      ? lyrics[activeIndex].text
+      : "";
 
   const previousWord =
     activeIndex > 0
-      ? demoLyrics[activeIndex - 1].word
+      ? lyrics[activeIndex - 1].text
       : "";
 
   const nextWord =
-    activeIndex >= 0 && activeIndex < demoLyrics.length - 1
-      ? demoLyrics[activeIndex + 1].word
+    activeIndex >= 0 && activeIndex < lyrics.length - 1
+      ? lyrics[activeIndex + 1].text
       : "";
 
+  // FULLSCREEN
   const toggleFullscreen = async () => {
     const screen = document.querySelector(".cinematic-lyrics");
     if (!screen) return;
@@ -157,7 +204,7 @@ export default function LyricsExperience() {
       className="cinematic-lyrics"
       style={{ "--cover-rgb": coverColor }}
     >
-      {/* Full-screen artwork atmosphere */}
+      {/* FULLSCREEN ARTWORK ATMOSPHERE */}
       <div
         className="lyrics-background"
         style={{ backgroundImage: `url("${artwork}")` }}
@@ -166,7 +213,7 @@ export default function LyricsExperience() {
       <div className="lyrics-background-tint" />
       <div className="lyrics-vignette" />
 
-      {/* Header */}
+      {/* HEADER */}
       <header className="lyrics-topbar">
         <Link
           href="/"
@@ -197,10 +244,9 @@ export default function LyricsExperience() {
         </button>
       </header>
 
-      {/* Main visual composition */}
+      {/* MAIN VISUAL COMPOSITION */}
       <section className="lyrics-composition">
-
-        {/* Portrait artwork display */}
+        {/* PORTRAIT ARTWORK */}
         <aside className="lyrics-artwork-panel">
           <div className="lyrics-artwork-frame">
             <img
@@ -221,7 +267,7 @@ export default function LyricsExperience() {
           </div>
         </aside>
 
-        {/* Wide lyric display */}
+        {/* WORD-BY-WORD LYRICS DISPLAY */}
         <div className="lyrics-display-panel">
           <div
             className="lyrics-display-art"
@@ -238,20 +284,36 @@ export default function LyricsExperience() {
           </div>
 
           <div className="lyrics-words">
-            <span className="lyrics-side-word lyrics-side-left">
-              {previousWord}
-            </span>
+            {isLoadingLyrics ? (
+              <span className="lyrics-main-word">
+                Loading lyrics...
+              </span>
+            ) : lyricsError ? (
+              <span className="lyrics-main-word">
+                Lyrics could not be loaded
+              </span>
+            ) : lyrics.length === 0 ? (
+              <span className="lyrics-main-word">
+                No lyrics available
+              </span>
+            ) : (
+              <>
+                <span className="lyrics-side-word lyrics-side-left">
+                  {previousWord}
+                </span>
 
-            <span
-              className="lyrics-main-word"
-              key={`${activeWord}-${Math.floor(currentTime / CYCLE_DURATION)}`}
-            >
-              {activeWord}
-            </span>
+                <span
+                  className="lyrics-main-word"
+                  key={`${activeIndex}-${activeIndex >= 0 ? lyrics[activeIndex].start : "empty"}`}
+                >
+                  {activeWord}
+                </span>
 
-            <span className="lyrics-side-word lyrics-side-right">
-              {nextWord}
-            </span>
+                <span className="lyrics-side-word lyrics-side-right">
+                  {nextWord}
+                </span>
+              </>
+            )}
           </div>
 
           <div className="lyrics-flow-ribbon">
@@ -264,7 +326,7 @@ export default function LyricsExperience() {
         </div>
       </section>
 
-      {/* Playback controls */}
+      {/* PLAYBACK CONTROLS */}
       <footer className="lyrics-bottom-controls">
         <button
           className="lyrics-play-button"

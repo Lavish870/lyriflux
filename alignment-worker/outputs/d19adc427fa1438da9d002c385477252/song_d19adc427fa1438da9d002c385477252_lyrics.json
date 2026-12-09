@@ -1,0 +1,1617 @@
+{
+  "language": "en",
+  "words": [
+    {
+      "text": "I",
+      "start": 18.228,
+      "end": 18.288,
+      "lineId": 0,
+      "confidence": 0.733
+    },
+    {
+      "text": "wanna",
+      "start": 18.328,
+      "end": 18.728,
+      "lineId": 0,
+      "confidence": 0.846
+    },
+    {
+      "text": "be",
+      "start": 18.788,
+      "end": 19.009,
+      "lineId": 0,
+      "confidence": 0.864
+    },
+    {
+      "text": "your",
+      "start": 19.049,
+      "end": 19.229,
+      "lineId": 0,
+      "confidence": 0.453
+    },
+    {
+      "text": "vacuum",
+      "start": 19.249,
+      "end": 19.769,
+      "lineId": 0,
+      "confidence": 0.714
+    },
+    {
+      "text": "cleaner",
+      "start": 19.809,
+      "end": 20.73,
+      "lineId": 0,
+      "confidence": 0.835
+    },
+    {
+      "text": "Breathing",
+      "start": 22.051,
+      "end": 22.811,
+      "lineId": 0,
+      "confidence": 0.831
+    },
+    {
+      "text": "in",
+      "start": 22.831,
+      "end": 22.972,
+      "lineId": 0,
+      "confidence": 0.394
+    },
+    {
+      "text": "your",
+      "start": 23.012,
+      "end": 23.152,
+      "lineId": 0,
+      "confidence": 0.363
+    },
+    {
+      "text": "dust",
+      "start": 23.212,
+      "end": 23.912,
+      "lineId": 0,
+      "confidence": 0.79
+    },
+    {
+      "text": "I",
+      "start": 25.333,
+      "end": 25.393,
+      "lineId": 0,
+      "confidence": 0.767
+    },
+    {
+      "text": "wanna",
+      "start": 25.433,
+      "end": 25.814,
+      "lineId": 0,
+      "confidence": 0.833
+    },
+    {
+      "text": "be",
+      "start": 25.874,
+      "end": 26.034,
+      "lineId": 0,
+      "confidence": 0.792
+    },
+    {
+      "text": "your",
+      "start": 26.054,
+      "end": 26.194,
+      "lineId": 0,
+      "confidence": 0.183
+    },
+    {
+      "text": "fought",
+      "start": 26.314,
+      "end": 26.654,
+      "lineId": 0,
+      "confidence": 0.525
+    },
+    {
+      "text": "cartooner",
+      "start": 26.714,
+      "end": 27.935,
+      "lineId": 0,
+      "confidence": 0.707
+    },
+    {
+      "text": "I",
+      "start": 29.516,
+      "end": 29.677,
+      "lineId": 0,
+      "confidence": 0.71
+    },
+    {
+      "text": "will",
+      "start": 29.697,
+      "end": 29.897,
+      "lineId": 0,
+      "confidence": 0.507
+    },
+    {
+      "text": "never",
+      "start": 29.937,
+      "end": 30.277,
+      "lineId": 0,
+      "confidence": 0.665
+    },
+    {
+      "text": "rust",
+      "start": 30.377,
+      "end": 31.098,
+      "lineId": 0,
+      "confidence": 0.766
+    },
+    {
+      "text": "If",
+      "start": 32.839,
+      "end": 32.939,
+      "lineId": 0,
+      "confidence": 0.954
+    },
+    {
+      "text": "you",
+      "start": 32.979,
+      "end": 33.199,
+      "lineId": 0,
+      "confidence": 0.762
+    },
+    {
+      "text": "like",
+      "start": 33.239,
+      "end": 33.479,
+      "lineId": 0,
+      "confidence": 0.82
+    },
+    {
+      "text": "your",
+      "start": 33.499,
+      "end": 33.6,
+      "lineId": 0,
+      "confidence": 0.14
+    },
+    {
+      "text": "coffee",
+      "start": 33.64,
+      "end": 34.1,
+      "lineId": 0,
+      "confidence": 0.688
+    },
+    {
+      "text": "pot",
+      "start": 34.14,
+      "end": 35.121,
+      "lineId": 0,
+      "confidence": 0.793
+    },
+    {
+      "text": "Let",
+      "start": 36.362,
+      "end": 36.582,
+      "lineId": 0,
+      "confidence": 0.917
+    },
+    {
+      "text": "me",
+      "start": 36.602,
+      "end": 36.742,
+      "lineId": 0,
+      "confidence": 0.951
+    },
+    {
+      "text": "be",
+      "start": 36.802,
+      "end": 37.002,
+      "lineId": 0,
+      "confidence": 0.862
+    },
+    {
+      "text": "your",
+      "start": 37.022,
+      "end": 37.182,
+      "lineId": 0,
+      "confidence": 0.455
+    },
+    {
+      "text": "coffee",
+      "start": 37.242,
+      "end": 37.823,
+      "lineId": 0,
+      "confidence": 0.809
+    },
+    {
+      "text": "pot",
+      "start": 37.883,
+      "end": 39.804,
+      "lineId": 0,
+      "confidence": 0.898
+    },
+    {
+      "text": "You",
+      "start": 39.864,
+      "end": 40.184,
+      "lineId": 0,
+      "confidence": 0.853
+    },
+    {
+      "text": "call",
+      "start": 40.285,
+      "end": 40.745,
+      "lineId": 0,
+      "confidence": 0.563
+    },
+    {
+      "text": "the",
+      "start": 40.805,
+      "end": 40.885,
+      "lineId": 0,
+      "confidence": 0.028
+    },
+    {
+      "text": "shots",
+      "start": 40.965,
+      "end": 41.385,
+      "lineId": 0,
+      "confidence": 0.907
+    },
+    {
+      "text": "baby",
+      "start": 41.485,
+      "end": 42.026,
+      "lineId": 0,
+      "confidence": 0.655
+    },
+    {
+      "text": "I",
+      "start": 42.406,
+      "end": 42.546,
+      "lineId": 0,
+      "confidence": 0.702
+    },
+    {
+      "text": "just",
+      "start": 42.586,
+      "end": 42.826,
+      "lineId": 0,
+      "confidence": 0.818
+    },
+    {
+      "text": "wanna",
+      "start": 42.967,
+      "end": 43.407,
+      "lineId": 0,
+      "confidence": 0.836
+    },
+    {
+      "text": "be",
+      "start": 43.467,
+      "end": 43.847,
+      "lineId": 0,
+      "confidence": 0.816
+    },
+    {
+      "text": "your",
+      "start": 43.887,
+      "end": 44.328,
+      "lineId": 0,
+      "confidence": 0.445
+    },
+    {
+      "text": "Secrets",
+      "start": 46.485,
+      "end": 47.406,
+      "lineId": 0,
+      "confidence": 0.903
+    },
+    {
+      "text": "I",
+      "start": 47.766,
+      "end": 47.866,
+      "lineId": 0,
+      "confidence": 0.89
+    },
+    {
+      "text": "have",
+      "start": 47.926,
+      "end": 48.246,
+      "lineId": 0,
+      "confidence": 0.978
+    },
+    {
+      "text": "held",
+      "start": 48.306,
+      "end": 48.606,
+      "lineId": 0,
+      "confidence": 0.92
+    },
+    {
+      "text": "in",
+      "start": 48.686,
+      "end": 48.746,
+      "lineId": 0,
+      "confidence": 0.951
+    },
+    {
+      "text": "my",
+      "start": 48.806,
+      "end": 49.146,
+      "lineId": 0,
+      "confidence": 0.992
+    },
+    {
+      "text": "heart",
+      "start": 49.206,
+      "end": 49.647,
+      "lineId": 0,
+      "confidence": 0.575
+    },
+    {
+      "text": "Are",
+      "start": 50.307,
+      "end": 50.427,
+      "lineId": 0,
+      "confidence": 0.445
+    },
+    {
+      "text": "harder",
+      "start": 50.527,
+      "end": 51.428,
+      "lineId": 0,
+      "confidence": 0.856
+    },
+    {
+      "text": "to",
+      "start": 51.468,
+      "end": 51.748,
+      "lineId": 0,
+      "confidence": 0.974
+    },
+    {
+      "text": "hide",
+      "start": 51.868,
+      "end": 52.188,
+      "lineId": 0,
+      "confidence": 0.609
+    },
+    {
+      "text": "than",
+      "start": 52.208,
+      "end": 52.368,
+      "lineId": 0,
+      "confidence": 0.516
+    },
+    {
+      "text": "I",
+      "start": 52.508,
+      "end": 52.648,
+      "lineId": 0,
+      "confidence": 0.763
+    },
+    {
+      "text": "thought",
+      "start": 52.708,
+      "end": 53.128,
+      "lineId": 0,
+      "confidence": 0.561
+    },
+    {
+      "text": "Maybe",
+      "start": 53.669,
+      "end": 54.509,
+      "lineId": 0,
+      "confidence": 0.722
+    },
+    {
+      "text": "I",
+      "start": 54.869,
+      "end": 55.009,
+      "lineId": 0,
+      "confidence": 0.689
+    },
+    {
+      "text": "just",
+      "start": 55.069,
+      "end": 55.349,
+      "lineId": 0,
+      "confidence": 0.746
+    },
+    {
+      "text": "wanna",
+      "start": 55.43,
+      "end": 55.85,
+      "lineId": 0,
+      "confidence": 0.67
+    },
+    {
+      "text": "be",
+      "start": 55.93,
+      "end": 56.29,
+      "lineId": 0,
+      "confidence": 0.803
+    },
+    {
+      "text": "yours",
+      "start": 56.33,
+      "end": 56.77,
+      "lineId": 0,
+      "confidence": 0.786
+    },
+    {
+      "text": "I",
+      "start": 56.97,
+      "end": 57.15,
+      "lineId": 0,
+      "confidence": 0.774
+    },
+    {
+      "text": "wanna",
+      "start": 57.19,
+      "end": 57.631,
+      "lineId": 0,
+      "confidence": 0.775
+    },
+    {
+      "text": "be",
+      "start": 57.711,
+      "end": 58.091,
+      "lineId": 0,
+      "confidence": 0.882
+    },
+    {
+      "text": "yours",
+      "start": 58.171,
+      "end": 58.551,
+      "lineId": 0,
+      "confidence": 0.57
+    },
+    {
+      "text": "I",
+      "start": 58.771,
+      "end": 58.971,
+      "lineId": 0,
+      "confidence": 0.717
+    },
+    {
+      "text": "wanna",
+      "start": 59.031,
+      "end": 59.411,
+      "lineId": 0,
+      "confidence": 0.77
+    },
+    {
+      "text": "be",
+      "start": 59.492,
+      "end": 59.892,
+      "lineId": 0,
+      "confidence": 0.861
+    },
+    {
+      "text": "yours",
+      "start": 59.972,
+      "end": 61.653,
+      "lineId": 0,
+      "confidence": 0.526
+    },
+    {
+      "text": "Wanna",
+      "start": 62.553,
+      "end": 62.953,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "be",
+      "start": 63.013,
+      "end": 63.433,
+      "lineId": 0,
+      "confidence": 0.878
+    },
+    {
+      "text": "yours",
+      "start": 63.513,
+      "end": 65.254,
+      "lineId": 0,
+      "confidence": 0.476
+    },
+    {
+      "text": "Wanna",
+      "start": 66.075,
+      "end": 66.475,
+      "lineId": 0,
+      "confidence": 0.72
+    },
+    {
+      "text": "be",
+      "start": 66.555,
+      "end": 66.975,
+      "lineId": 0,
+      "confidence": 0.862
+    },
+    {
+      "text": "yours",
+      "start": 67.055,
+      "end": 68.776,
+      "lineId": 0,
+      "confidence": 0.489
+    },
+    {
+      "text": "Wanna",
+      "start": 69.616,
+      "end": 69.957,
+      "lineId": 0,
+      "confidence": 0.548
+    },
+    {
+      "text": "be",
+      "start": 69.977,
+      "end": 70.057,
+      "lineId": 0,
+      "confidence": 0.326
+    },
+    {
+      "text": "yours",
+      "start": 70.357,
+      "end": 72.218,
+      "lineId": 0,
+      "confidence": 0.477
+    },
+    {
+      "text": "Let",
+      "start": 75.197,
+      "end": 75.417,
+      "lineId": 0,
+      "confidence": 0.992
+    },
+    {
+      "text": "me",
+      "start": 75.457,
+      "end": 75.597,
+      "lineId": 0,
+      "confidence": 0.977
+    },
+    {
+      "text": "be",
+      "start": 75.657,
+      "end": 75.877,
+      "lineId": 0,
+      "confidence": 0.974
+    },
+    {
+      "text": "your",
+      "start": 75.937,
+      "end": 76.138,
+      "lineId": 0,
+      "confidence": 0.635
+    },
+    {
+      "text": "lekkie",
+      "start": 76.158,
+      "end": 76.638,
+      "lineId": 0,
+      "confidence": 0.785
+    },
+    {
+      "text": "meter",
+      "start": 76.678,
+      "end": 77.478,
+      "lineId": 0,
+      "confidence": 0.82
+    },
+    {
+      "text": "And",
+      "start": 77.498,
+      "end": 77.558,
+      "lineId": 0,
+      "confidence": 0.001
+    },
+    {
+      "text": "I'll",
+      "start": 79.239,
+      "end": 79.399,
+      "lineId": 0,
+      "confidence": 0.324
+    },
+    {
+      "text": "never",
+      "start": 79.459,
+      "end": 79.919,
+      "lineId": 0,
+      "confidence": 0.897
+    },
+    {
+      "text": "run",
+      "start": 79.939,
+      "end": 80.2,
+      "lineId": 0,
+      "confidence": 0.778
+    },
+    {
+      "text": "out",
+      "start": 80.56,
+      "end": 80.74,
+      "lineId": 0,
+      "confidence": 0.57
+    },
+    {
+      "text": "Let",
+      "start": 81.62,
+      "end": 81.9,
+      "lineId": 0,
+      "confidence": 0.942
+    },
+    {
+      "text": "me",
+      "start": 82.06,
+      "end": 82.441,
+      "lineId": 0,
+      "confidence": 0.995
+    },
+    {
+      "text": "be",
+      "start": 82.541,
+      "end": 82.741,
+      "lineId": 0,
+      "confidence": 0.895
+    },
+    {
+      "text": "the",
+      "start": 82.781,
+      "end": 82.881,
+      "lineId": 0,
+      "confidence": 0.89
+    },
+    {
+      "text": "portable",
+      "start": 82.981,
+      "end": 83.601,
+      "lineId": 0,
+      "confidence": 0.782
+    },
+    {
+      "text": "heater",
+      "start": 83.681,
+      "end": 84.862,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "That",
+      "start": 85.882,
+      "end": 86.042,
+      "lineId": 0,
+      "confidence": 0.338
+    },
+    {
+      "text": "y'all",
+      "start": 86.102,
+      "end": 86.563,
+      "lineId": 0,
+      "confidence": 0.759
+    },
+    {
+      "text": "be",
+      "start": 86.583,
+      "end": 86.763,
+      "lineId": 0,
+      "confidence": 0.767
+    },
+    {
+      "text": "cold",
+      "start": 86.843,
+      "end": 87.243,
+      "lineId": 0,
+      "confidence": 0.924
+    },
+    {
+      "text": "without",
+      "start": 87.303,
+      "end": 88.283,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "I",
+      "start": 89.344,
+      "end": 89.404,
+      "lineId": 0,
+      "confidence": 0.563
+    },
+    {
+      "text": "wanna",
+      "start": 89.444,
+      "end": 89.864,
+      "lineId": 0,
+      "confidence": 0.774
+    },
+    {
+      "text": "be",
+      "start": 89.884,
+      "end": 90.144,
+      "lineId": 0,
+      "confidence": 0.89
+    },
+    {
+      "text": "a",
+      "start": 90.164,
+      "end": 90.184,
+      "lineId": 0,
+      "confidence": 0.33
+    },
+    {
+      "text": "steady",
+      "start": 90.304,
+      "end": 91.565,
+      "lineId": 0,
+      "confidence": 0.506
+    },
+    {
+      "text": "lotion",
+      "start": 91.585,
+      "end": 92.706,
+      "lineId": 0,
+      "confidence": 0.383
+    },
+    {
+      "text": "Hold",
+      "start": 92.966,
+      "end": 93.226,
+      "lineId": 0,
+      "confidence": 0.833
+    },
+    {
+      "text": "your",
+      "start": 93.246,
+      "end": 93.386,
+      "lineId": 0,
+      "confidence": 0.65
+    },
+    {
+      "text": "head",
+      "start": 93.426,
+      "end": 93.706,
+      "lineId": 0,
+      "confidence": 0.87
+    },
+    {
+      "text": "in",
+      "start": 93.746,
+      "end": 93.826,
+      "lineId": 0,
+      "confidence": 0.445
+    },
+    {
+      "text": "deep",
+      "start": 93.866,
+      "end": 94.106,
+      "lineId": 0,
+      "confidence": 0.815
+    },
+    {
+      "text": "devotion",
+      "start": 94.146,
+      "end": 95.107,
+      "lineId": 0,
+      "confidence": 0.513
+    },
+    {
+      "text": "At",
+      "start": 96.407,
+      "end": 96.567,
+      "lineId": 0,
+      "confidence": 0.868
+    },
+    {
+      "text": "least",
+      "start": 96.748,
+      "end": 97.188,
+      "lineId": 0,
+      "confidence": 0.935
+    },
+    {
+      "text": "as",
+      "start": 97.268,
+      "end": 97.348,
+      "lineId": 0,
+      "confidence": 0.832
+    },
+    {
+      "text": "deep",
+      "start": 97.408,
+      "end": 97.688,
+      "lineId": 0,
+      "confidence": 0.968
+    },
+    {
+      "text": "as",
+      "start": 97.748,
+      "end": 97.848,
+      "lineId": 0,
+      "confidence": 0.718
+    },
+    {
+      "text": "the",
+      "start": 97.888,
+      "end": 98.008,
+      "lineId": 0,
+      "confidence": 0.868
+    },
+    {
+      "text": "Pacific",
+      "start": 98.108,
+      "end": 98.789,
+      "lineId": 0,
+      "confidence": 0.888
+    },
+    {
+      "text": "Ocean",
+      "start": 98.989,
+      "end": 99.369,
+      "lineId": 0,
+      "confidence": 0.891
+    },
+    {
+      "text": "I",
+      "start": 99.629,
+      "end": 99.749,
+      "lineId": 0,
+      "confidence": 0.499
+    },
+    {
+      "text": "wanna",
+      "start": 99.849,
+      "end": 100.289,
+      "lineId": 0,
+      "confidence": 0.801
+    },
+    {
+      "text": "be",
+      "start": 100.349,
+      "end": 100.709,
+      "lineId": 0,
+      "confidence": 0.826
+    },
+    {
+      "text": "your",
+      "start": 100.77,
+      "end": 101.39,
+      "lineId": 0,
+      "confidence": 0.625
+    },
+    {
+      "text": "Secrets",
+      "start": 103.362,
+      "end": 104.143,
+      "lineId": 0,
+      "confidence": 0.8
+    },
+    {
+      "text": "I",
+      "start": 104.583,
+      "end": 104.763,
+      "lineId": 0,
+      "confidence": 0.861
+    },
+    {
+      "text": "have",
+      "start": 104.823,
+      "end": 105.124,
+      "lineId": 0,
+      "confidence": 0.858
+    },
+    {
+      "text": "held",
+      "start": 105.164,
+      "end": 105.484,
+      "lineId": 0,
+      "confidence": 0.9
+    },
+    {
+      "text": "in",
+      "start": 105.584,
+      "end": 105.644,
+      "lineId": 0,
+      "confidence": 0.962
+    },
+    {
+      "text": "my",
+      "start": 105.704,
+      "end": 106.004,
+      "lineId": 0,
+      "confidence": 0.942
+    },
+    {
+      "text": "heart",
+      "start": 106.064,
+      "end": 106.545,
+      "lineId": 0,
+      "confidence": 0.624
+    },
+    {
+      "text": "Are",
+      "start": 107.185,
+      "end": 107.285,
+      "lineId": 0,
+      "confidence": 0.429
+    },
+    {
+      "text": "harder",
+      "start": 107.406,
+      "end": 108.246,
+      "lineId": 0,
+      "confidence": 0.827
+    },
+    {
+      "text": "to",
+      "start": 108.346,
+      "end": 108.667,
+      "lineId": 0,
+      "confidence": 0.877
+    },
+    {
+      "text": "hide",
+      "start": 108.807,
+      "end": 109.107,
+      "lineId": 0,
+      "confidence": 0.466
+    },
+    {
+      "text": "than",
+      "start": 109.127,
+      "end": 109.267,
+      "lineId": 0,
+      "confidence": 0.482
+    },
+    {
+      "text": "I",
+      "start": 109.427,
+      "end": 109.487,
+      "lineId": 0,
+      "confidence": 0.663
+    },
+    {
+      "text": "thought",
+      "start": 109.587,
+      "end": 110.008,
+      "lineId": 0,
+      "confidence": 0.492
+    },
+    {
+      "text": "Maybe",
+      "start": 110.528,
+      "end": 111.409,
+      "lineId": 0,
+      "confidence": 0.716
+    },
+    {
+      "text": "I",
+      "start": 111.749,
+      "end": 111.869,
+      "lineId": 0,
+      "confidence": 0.651
+    },
+    {
+      "text": "just",
+      "start": 111.929,
+      "end": 112.23,
+      "lineId": 0,
+      "confidence": 0.888
+    },
+    {
+      "text": "wanna",
+      "start": 112.33,
+      "end": 112.79,
+      "lineId": 0,
+      "confidence": 0.783
+    },
+    {
+      "text": "be",
+      "start": 112.85,
+      "end": 113.19,
+      "lineId": 0,
+      "confidence": 0.856
+    },
+    {
+      "text": "yours",
+      "start": 113.25,
+      "end": 113.731,
+      "lineId": 0,
+      "confidence": 0.684
+    },
+    {
+      "text": "I",
+      "start": 113.891,
+      "end": 114.051,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "wanna",
+      "start": 114.131,
+      "end": 114.552,
+      "lineId": 0,
+      "confidence": 0.606
+    },
+    {
+      "text": "be",
+      "start": 114.612,
+      "end": 114.972,
+      "lineId": 0,
+      "confidence": 0.861
+    },
+    {
+      "text": "yours",
+      "start": 115.072,
+      "end": 115.532,
+      "lineId": 0,
+      "confidence": 0.642
+    },
+    {
+      "text": "I",
+      "start": 115.713,
+      "end": 115.853,
+      "lineId": 0,
+      "confidence": 0.719
+    },
+    {
+      "text": "wanna",
+      "start": 115.933,
+      "end": 116.333,
+      "lineId": 0,
+      "confidence": 0.624
+    },
+    {
+      "text": "be",
+      "start": 116.393,
+      "end": 116.773,
+      "lineId": 0,
+      "confidence": 0.9
+    },
+    {
+      "text": "yours",
+      "start": 116.873,
+      "end": 118.635,
+      "lineId": 0,
+      "confidence": 0.59
+    },
+    {
+      "text": "Wanna",
+      "start": 119.416,
+      "end": 119.856,
+      "lineId": 0,
+      "confidence": 0.598
+    },
+    {
+      "text": "be",
+      "start": 119.916,
+      "end": 120.296,
+      "lineId": 0,
+      "confidence": 0.814
+    },
+    {
+      "text": "yours",
+      "start": 120.316,
+      "end": 122.138,
+      "lineId": 0,
+      "confidence": 0.478
+    },
+    {
+      "text": "Wanna",
+      "start": 122.979,
+      "end": 123.399,
+      "lineId": 0,
+      "confidence": 0.764
+    },
+    {
+      "text": "be",
+      "start": 123.459,
+      "end": 123.859,
+      "lineId": 0,
+      "confidence": 0.885
+    },
+    {
+      "text": "yours",
+      "start": 123.939,
+      "end": 125.701,
+      "lineId": 0,
+      "confidence": 0.585
+    },
+    {
+      "text": "Wanna",
+      "start": 126.522,
+      "end": 126.962,
+      "lineId": 0,
+      "confidence": 0.772
+    },
+    {
+      "text": "be",
+      "start": 127.022,
+      "end": 127.442,
+      "lineId": 0,
+      "confidence": 0.884
+    },
+    {
+      "text": "yours",
+      "start": 127.542,
+      "end": 128.804,
+      "lineId": 0,
+      "confidence": 0.366
+    },
+    {
+      "text": "Wanna",
+      "start": 129.972,
+      "end": 130.532,
+      "lineId": 0,
+      "confidence": 0.465
+    },
+    {
+      "text": "be",
+      "start": 130.572,
+      "end": 130.992,
+      "lineId": 0,
+      "confidence": 0.932
+    },
+    {
+      "text": "yours,",
+      "start": 131.053,
+      "end": 132.813,
+      "lineId": 0,
+      "confidence": 0.605
+    },
+    {
+      "text": "wanna",
+      "start": 133.594,
+      "end": 134.054,
+      "lineId": 0,
+      "confidence": 0.552
+    },
+    {
+      "text": "be",
+      "start": 134.114,
+      "end": 134.574,
+      "lineId": 0,
+      "confidence": 0.909
+    },
+    {
+      "text": "yours",
+      "start": 135.334,
+      "end": 136.275,
+      "lineId": 0,
+      "confidence": 0.726
+    },
+    {
+      "text": "Wanna",
+      "start": 137.135,
+      "end": 137.596,
+      "lineId": 0,
+      "confidence": 0.487
+    },
+    {
+      "text": "be",
+      "start": 137.656,
+      "end": 138.136,
+      "lineId": 0,
+      "confidence": 0.894
+    },
+    {
+      "text": "yours,",
+      "start": 138.156,
+      "end": 140.077,
+      "lineId": 0,
+      "confidence": 0.645
+    },
+    {
+      "text": "wanna",
+      "start": 140.737,
+      "end": 141.157,
+      "lineId": 0,
+      "confidence": 0.465
+    },
+    {
+      "text": "be",
+      "start": 141.217,
+      "end": 141.697,
+      "lineId": 0,
+      "confidence": 0.889
+    },
+    {
+      "text": "yours",
+      "start": 141.717,
+      "end": 143.558,
+      "lineId": 0,
+      "confidence": 0.626
+    },
+    {
+      "text": "Wanna",
+      "start": 144.399,
+      "end": 144.719,
+      "lineId": 0,
+      "confidence": 0.625
+    },
+    {
+      "text": "be",
+      "start": 144.779,
+      "end": 145.119,
+      "lineId": 0,
+      "confidence": 0.909
+    },
+    {
+      "text": "yours,",
+      "start": 145.159,
+      "end": 145.399,
+      "lineId": 0,
+      "confidence": 0.331
+    },
+    {
+      "text": "wanna",
+      "start": 146.26,
+      "end": 146.74,
+      "lineId": 0,
+      "confidence": 0.345
+    },
+    {
+      "text": "be",
+      "start": 146.78,
+      "end": 147.0,
+      "lineId": 0,
+      "confidence": 0.94
+    },
+    {
+      "text": "your",
+      "start": 147.02,
+      "end": 147.22,
+      "lineId": 0,
+      "confidence": 0.438
+    },
+    {
+      "text": "vacuum",
+      "start": 147.24,
+      "end": 147.78,
+      "lineId": 0,
+      "confidence": 0.623
+    },
+    {
+      "text": "cleaner",
+      "start": 147.82,
+      "end": 148.721,
+      "lineId": 0,
+      "confidence": 0.588
+    },
+    {
+      "text": "Breathing",
+      "start": 150.118,
+      "end": 150.719,
+      "lineId": 0,
+      "confidence": 0.41
+    },
+    {
+      "text": "in",
+      "start": 150.859,
+      "end": 150.959,
+      "lineId": 0,
+      "confidence": 0.564
+    },
+    {
+      "text": "your",
+      "start": 150.999,
+      "end": 151.139,
+      "lineId": 0,
+      "confidence": 0.21
+    },
+    {
+      "text": "dust",
+      "start": 151.199,
+      "end": 151.479,
+      "lineId": 0,
+      "confidence": 0.618
+    },
+    {
+      "text": "I",
+      "start": 151.659,
+      "end": 151.819,
+      "lineId": 0,
+      "confidence": 0.85
+    },
+    {
+      "text": "wanna",
+      "start": 153.441,
+      "end": 153.781,
+      "lineId": 0,
+      "confidence": 0.358
+    },
+    {
+      "text": "be",
+      "start": 153.861,
+      "end": 153.961,
+      "lineId": 0,
+      "confidence": 0.38
+    },
+    {
+      "text": "as",
+      "start": 154.041,
+      "end": 154.181,
+      "lineId": 0,
+      "confidence": 0.411
+    },
+    {
+      "text": "far",
+      "start": 154.301,
+      "end": 154.641,
+      "lineId": 0,
+      "confidence": 0.563
+    },
+    {
+      "text": "caught",
+      "start": 154.742,
+      "end": 155.082,
+      "lineId": 0,
+      "confidence": 0.405
+    },
+    {
+      "text": "seen",
+      "start": 155.262,
+      "end": 155.522,
+      "lineId": 0,
+      "confidence": 0.31
+    },
+    {
+      "text": "as",
+      "start": 155.542,
+      "end": 155.582,
+      "lineId": 0,
+      "confidence": 0.002
+    },
+    {
+      "text": "I",
+      "start": 155.682,
+      "end": 155.782,
+      "lineId": 0,
+      "confidence": 0.747
+    },
+    {
+      "text": "will",
+      "start": 155.802,
+      "end": 155.902,
+      "lineId": 0,
+      "confidence": 0.122
+    },
+    {
+      "text": "never",
+      "start": 155.922,
+      "end": 156.263,
+      "lineId": 0,
+      "confidence": 0.561
+    },
+    {
+      "text": "run",
+      "start": 156.323,
+      "end": 157.804,
+      "lineId": 0,
+      "confidence": 0.612
+    },
+    {
+      "text": "I",
+      "start": 157.824,
+      "end": 157.844,
+      "lineId": 0,
+      "confidence": 0.001
+    },
+    {
+      "text": "just",
+      "start": 157.904,
+      "end": 158.124,
+      "lineId": 0,
+      "confidence": 0.364
+    },
+    {
+      "text": "wanna",
+      "start": 158.164,
+      "end": 158.484,
+      "lineId": 0,
+      "confidence": 0.561
+    },
+    {
+      "text": "be",
+      "start": 158.504,
+      "end": 158.624,
+      "lineId": 0,
+      "confidence": 0.618
+    },
+    {
+      "text": "young",
+      "start": 158.664,
+      "end": 158.925,
+      "lineId": 0,
+      "confidence": 0.176
+    },
+    {
+      "text": "I",
+      "start": 159.085,
+      "end": 159.845,
+      "lineId": 0,
+      "confidence": 0.947
+    },
+    {
+      "text": "just",
+      "start": 159.925,
+      "end": 160.186,
+      "lineId": 0,
+      "confidence": 0.402
+    },
+    {
+      "text": "wanna",
+      "start": 160.406,
+      "end": 160.706,
+      "lineId": 0,
+      "confidence": 0.367
+    },
+    {
+      "text": "be",
+      "start": 160.806,
+      "end": 161.226,
+      "lineId": 0,
+      "confidence": 0.87
+    },
+    {
+      "text": "young",
+      "start": 161.306,
+      "end": 161.967,
+      "lineId": 0,
+      "confidence": 0.604
+    },
+    {
+      "text": "I",
+      "start": 163.268,
+      "end": 163.368,
+      "lineId": 0,
+      "confidence": 0.746
+    },
+    {
+      "text": "just",
+      "start": 163.428,
+      "end": 163.668,
+      "lineId": 0,
+      "confidence": 0.533
+    },
+    {
+      "text": "wanna",
+      "start": 163.828,
+      "end": 164.289,
+      "lineId": 0,
+      "confidence": 0.371
+    },
+    {
+      "text": "be",
+      "start": 164.329,
+      "end": 164.649,
+      "lineId": 0,
+      "confidence": 0.878
+    },
+    {
+      "text": "young",
+      "start": 164.989,
+      "end": 165.529,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "I",
+      "start": 166.23,
+      "end": 166.95,
+      "lineId": 0,
+      "confidence": 0.965
+    },
+    {
+      "text": "just",
+      "start": 167.011,
+      "end": 167.291,
+      "lineId": 0,
+      "confidence": 0.544
+    },
+    {
+      "text": "wanna",
+      "start": 167.471,
+      "end": 167.831,
+      "lineId": 0,
+      "confidence": 0.36
+    },
+    {
+      "text": "be",
+      "start": 167.911,
+      "end": 168.352,
+      "lineId": 0,
+      "confidence": 0.891
+    },
+    {
+      "text": "young",
+      "start": 168.392,
+      "end": 168.912,
+      "lineId": 0,
+      "confidence": 0.503
+    }
+  ],
+  "validation": {
+    "totalWords": 218,
+    "issueCount": 16,
+    "issues": [
+      {
+        "index": 13,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 23,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 34,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 77,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 85,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 86,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 96,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 104,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 176,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 177,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 184,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 192,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 193,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 195,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 198,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      },
+      {
+        "index": 202,
+        "type": "low_confidence",
+        "message": "Word alignment confidence is low."
+      }
+    ]
+  }
+}
