@@ -65,7 +65,19 @@ export function AudioPlayerProvider({ children }) {
         const data = await getSongs();
 
         if (isMounted) {
-          setSongs(data.songs || []);
+          setSongs(
+            (data.songs || []).map((song) => ({
+              id: song._id,
+              songId: song._id,
+              title: song.title,
+              artist: song.artist,
+              album: song.album || "",
+              image: song.artworkUrl || "/images/default-cover.jpg",
+              audioSrc: song.audioUrl,
+              duration: song.duration || 0,
+              lyricsId: song.lyricsId || null,
+            }))
+          );
         }
       } catch (error) {
         if (isMounted) {
@@ -399,16 +411,18 @@ export function AudioPlayerProvider({ children }) {
 
   // NEXT TRACK
   const nextTrack = useCallback(() => {
-    if (!currentTrack || musicLibrary.length === 0) return;
+    if (!currentTrack || songs.length === 0) return;
 
-    const currentIndex = musicLibrary.findIndex(
+    const currentIndex = songs.findIndex(
       (song) => song.id === currentTrack.id
     );
 
+    if (currentIndex === -1) return;
+
     let nextIndex;
 
-    if (isShuffleOn && musicLibrary.length > 1) {
-      const availableIndexes = musicLibrary
+    if (isShuffleOn && songs.length > 1) {
+      const availableIndexes = songs
         .map((_, index) => index)
         .filter((index) => index !== currentIndex);
 
@@ -417,51 +431,45 @@ export function AudioPlayerProvider({ children }) {
         Math.floor(Math.random() * availableIndexes.length)
         ];
     } else {
-      nextIndex =
-        (currentIndex + 1) % musicLibrary.length;
+      nextIndex = (currentIndex + 1) % songs.length;
     }
 
-    playTrack(musicLibrary[nextIndex]);
-  }, [currentTrack, isShuffleOn, playTrack]);
+    playTrack(songs[nextIndex]);
+  }, [currentTrack, songs, isShuffleOn, playTrack]);
 
   // PREVIOUS TRACK
   const previousTrack = useCallback(() => {
-    if (!currentTrack || musicLibrary.length === 0) return;
+    if (!currentTrack || songs.length === 0) return;
 
-    if (
-      audioRef.current &&
-      audioRef.current.currentTime > 3
-    ) {
+    if (audioRef.current && audioRef.current.currentTime > 3) {
       seek(0);
       return;
     }
 
-    const currentIndex = musicLibrary.findIndex(
+    const currentIndex = songs.findIndex(
       (song) => song.id === currentTrack.id
     );
 
-    const previousIndex =
-      (currentIndex - 1 + musicLibrary.length) %
-      musicLibrary.length;
+    if (currentIndex === -1) return;
 
-    playTrack(musicLibrary[previousIndex]);
-  }, [currentTrack, playTrack, seek]);
+    const previousIndex =
+      (currentIndex - 1 + songs.length) % songs.length;
+
+    playTrack(songs[previousIndex]);
+  }, [currentTrack, songs, playTrack, seek]);
 
   // HANDLE SONG END
   const handleTrackEnded = useCallback(() => {
     if (repeatMode === "one") {
-      if (currentTrack) {
-        playTrack(currentTrack);
-      }
+      if (currentTrack) playTrack(currentTrack);
       return;
     }
 
-    const currentIndex = musicLibrary.findIndex(
+    const currentIndex = songs.findIndex(
       (song) => song.id === currentTrack?.id
     );
 
-    const isLastTrack =
-      currentIndex === musicLibrary.length - 1;
+    const isLastTrack = currentIndex === songs.length - 1;
 
     if (
       repeatMode === "off" &&
@@ -477,6 +485,7 @@ export function AudioPlayerProvider({ children }) {
   }, [
     repeatMode,
     currentTrack,
+    songs,
     isShuffleOn,
     nextTrack,
     playTrack,
@@ -487,6 +496,12 @@ export function AudioPlayerProvider({ children }) {
   // SHARED PLAYER STATE
   const value = useMemo(() => ({
     currentTrack,
+    songs,
+    isLoadingSongs,
+    songsError,
+    songs,
+    isLoadingSongs,
+    songsError,
     isPlaying,
     currentTime,
     duration,
