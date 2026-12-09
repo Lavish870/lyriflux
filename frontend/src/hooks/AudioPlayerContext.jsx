@@ -37,6 +37,9 @@ export function AudioPlayerProvider({ children }) {
   const onEndedRef = useRef(null);
 
   const [currentTrack, setCurrentTrack] = useState(null);
+  const [songs, setSongs] = useState([]);
+  const [isLoadingSongs, setIsLoadingSongs] = useState(true);
+  const [songsError, setSongsError] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -49,6 +52,38 @@ export function AudioPlayerProvider({ children }) {
 
   const [isShuffleOn, setIsShuffleOn] = useState(false);
   const [repeatMode, setRepeatMode] = useState("off");
+
+  // LOAD SONGS FROM BACKEND
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadSongs() {
+      try {
+        setIsLoadingSongs(true);
+        setSongsError("");
+
+        const data = await getSongs();
+
+        if (isMounted) {
+          setSongs(data.songs || []);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setSongsError(error.message || "Failed to load songs.");
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingSongs(false);
+        }
+      }
+    }
+
+    loadSongs();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // AUDIO INITIALIZATION
   useEffect(() => {
@@ -379,7 +414,7 @@ export function AudioPlayerProvider({ children }) {
 
       nextIndex =
         availableIndexes[
-          Math.floor(Math.random() * availableIndexes.length)
+        Math.floor(Math.random() * availableIndexes.length)
         ];
     } else {
       nextIndex =
