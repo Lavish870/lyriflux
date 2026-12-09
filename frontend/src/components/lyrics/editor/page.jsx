@@ -1,5 +1,5 @@
 
-import LyricsEditor from "@/components/lyrics/LyricsEditor";
+import LyricsEditor from "@/lib/lyrics/LyricsEditor";
 
 export default function LyricsEditorPage() {
   return <LyricsEditor />;
