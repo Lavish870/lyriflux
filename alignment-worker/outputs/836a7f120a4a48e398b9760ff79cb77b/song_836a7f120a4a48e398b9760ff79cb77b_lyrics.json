@@ -1,0 +1,2371 @@
+{
+  "language": "en",
+  "words": [
+    {
+      "text": "They",
+      "start": 7.766,
+      "end": 8.066,
+      "lineId": 0,
+      "confidence": 0.566
+    },
+    {
+      "text": "say",
+      "start": 8.346,
+      "end": 8.626,
+      "lineId": 0,
+      "confidence": 0.608
+    },
+    {
+      "text": "I'm",
+      "start": 8.826,
+      "end": 8.927,
+      "lineId": 0,
+      "confidence": 0.256
+    },
+    {
+      "text": "too",
+      "start": 8.947,
+      "end": 9.447,
+      "lineId": 0,
+      "confidence": 0.741
+    },
+    {
+      "text": "young",
+      "start": 9.467,
+      "end": 9.727,
+      "lineId": 0,
+      "confidence": 0.273
+    },
+    {
+      "text": "to",
+      "start": 10.027,
+      "end": 10.187,
+      "lineId": 0,
+      "confidence": 0.718
+    },
+    {
+      "text": "love",
+      "start": 10.267,
+      "end": 11.428,
+      "lineId": 0,
+      "confidence": 0.866
+    },
+    {
+      "text": "you",
+      "start": 11.468,
+      "end": 11.628,
+      "lineId": 0,
+      "confidence": 0.276
+    },
+    {
+      "text": "I",
+      "start": 23.908,
+      "end": 23.968,
+      "lineId": 0,
+      "confidence": 0.636
+    },
+    {
+      "text": "don't",
+      "start": 24.088,
+      "end": 24.568,
+      "lineId": 0,
+      "confidence": 0.712
+    },
+    {
+      "text": "know",
+      "start": 24.628,
+      "end": 25.089,
+      "lineId": 0,
+      "confidence": 0.688
+    },
+    {
+      "text": "what",
+      "start": 25.289,
+      "end": 25.669,
+      "lineId": 0,
+      "confidence": 0.734
+    },
+    {
+      "text": "I",
+      "start": 25.969,
+      "end": 26.149,
+      "lineId": 0,
+      "confidence": 0.766
+    },
+    {
+      "text": "need",
+      "start": 26.289,
+      "end": 27.43,
+      "lineId": 0,
+      "confidence": 0.666
+    },
+    {
+      "text": "They",
+      "start": 28.39,
+      "end": 28.551,
+      "lineId": 0,
+      "confidence": 0.682
+    },
+    {
+      "text": "think",
+      "start": 28.631,
+      "end": 28.911,
+      "lineId": 0,
+      "confidence": 0.85
+    },
+    {
+      "text": "I",
+      "start": 29.071,
+      "end": 29.171,
+      "lineId": 0,
+      "confidence": 0.856
+    },
+    {
+      "text": "don't",
+      "start": 29.211,
+      "end": 29.531,
+      "lineId": 0,
+      "confidence": 0.795
+    },
+    {
+      "text": "understand",
+      "start": 29.931,
+      "end": 31.172,
+      "lineId": 0,
+      "confidence": 0.763
+    },
+    {
+      "text": "The",
+      "start": 31.752,
+      "end": 31.892,
+      "lineId": 0,
+      "confidence": 0.963
+    },
+    {
+      "text": "freedom",
+      "start": 32.012,
+      "end": 32.833,
+      "lineId": 0,
+      "confidence": 0.821
+    },
+    {
+      "text": "land",
+      "start": 32.953,
+      "end": 33.413,
+      "lineId": 0,
+      "confidence": 0.898
+    },
+    {
+      "text": "of",
+      "start": 33.813,
+      "end": 33.913,
+      "lineId": 0,
+      "confidence": 0.988
+    },
+    {
+      "text": "the",
+      "start": 33.973,
+      "end": 34.133,
+      "lineId": 0,
+      "confidence": 0.929
+    },
+    {
+      "text": "70s",
+      "start": 34.214,
+      "end": 36.675,
+      "lineId": 0,
+      "confidence": 0.906
+    },
+    {
+      "text": "I",
+      "start": 37.195,
+      "end": 37.295,
+      "lineId": 0,
+      "confidence": 0.708
+    },
+    {
+      "text": "think",
+      "start": 37.375,
+      "end": 37.675,
+      "lineId": 0,
+      "confidence": 0.89
+    },
+    {
+      "text": "I'm",
+      "start": 37.795,
+      "end": 37.936,
+      "lineId": 0,
+      "confidence": 0.269
+    },
+    {
+      "text": "too",
+      "start": 37.996,
+      "end": 38.336,
+      "lineId": 0,
+      "confidence": 0.601
+    },
+    {
+      "text": "cool",
+      "start": 38.536,
+      "end": 39.176,
+      "lineId": 0,
+      "confidence": 0.896
+    },
+    {
+      "text": "to",
+      "start": 39.216,
+      "end": 39.416,
+      "lineId": 0,
+      "confidence": 0.646
+    },
+    {
+      "text": "know",
+      "start": 39.496,
+      "end": 39.877,
+      "lineId": 0,
+      "confidence": 0.765
+    },
+    {
+      "text": "ya",
+      "start": 39.957,
+      "end": 40.257,
+      "lineId": 0,
+      "confidence": 0.925
+    },
+    {
+      "text": "You",
+      "start": 41.408,
+      "end": 41.528,
+      "lineId": 0,
+      "confidence": 0.475
+    },
+    {
+      "text": "say",
+      "start": 41.648,
+      "end": 41.948,
+      "lineId": 0,
+      "confidence": 0.608
+    },
+    {
+      "text": "I'm",
+      "start": 41.968,
+      "end": 42.168,
+      "lineId": 0,
+      "confidence": 0.469
+    },
+    {
+      "text": "like",
+      "start": 42.208,
+      "end": 42.429,
+      "lineId": 0,
+      "confidence": 0.907
+    },
+    {
+      "text": "the",
+      "start": 42.509,
+      "end": 42.729,
+      "lineId": 0,
+      "confidence": 0.907
+    },
+    {
+      "text": "ice",
+      "start": 43.029,
+      "end": 43.249,
+      "lineId": 0,
+      "confidence": 0.743
+    },
+    {
+      "text": "I",
+      "start": 43.669,
+      "end": 43.829,
+      "lineId": 0,
+      "confidence": 0.888
+    },
+    {
+      "text": "freeze",
+      "start": 43.93,
+      "end": 45.21,
+      "lineId": 0,
+      "confidence": 0.664
+    },
+    {
+      "text": "I'm",
+      "start": 45.23,
+      "end": 46.111,
+      "lineId": 0,
+      "confidence": 0.557
+    },
+    {
+      "text": "turning",
+      "start": 46.151,
+      "end": 46.691,
+      "lineId": 0,
+      "confidence": 0.658
+    },
+    {
+      "text": "out",
+      "start": 46.931,
+      "end": 47.212,
+      "lineId": 0,
+      "confidence": 0.821
+    },
+    {
+      "text": "novels",
+      "start": 47.292,
+      "end": 48.112,
+      "lineId": 0,
+      "confidence": 0.833
+    },
+    {
+      "text": "like",
+      "start": 48.152,
+      "end": 48.592,
+      "lineId": 0,
+      "confidence": 0.776
+    },
+    {
+      "text": "Beat",
+      "start": 49.013,
+      "end": 49.293,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "poetry",
+      "start": 49.513,
+      "end": 50.694,
+      "lineId": 0,
+      "confidence": 0.911
+    },
+    {
+      "text": "on",
+      "start": 51.274,
+      "end": 51.394,
+      "lineId": 0,
+      "confidence": 0.855
+    },
+    {
+      "text": "unfitted",
+      "start": 51.494,
+      "end": 52.615,
+      "lineId": 0,
+      "confidence": 0.742
+    },
+    {
+      "text": "means",
+      "start": 52.735,
+      "end": 55.397,
+      "lineId": 0,
+      "confidence": 0.741
+    },
+    {
+      "text": "I",
+      "start": 56.877,
+      "end": 57.058,
+      "lineId": 0,
+      "confidence": 0.852
+    },
+    {
+      "text": "say",
+      "start": 57.158,
+      "end": 62.401,
+      "lineId": 0,
+      "confidence": 0.862
+    },
+    {
+      "text": "I",
+      "start": 65.643,
+      "end": 65.803,
+      "lineId": 0,
+      "confidence": 0.817
+    },
+    {
+      "text": "say",
+      "start": 65.863,
+      "end": 66.343,
+      "lineId": 0,
+      "confidence": 0.495
+    },
+    {
+      "text": "Well,",
+      "start": 70.828,
+      "end": 71.088,
+      "lineId": 0,
+      "confidence": 0.837
+    },
+    {
+      "text": "my",
+      "start": 71.148,
+      "end": 71.368,
+      "lineId": 0,
+      "confidence": 0.954
+    },
+    {
+      "text": "boyfriend's",
+      "start": 71.448,
+      "end": 72.649,
+      "lineId": 0,
+      "confidence": 0.759
+    },
+    {
+      "text": "in",
+      "start": 73.009,
+      "end": 73.369,
+      "lineId": 0,
+      "confidence": 0.868
+    },
+    {
+      "text": "a",
+      "start": 73.75,
+      "end": 73.95,
+      "lineId": 0,
+      "confidence": 0.762
+    },
+    {
+      "text": "band",
+      "start": 73.97,
+      "end": 74.05,
+      "lineId": 0,
+      "confidence": 0.001
+    },
+    {
+      "text": "He",
+      "start": 75.05,
+      "end": 75.23,
+      "lineId": 0,
+      "confidence": 0.707
+    },
+    {
+      "text": "plays",
+      "start": 75.25,
+      "end": 75.55,
+      "lineId": 0,
+      "confidence": 0.794
+    },
+    {
+      "text": "guitar",
+      "start": 75.59,
+      "end": 76.391,
+      "lineId": 0,
+      "confidence": 0.737
+    },
+    {
+      "text": "while",
+      "start": 76.411,
+      "end": 76.911,
+      "lineId": 0,
+      "confidence": 0.594
+    },
+    {
+      "text": "I",
+      "start": 76.931,
+      "end": 76.951,
+      "lineId": 0,
+      "confidence": 0.001
+    },
+    {
+      "text": "sing",
+      "start": 76.971,
+      "end": 77.251,
+      "lineId": 0,
+      "confidence": 0.69
+    },
+    {
+      "text": "lyrical",
+      "start": 77.311,
+      "end": 78.412,
+      "lineId": 0,
+      "confidence": 0.603
+    },
+    {
+      "text": "I've",
+      "start": 79.733,
+      "end": 79.893,
+      "lineId": 0,
+      "confidence": 0.814
+    },
+    {
+      "text": "got",
+      "start": 79.953,
+      "end": 80.173,
+      "lineId": 0,
+      "confidence": 0.929
+    },
+    {
+      "text": "feathers",
+      "start": 80.253,
+      "end": 81.293,
+      "lineId": 0,
+      "confidence": 0.795
+    },
+    {
+      "text": "in",
+      "start": 81.493,
+      "end": 81.694,
+      "lineId": 0,
+      "confidence": 0.688
+    },
+    {
+      "text": "my",
+      "start": 81.794,
+      "end": 82.134,
+      "lineId": 0,
+      "confidence": 0.808
+    },
+    {
+      "text": "hair",
+      "start": 82.174,
+      "end": 83.294,
+      "lineId": 0,
+      "confidence": 0.816
+    },
+    {
+      "text": "I",
+      "start": 84.115,
+      "end": 84.215,
+      "lineId": 0,
+      "confidence": 0.966
+    },
+    {
+      "text": "get",
+      "start": 84.275,
+      "end": 84.515,
+      "lineId": 0,
+      "confidence": 0.893
+    },
+    {
+      "text": "down",
+      "start": 84.595,
+      "end": 85.055,
+      "lineId": 0,
+      "confidence": 0.917
+    },
+    {
+      "text": "to",
+      "start": 85.175,
+      "end": 85.435,
+      "lineId": 0,
+      "confidence": 0.871
+    },
+    {
+      "text": "be",
+      "start": 85.475,
+      "end": 85.656,
+      "lineId": 0,
+      "confidence": 0.823
+    },
+    {
+      "text": "poetry",
+      "start": 85.736,
+      "end": 87.136,
+      "lineId": 0,
+      "confidence": 0.707
+    },
+    {
+      "text": "In",
+      "start": 88.457,
+      "end": 88.617,
+      "lineId": 0,
+      "confidence": 0.348
+    },
+    {
+      "text": "my",
+      "start": 88.697,
+      "end": 88.957,
+      "lineId": 0,
+      "confidence": 0.9
+    },
+    {
+      "text": "jazz",
+      "start": 89.017,
+      "end": 89.538,
+      "lineId": 0,
+      "confidence": 0.583
+    },
+    {
+      "text": "collection",
+      "start": 89.618,
+      "end": 90.898,
+      "lineId": 0,
+      "confidence": 0.485
+    },
+    {
+      "text": "trail",
+      "start": 90.938,
+      "end": 93.019,
+      "lineId": 0,
+      "confidence": 0.83
+    },
+    {
+      "text": "I",
+      "start": 93.039,
+      "end": 93.059,
+      "lineId": 0,
+      "confidence": 0.003
+    },
+    {
+      "text": "can't",
+      "start": 93.079,
+      "end": 93.319,
+      "lineId": 0,
+      "confidence": 0.431
+    },
+    {
+      "text": "blame",
+      "start": 93.399,
+      "end": 93.9,
+      "lineId": 0,
+      "confidence": 0.496
+    },
+    {
+      "text": "all",
+      "start": 94.22,
+      "end": 94.28,
+      "lineId": 0,
+      "confidence": 0.096
+    },
+    {
+      "text": "the",
+      "start": 94.32,
+      "end": 94.44,
+      "lineId": 0,
+      "confidence": 0.294
+    },
+    {
+      "text": "spinny",
+      "start": 94.46,
+      "end": 95.26,
+      "lineId": 0,
+      "confidence": 0.772
+    },
+    {
+      "text": "things",
+      "start": 95.38,
+      "end": 95.901,
+      "lineId": 0,
+      "confidence": 0.488
+    },
+    {
+      "text": "I'm",
+      "start": 97.448,
+      "end": 97.548,
+      "lineId": 0,
+      "confidence": 0.242
+    },
+    {
+      "text": "a",
+      "start": 97.748,
+      "end": 97.889,
+      "lineId": 0,
+      "confidence": 0.787
+    },
+    {
+      "text": "Brooklyn",
+      "start": 97.949,
+      "end": 99.43,
+      "lineId": 0,
+      "confidence": 0.588
+    },
+    {
+      "text": "baby",
+      "start": 99.53,
+      "end": 100.09,
+      "lineId": 0,
+      "confidence": 0.779
+    },
+    {
+      "text": "I'm",
+      "start": 100.211,
+      "end": 100.471,
+      "lineId": 0,
+      "confidence": 0.525
+    },
+    {
+      "text": "a",
+      "start": 100.591,
+      "end": 100.791,
+      "lineId": 0,
+      "confidence": 0.827
+    },
+    {
+      "text": "Brooklyn",
+      "start": 101.712,
+      "end": 102.252,
+      "lineId": 0,
+      "confidence": 0.559
+    },
+    {
+      "text": "baby",
+      "start": 102.312,
+      "end": 103.313,
+      "lineId": 0,
+      "confidence": 0.827
+    },
+    {
+      "text": "They",
+      "start": 103.393,
+      "end": 104.134,
+      "lineId": 0,
+      "confidence": 0.481
+    },
+    {
+      "text": "say",
+      "start": 104.254,
+      "end": 104.534,
+      "lineId": 0,
+      "confidence": 0.379
+    },
+    {
+      "text": "I'm",
+      "start": 104.554,
+      "end": 104.775,
+      "lineId": 0,
+      "confidence": 0.515
+    },
+    {
+      "text": "too",
+      "start": 107.237,
+      "end": 107.377,
+      "lineId": 0,
+      "confidence": 0.371
+    },
+    {
+      "text": "young",
+      "start": 107.397,
+      "end": 107.737,
+      "lineId": 0,
+      "confidence": 0.556
+    },
+    {
+      "text": "to",
+      "start": 107.837,
+      "end": 108.278,
+      "lineId": 0,
+      "confidence": 0.854
+    },
+    {
+      "text": "love",
+      "start": 108.398,
+      "end": 110.039,
+      "lineId": 0,
+      "confidence": 0.864
+    },
+    {
+      "text": "you",
+      "start": 110.099,
+      "end": 110.279,
+      "lineId": 0,
+      "confidence": 0.372
+    },
+    {
+      "text": "They",
+      "start": 120.724,
+      "end": 120.824,
+      "lineId": 0,
+      "confidence": 0.132
+    },
+    {
+      "text": "say",
+      "start": 120.964,
+      "end": 121.284,
+      "lineId": 0,
+      "confidence": 0.614
+    },
+    {
+      "text": "I'm",
+      "start": 121.304,
+      "end": 121.545,
+      "lineId": 0,
+      "confidence": 0.509
+    },
+    {
+      "text": "too",
+      "start": 121.565,
+      "end": 122.085,
+      "lineId": 0,
+      "confidence": 0.716
+    },
+    {
+      "text": "dumb",
+      "start": 122.165,
+      "end": 122.685,
+      "lineId": 0,
+      "confidence": 0.6
+    },
+    {
+      "text": "to",
+      "start": 122.725,
+      "end": 122.925,
+      "lineId": 0,
+      "confidence": 0.925
+    },
+    {
+      "text": "see",
+      "start": 123.085,
+      "end": 124.166,
+      "lineId": 0,
+      "confidence": 0.612
+    },
+    {
+      "text": "They",
+      "start": 125.147,
+      "end": 125.327,
+      "lineId": 0,
+      "confidence": 0.49
+    },
+    {
+      "text": "judge",
+      "start": 125.367,
+      "end": 125.707,
+      "lineId": 0,
+      "confidence": 0.918
+    },
+    {
+      "text": "me",
+      "start": 125.747,
+      "end": 125.907,
+      "lineId": 0,
+      "confidence": 0.818
+    },
+    {
+      "text": "like",
+      "start": 126.007,
+      "end": 126.267,
+      "lineId": 0,
+      "confidence": 0.907
+    },
+    {
+      "text": "a",
+      "start": 126.367,
+      "end": 126.428,
+      "lineId": 0,
+      "confidence": 0.618
+    },
+    {
+      "text": "picture",
+      "start": 126.588,
+      "end": 127.308,
+      "lineId": 0,
+      "confidence": 0.85
+    },
+    {
+      "text": "book",
+      "start": 127.368,
+      "end": 127.688,
+      "lineId": 0,
+      "confidence": 0.837
+    },
+    {
+      "text": "By",
+      "start": 128.149,
+      "end": 128.369,
+      "lineId": 0,
+      "confidence": 0.959
+    },
+    {
+      "text": "the",
+      "start": 128.429,
+      "end": 128.569,
+      "lineId": 0,
+      "confidence": 0.888
+    },
+    {
+      "text": "colors",
+      "start": 128.669,
+      "end": 129.469,
+      "lineId": 0,
+      "confidence": 0.701
+    },
+    {
+      "text": "like",
+      "start": 129.549,
+      "end": 130.03,
+      "lineId": 0,
+      "confidence": 0.554
+    },
+    {
+      "text": "they",
+      "start": 130.21,
+      "end": 130.45,
+      "lineId": 0,
+      "confidence": 0.877
+    },
+    {
+      "text": "forgot",
+      "start": 130.47,
+      "end": 131.351,
+      "lineId": 0,
+      "confidence": 0.885
+    },
+    {
+      "text": "to",
+      "start": 131.411,
+      "end": 131.691,
+      "lineId": 0,
+      "confidence": 0.708
+    },
+    {
+      "text": "read",
+      "start": 131.711,
+      "end": 133.232,
+      "lineId": 0,
+      "confidence": 0.575
+    },
+    {
+      "text": "I",
+      "start": 133.992,
+      "end": 134.132,
+      "lineId": 0,
+      "confidence": 0.756
+    },
+    {
+      "text": "think",
+      "start": 134.172,
+      "end": 134.432,
+      "lineId": 0,
+      "confidence": 0.765
+    },
+    {
+      "text": "we're",
+      "start": 134.472,
+      "end": 134.733,
+      "lineId": 0,
+      "confidence": 0.585
+    },
+    {
+      "text": "like",
+      "start": 134.773,
+      "end": 135.093,
+      "lineId": 0,
+      "confidence": 0.884
+    },
+    {
+      "text": "fire",
+      "start": 135.273,
+      "end": 136.214,
+      "lineId": 0,
+      "confidence": 0.8
+    },
+    {
+      "text": "and",
+      "start": 136.234,
+      "end": 136.314,
+      "lineId": 0,
+      "confidence": 0.118
+    },
+    {
+      "text": "water",
+      "start": 136.414,
+      "end": 137.334,
+      "lineId": 0,
+      "confidence": 0.845
+    },
+    {
+      "text": "I",
+      "start": 138.335,
+      "end": 138.495,
+      "lineId": 0,
+      "confidence": 0.714
+    },
+    {
+      "text": "think",
+      "start": 138.535,
+      "end": 138.815,
+      "lineId": 0,
+      "confidence": 0.747
+    },
+    {
+      "text": "we're",
+      "start": 138.855,
+      "end": 139.075,
+      "lineId": 0,
+      "confidence": 0.529
+    },
+    {
+      "text": "like",
+      "start": 139.095,
+      "end": 139.335,
+      "lineId": 0,
+      "confidence": 0.799
+    },
+    {
+      "text": "the",
+      "start": 139.395,
+      "end": 139.656,
+      "lineId": 0,
+      "confidence": 0.845
+    },
+    {
+      "text": "wind",
+      "start": 139.676,
+      "end": 140.196,
+      "lineId": 0,
+      "confidence": 0.819
+    },
+    {
+      "text": "and",
+      "start": 140.396,
+      "end": 140.596,
+      "lineId": 0,
+      "confidence": 0.865
+    },
+    {
+      "text": "sea",
+      "start": 140.716,
+      "end": 141.877,
+      "lineId": 0,
+      "confidence": 0.323
+    },
+    {
+      "text": "You're",
+      "start": 142.637,
+      "end": 142.878,
+      "lineId": 0,
+      "confidence": 0.7
+    },
+    {
+      "text": "burning",
+      "start": 142.938,
+      "end": 143.418,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "up,",
+      "start": 143.598,
+      "end": 143.678,
+      "lineId": 0,
+      "confidence": 0.537
+    },
+    {
+      "text": "I'm",
+      "start": 143.798,
+      "end": 143.958,
+      "lineId": 0,
+      "confidence": 0.39
+    },
+    {
+      "text": "cooling",
+      "start": 144.018,
+      "end": 144.779,
+      "lineId": 0,
+      "confidence": 0.795
+    },
+    {
+      "text": "down",
+      "start": 144.859,
+      "end": 145.379,
+      "lineId": 0,
+      "confidence": 0.651
+    },
+    {
+      "text": "You're",
+      "start": 145.819,
+      "end": 146.1,
+      "lineId": 0,
+      "confidence": 0.711
+    },
+    {
+      "text": "up,",
+      "start": 146.2,
+      "end": 146.34,
+      "lineId": 0,
+      "confidence": 0.461
+    },
+    {
+      "text": "I'm",
+      "start": 146.64,
+      "end": 146.88,
+      "lineId": 0,
+      "confidence": 0.479
+    },
+    {
+      "text": "down",
+      "start": 146.94,
+      "end": 147.44,
+      "lineId": 0,
+      "confidence": 0.815
+    },
+    {
+      "text": "You're",
+      "start": 147.46,
+      "end": 148.181,
+      "lineId": 0,
+      "confidence": 0.262
+    },
+    {
+      "text": "blind,",
+      "start": 148.241,
+      "end": 148.801,
+      "lineId": 0,
+      "confidence": 0.753
+    },
+    {
+      "text": "I",
+      "start": 149.061,
+      "end": 149.262,
+      "lineId": 0,
+      "confidence": 0.82
+    },
+    {
+      "text": "see",
+      "start": 149.342,
+      "end": 149.782,
+      "lineId": 0,
+      "confidence": 0.344
+    },
+    {
+      "text": "I'm",
+      "start": 162.22,
+      "end": 162.38,
+      "lineId": 0,
+      "confidence": 0.264
+    },
+    {
+      "text": "free",
+      "start": 162.48,
+      "end": 166.301,
+      "lineId": 0,
+      "confidence": 0.816
+    },
+    {
+      "text": "Well",
+      "start": 167.342,
+      "end": 167.582,
+      "lineId": 0,
+      "confidence": 0.55
+    },
+    {
+      "text": "my",
+      "start": 167.642,
+      "end": 167.902,
+      "lineId": 0,
+      "confidence": 0.792
+    },
+    {
+      "text": "boyfriend's",
+      "start": 167.942,
+      "end": 169.122,
+      "lineId": 0,
+      "confidence": 0.577
+    },
+    {
+      "text": "in",
+      "start": 169.442,
+      "end": 169.662,
+      "lineId": 0,
+      "confidence": 0.876
+    },
+    {
+      "text": "a",
+      "start": 169.762,
+      "end": 169.842,
+      "lineId": 0,
+      "confidence": 0.633
+    },
+    {
+      "text": "band",
+      "start": 169.942,
+      "end": 170.563,
+      "lineId": 0,
+      "confidence": 0.328
+    },
+    {
+      "text": "He",
+      "start": 171.483,
+      "end": 171.683,
+      "lineId": 0,
+      "confidence": 0.804
+    },
+    {
+      "text": "plays",
+      "start": 171.723,
+      "end": 172.023,
+      "lineId": 0,
+      "confidence": 0.655
+    },
+    {
+      "text": "guitar",
+      "start": 172.063,
+      "end": 172.863,
+      "lineId": 0,
+      "confidence": 0.605
+    },
+    {
+      "text": "while",
+      "start": 172.883,
+      "end": 173.384,
+      "lineId": 0,
+      "confidence": 0.658
+    },
+    {
+      "text": "I",
+      "start": 173.404,
+      "end": 173.424,
+      "lineId": 0,
+      "confidence": 0.002
+    },
+    {
+      "text": "sing",
+      "start": 173.464,
+      "end": 173.704,
+      "lineId": 0,
+      "confidence": 0.611
+    },
+    {
+      "text": "lary",
+      "start": 173.784,
+      "end": 174.844,
+      "lineId": 0,
+      "confidence": 0.77
+    },
+    {
+      "text": "I've",
+      "start": 176.184,
+      "end": 176.364,
+      "lineId": 0,
+      "confidence": 0.945
+    },
+    {
+      "text": "got",
+      "start": 176.404,
+      "end": 176.645,
+      "lineId": 0,
+      "confidence": 0.898
+    },
+    {
+      "text": "feathers",
+      "start": 176.705,
+      "end": 177.765,
+      "lineId": 0,
+      "confidence": 0.814
+    },
+    {
+      "text": "in",
+      "start": 177.965,
+      "end": 178.165,
+      "lineId": 0,
+      "confidence": 0.666
+    },
+    {
+      "text": "my",
+      "start": 178.265,
+      "end": 178.605,
+      "lineId": 0,
+      "confidence": 0.825
+    },
+    {
+      "text": "hair",
+      "start": 178.825,
+      "end": 179.685,
+      "lineId": 0,
+      "confidence": 0.735
+    },
+    {
+      "text": "I",
+      "start": 180.586,
+      "end": 180.686,
+      "lineId": 0,
+      "confidence": 0.941
+    },
+    {
+      "text": "get",
+      "start": 180.746,
+      "end": 180.986,
+      "lineId": 0,
+      "confidence": 0.938
+    },
+    {
+      "text": "down",
+      "start": 181.066,
+      "end": 181.526,
+      "lineId": 0,
+      "confidence": 0.953
+    },
+    {
+      "text": "to",
+      "start": 181.626,
+      "end": 181.886,
+      "lineId": 0,
+      "confidence": 0.909
+    },
+    {
+      "text": "be",
+      "start": 181.926,
+      "end": 182.126,
+      "lineId": 0,
+      "confidence": 0.897
+    },
+    {
+      "text": "poetry",
+      "start": 182.186,
+      "end": 183.547,
+      "lineId": 0,
+      "confidence": 0.727
+    },
+    {
+      "text": "In",
+      "start": 184.947,
+      "end": 185.067,
+      "lineId": 0,
+      "confidence": 0.574
+    },
+    {
+      "text": "my",
+      "start": 185.147,
+      "end": 185.467,
+      "lineId": 0,
+      "confidence": 0.835
+    },
+    {
+      "text": "jazz",
+      "start": 185.507,
+      "end": 186.047,
+      "lineId": 0,
+      "confidence": 0.819
+    },
+    {
+      "text": "collection",
+      "start": 186.087,
+      "end": 187.368,
+      "lineId": 0,
+      "confidence": 0.507
+    },
+    {
+      "text": "trail",
+      "start": 187.388,
+      "end": 187.688,
+      "lineId": 0,
+      "confidence": 0.408
+    },
+    {
+      "text": "I",
+      "start": 189.369,
+      "end": 189.489,
+      "lineId": 0,
+      "confidence": 0.866
+    },
+    {
+      "text": "can't",
+      "start": 189.529,
+      "end": 189.789,
+      "lineId": 0,
+      "confidence": 0.619
+    },
+    {
+      "text": "blame",
+      "start": 189.869,
+      "end": 190.37,
+      "lineId": 0,
+      "confidence": 0.558
+    },
+    {
+      "text": "most",
+      "start": 190.43,
+      "end": 191.35,
+      "lineId": 0,
+      "confidence": 0.807
+    },
+    {
+      "text": "anything",
+      "start": 191.63,
+      "end": 192.331,
+      "lineId": 0,
+      "confidence": 0.435
+    },
+    {
+      "text": "I'm",
+      "start": 193.912,
+      "end": 194.012,
+      "lineId": 0,
+      "confidence": 0.289
+    },
+    {
+      "text": "a",
+      "start": 194.192,
+      "end": 194.332,
+      "lineId": 0,
+      "confidence": 0.736
+    },
+    {
+      "text": "Brooklyn",
+      "start": 194.372,
+      "end": 195.273,
+      "lineId": 0,
+      "confidence": 0.594
+    },
+    {
+      "text": "baby",
+      "start": 195.413,
+      "end": 196.773,
+      "lineId": 0,
+      "confidence": 0.872
+    },
+    {
+      "text": "I'm",
+      "start": 196.914,
+      "end": 197.314,
+      "lineId": 0,
+      "confidence": 0.518
+    },
+    {
+      "text": "a",
+      "start": 198.294,
+      "end": 198.394,
+      "lineId": 0,
+      "confidence": 0.741
+    },
+    {
+      "text": "Brooklyn",
+      "start": 198.434,
+      "end": 199.735,
+      "lineId": 0,
+      "confidence": 0.691
+    },
+    {
+      "text": "baby",
+      "start": 199.855,
+      "end": 200.996,
+      "lineId": 0,
+      "confidence": 0.815
+    },
+    {
+      "text": "I'm",
+      "start": 201.096,
+      "end": 201.336,
+      "lineId": 0,
+      "confidence": 0.305
+    },
+    {
+      "text": "talking",
+      "start": 204.218,
+      "end": 204.758,
+      "lineId": 0,
+      "confidence": 0.634
+    },
+    {
+      "text": "about",
+      "start": 204.778,
+      "end": 205.038,
+      "lineId": 0,
+      "confidence": 0.495
+    },
+    {
+      "text": "my",
+      "start": 205.098,
+      "end": 205.318,
+      "lineId": 0,
+      "confidence": 0.766
+    },
+    {
+      "text": "generation",
+      "start": 205.399,
+      "end": 206.179,
+      "lineId": 0,
+      "confidence": 0.5
+    },
+    {
+      "text": "Talking",
+      "start": 208.588,
+      "end": 209.148,
+      "lineId": 0,
+      "confidence": 0.473
+    },
+    {
+      "text": "about",
+      "start": 209.168,
+      "end": 209.408,
+      "lineId": 0,
+      "confidence": 0.406
+    },
+    {
+      "text": "that",
+      "start": 209.468,
+      "end": 209.729,
+      "lineId": 0,
+      "confidence": 0.671
+    },
+    {
+      "text": "new",
+      "start": 209.849,
+      "end": 210.589,
+      "lineId": 0,
+      "confidence": 0.617
+    },
+    {
+      "text": "nation",
+      "start": 210.689,
+      "end": 211.789,
+      "lineId": 0,
+      "confidence": 0.719
+    },
+    {
+      "text": "And",
+      "start": 212.85,
+      "end": 212.93,
+      "lineId": 0,
+      "confidence": 0.222
+    },
+    {
+      "text": "if",
+      "start": 213.17,
+      "end": 213.31,
+      "lineId": 0,
+      "confidence": 0.651
+    },
+    {
+      "text": "you",
+      "start": 213.35,
+      "end": 213.55,
+      "lineId": 0,
+      "confidence": 0.485
+    },
+    {
+      "text": "don't",
+      "start": 213.63,
+      "end": 214.17,
+      "lineId": 0,
+      "confidence": 0.747
+    },
+    {
+      "text": "like",
+      "start": 214.19,
+      "end": 214.631,
+      "lineId": 0,
+      "confidence": 0.44
+    },
+    {
+      "text": "it,",
+      "start": 215.031,
+      "end": 215.191,
+      "lineId": 0,
+      "confidence": 0.269
+    },
+    {
+      "text": "you",
+      "start": 215.251,
+      "end": 215.511,
+      "lineId": 0,
+      "confidence": 0.654
+    },
+    {
+      "text": "can",
+      "start": 215.611,
+      "end": 215.951,
+      "lineId": 0,
+      "confidence": 0.627
+    },
+    {
+      "text": "beat",
+      "start": 216.271,
+      "end": 217.352,
+      "lineId": 0,
+      "confidence": 0.687
+    },
+    {
+      "text": "it",
+      "start": 217.672,
+      "end": 217.872,
+      "lineId": 0,
+      "confidence": 0.808
+    },
+    {
+      "text": "Beat",
+      "start": 218.492,
+      "end": 219.153,
+      "lineId": 0,
+      "confidence": 0.825
+    },
+    {
+      "text": "it,",
+      "start": 219.613,
+      "end": 219.773,
+      "lineId": 0,
+      "confidence": 0.506
+    },
+    {
+      "text": "baby",
+      "start": 219.833,
+      "end": 220.673,
+      "lineId": 0,
+      "confidence": 0.746
+    },
+    {
+      "text": "You'll",
+      "start": 221.494,
+      "end": 221.854,
+      "lineId": 0,
+      "confidence": 0.344
+    },
+    {
+      "text": "never",
+      "start": 221.874,
+      "end": 222.214,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "like",
+      "start": 222.234,
+      "end": 222.354,
+      "lineId": 0,
+      "confidence": 0.244
+    },
+    {
+      "text": "the",
+      "start": 222.474,
+      "end": 222.734,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "way",
+      "start": 222.794,
+      "end": 223.334,
+      "lineId": 0,
+      "confidence": 0.759
+    },
+    {
+      "text": "you",
+      "start": 223.354,
+      "end": 223.575,
+      "lineId": 0,
+      "confidence": 0.398
+    },
+    {
+      "text": "said",
+      "start": 223.675,
+      "end": 224.035,
+      "lineId": 0,
+      "confidence": 0.539
+    },
+    {
+      "text": "it",
+      "start": 224.615,
+      "end": 224.835,
+      "lineId": 0,
+      "confidence": 0.707
+    },
+    {
+      "text": "If",
+      "start": 225.695,
+      "end": 225.796,
+      "lineId": 0,
+      "confidence": 0.488
+    },
+    {
+      "text": "you",
+      "start": 225.836,
+      "end": 226.136,
+      "lineId": 0,
+      "confidence": 0.649
+    },
+    {
+      "text": "don't",
+      "start": 226.156,
+      "end": 226.296,
+      "lineId": 0,
+      "confidence": 0.122
+    },
+    {
+      "text": "get",
+      "start": 226.456,
+      "end": 226.916,
+      "lineId": 0,
+      "confidence": 0.774
+    },
+    {
+      "text": "it,",
+      "start": 227.236,
+      "end": 227.496,
+      "lineId": 0,
+      "confidence": 0.685
+    },
+    {
+      "text": "then",
+      "start": 227.576,
+      "end": 227.716,
+      "lineId": 0,
+      "confidence": 0.438
+    },
+    {
+      "text": "forget",
+      "start": 227.896,
+      "end": 228.597,
+      "lineId": 0,
+      "confidence": 0.356
+    },
+    {
+      "text": "it",
+      "start": 229.077,
+      "end": 229.357,
+      "lineId": 0,
+      "confidence": 0.632
+    },
+    {
+      "text": "Cause",
+      "start": 230.237,
+      "end": 230.578,
+      "lineId": 0,
+      "confidence": 0.373
+    },
+    {
+      "text": "I",
+      "start": 230.598,
+      "end": 230.618,
+      "lineId": 0,
+      "confidence": 0.003
+    },
+    {
+      "text": "don't",
+      "start": 230.638,
+      "end": 230.778,
+      "lineId": 0,
+      "confidence": 0.194
+    },
+    {
+      "text": "have",
+      "start": 230.878,
+      "end": 231.038,
+      "lineId": 0,
+      "confidence": 0.456
+    },
+    {
+      "text": "to",
+      "start": 231.118,
+      "end": 231.258,
+      "lineId": 0,
+      "confidence": 0.644
+    },
+    {
+      "text": "fucking",
+      "start": 231.378,
+      "end": 232.218,
+      "lineId": 0,
+      "confidence": 0.584
+    },
+    {
+      "text": "explain",
+      "start": 232.398,
+      "end": 234.579,
+      "lineId": 0,
+      "confidence": 0.705
+    },
+    {
+      "text": "it",
+      "start": 235.34,
+      "end": 235.5,
+      "lineId": 0,
+      "confidence": 0.489
+    },
+    {
+      "text": "And",
+      "start": 237.464,
+      "end": 237.584,
+      "lineId": 0,
+      "confidence": 0.919
+    },
+    {
+      "text": "my",
+      "start": 237.684,
+      "end": 237.924,
+      "lineId": 0,
+      "confidence": 0.982
+    },
+    {
+      "text": "boyfriend's",
+      "start": 238.004,
+      "end": 239.165,
+      "lineId": 0,
+      "confidence": 0.6
+    },
+    {
+      "text": "in",
+      "start": 239.546,
+      "end": 239.666,
+      "lineId": 0,
+      "confidence": 0.61
+    },
+    {
+      "text": "a",
+      "start": 239.786,
+      "end": 239.886,
+      "lineId": 0,
+      "confidence": 0.68
+    },
+    {
+      "text": "bed",
+      "start": 239.946,
+      "end": 240.466,
+      "lineId": 0,
+      "confidence": 0.564
+    },
+    {
+      "text": "He",
+      "start": 241.587,
+      "end": 241.787,
+      "lineId": 0,
+      "confidence": 0.774
+    },
+    {
+      "text": "plays",
+      "start": 241.807,
+      "end": 242.107,
+      "lineId": 0,
+      "confidence": 0.582
+    },
+    {
+      "text": "guitar",
+      "start": 242.127,
+      "end": 242.828,
+      "lineId": 0,
+      "confidence": 0.566
+    },
+    {
+      "text": "while",
+      "start": 242.908,
+      "end": 243.228,
+      "lineId": 0,
+      "confidence": 0.47
+    },
+    {
+      "text": "I",
+      "start": 243.348,
+      "end": 243.428,
+      "lineId": 0,
+      "confidence": 0.581
+    },
+    {
+      "text": "sing",
+      "start": 243.488,
+      "end": 243.788,
+      "lineId": 0,
+      "confidence": 0.902
+    },
+    {
+      "text": "luri",
+      "start": 243.848,
+      "end": 244.949,
+      "lineId": 0,
+      "confidence": 0.882
+    },
+    {
+      "text": "I've",
+      "start": 246.27,
+      "end": 246.45,
+      "lineId": 0,
+      "confidence": 0.652
+    },
+    {
+      "text": "got",
+      "start": 246.49,
+      "end": 246.751,
+      "lineId": 0,
+      "confidence": 0.886
+    },
+    {
+      "text": "feathers",
+      "start": 246.831,
+      "end": 247.871,
+      "lineId": 0,
+      "confidence": 0.868
+    },
+    {
+      "text": "in",
+      "start": 248.131,
+      "end": 248.292,
+      "lineId": 0,
+      "confidence": 0.673
+    },
+    {
+      "text": "my",
+      "start": 248.412,
+      "end": 248.672,
+      "lineId": 0,
+      "confidence": 0.879
+    },
+    {
+      "text": "hair",
+      "start": 248.812,
+      "end": 249.392,
+      "lineId": 0,
+      "confidence": 0.764
+    },
+    {
+      "text": "I",
+      "start": 250.713,
+      "end": 250.833,
+      "lineId": 0,
+      "confidence": 0.973
+    },
+    {
+      "text": "get",
+      "start": 250.873,
+      "end": 251.154,
+      "lineId": 0,
+      "confidence": 0.975
+    },
+    {
+      "text": "high",
+      "start": 251.234,
+      "end": 251.594,
+      "lineId": 0,
+      "confidence": 0.59
+    },
+    {
+      "text": "on",
+      "start": 251.874,
+      "end": 251.974,
+      "lineId": 0,
+      "confidence": 0.348
+    },
+    {
+      "text": "hydroponic",
+      "start": 252.014,
+      "end": 252.975,
+      "lineId": 0,
+      "confidence": 0.624
+    },
+    {
+      "text": "weeds",
+      "start": 253.135,
+      "end": 253.895,
+      "lineId": 0,
+      "confidence": 0.538
+    },
+    {
+      "text": "And",
+      "start": 255.196,
+      "end": 255.316,
+      "lineId": 0,
+      "confidence": 0.845
+    },
+    {
+      "text": "my",
+      "start": 255.376,
+      "end": 255.637,
+      "lineId": 0,
+      "confidence": 0.935
+    },
+    {
+      "text": "jazz",
+      "start": 255.657,
+      "end": 256.257,
+      "lineId": 0,
+      "confidence": 0.782
+    },
+    {
+      "text": "collection's",
+      "start": 256.317,
+      "end": 257.738,
+      "lineId": 0,
+      "confidence": 0.642
+    },
+    {
+      "text": "rare",
+      "start": 257.758,
+      "end": 258.899,
+      "lineId": 0,
+      "confidence": 0.775
+    },
+    {
+      "text": "I",
+      "start": 259.739,
+      "end": 259.84,
+      "lineId": 0,
+      "confidence": 0.792
+    },
+    {
+      "text": "get",
+      "start": 259.88,
+      "end": 260.14,
+      "lineId": 0,
+      "confidence": 0.67
+    },
+    {
+      "text": "down",
+      "start": 260.2,
+      "end": 260.62,
+      "lineId": 0,
+      "confidence": 0.608
+    },
+    {
+      "text": "to",
+      "start": 260.68,
+      "end": 260.96,
+      "lineId": 0,
+      "confidence": 0.862
+    },
+    {
+      "text": "beat-rolling",
+      "start": 261.0,
+      "end": 262.001,
+      "lineId": 0,
+      "confidence": 0.612
+    },
+    {
+      "text": "dreams",
+      "start": 262.081,
+      "end": 262.822,
+      "lineId": 0,
+      "confidence": 0.588
+    },
+    {
+      "text": "I'm",
+      "start": 264.081,
+      "end": 264.201,
+      "lineId": 0,
+      "confidence": 0.284
+    },
+    {
+      "text": "a",
+      "start": 264.401,
+      "end": 264.582,
+      "lineId": 0,
+      "confidence": 0.865
+    },
+    {
+      "text": "Brooklyn",
+      "start": 264.642,
+      "end": 264.942,
+      "lineId": 0,
+      "confidence": 0.181
+    },
+    {
+      "text": "baby.",
+      "start": 265.042,
+      "end": 266.463,
+      "lineId": 0,
+      "confidence": 0.716
+    },
+    {
+      "text": "I'm",
+      "start": 266.683,
+      "end": 268.504,
+      "lineId": 0,
+      "confidence": 0.824
+    },
+    {
+      "text": "a",
+      "start": 268.564,
+      "end": 268.664,
+      "lineId": 0,
+      "confidence": 0.764
+    },
+    {
+      "text": "Brooklyn",
+      "start": 268.704,
+      "end": 269.985,
+      "lineId": 0,
+      "confidence": 0.697
+    },
+    {
+      "text": "baby.",
+      "start": 270.105,
+      "end": 272.087,
+      "lineId": 0,
+      "confidence": 0.731
+    },
+    {
+      "text": "But",
+      "start": 272.907,
+      "end": 273.187,
+      "lineId": 0,
+      "confidence": 0.594
+    },
+    {
+      "text": "I've",
+      "start": 273.268,
+      "end": 273.408,
+      "lineId": 0,
+      "confidence": 0.371
+    },
+    {
+      "text": "got",
+      "start": 273.468,
+      "end": 273.848,
+      "lineId": 0,
+      "confidence": 0.766
+    },
+    {
+      "text": "somebody",
+      "start": 273.908,
+      "end": 275.049,
+      "lineId": 0,
+      "confidence": 0.726
+    },
+    {
+      "text": "I'll",
+      "start": 275.089,
+      "end": 275.209,
+      "lineId": 0,
+      "confidence": 0.24
+    },
+    {
+      "text": "never",
+      "start": 275.309,
+      "end": 276.63,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "be",
+      "start": 277.31,
+      "end": 277.591,
+      "lineId": 0,
+      "confidence": 0.805
+    },
+    {
+      "text": "gone.",
+      "start": 277.631,
+      "end": 278.351,
+      "lineId": 0,
+      "confidence": 0.621
+    },
+    {
+      "text": "Yeah,",
+      "start": 290.658,
+      "end": 290.978,
+      "lineId": 0,
+      "confidence": 0.664
+    },
+    {
+      "text": "my",
+      "start": 290.998,
+      "end": 291.178,
+      "lineId": 0,
+      "confidence": 0.798
+    },
+    {
+      "text": "boyfriend's",
+      "start": 291.218,
+      "end": 292.319,
+      "lineId": 0,
+      "confidence": 0.676
+    },
+    {
+      "text": "pretty",
+      "start": 292.439,
+      "end": 293.179,
+      "lineId": 0,
+      "confidence": 0.56
+    },
+    {
+      "text": "cool",
+      "start": 293.259,
+      "end": 294.42,
+      "lineId": 0,
+      "confidence": 0.754
+    },
+    {
+      "text": "But",
+      "start": 295.08,
+      "end": 295.54,
+      "lineId": 0,
+      "confidence": 0.629
+    },
+    {
+      "text": "he's",
+      "start": 295.56,
+      "end": 295.68,
+      "lineId": 0,
+      "confidence": 0.288
+    },
+    {
+      "text": "not",
+      "start": 295.8,
+      "end": 296.501,
+      "lineId": 0,
+      "confidence": 0.617
+    },
+    {
+      "text": "as",
+      "start": 296.581,
+      "end": 296.761,
+      "lineId": 0,
+      "confidence": 0.892
+    },
+    {
+      "text": "cool",
+      "start": 296.841,
+      "end": 297.421,
+      "lineId": 0,
+      "confidence": 0.652
+    },
+    {
+      "text": "as",
+      "start": 297.521,
+      "end": 297.661,
+      "lineId": 0,
+      "confidence": 0.787
+    },
+    {
+      "text": "me",
+      "start": 297.761,
+      "end": 298.642,
+      "lineId": 0,
+      "confidence": 0.774
+    },
+    {
+      "text": "Cause",
+      "start": 299.322,
+      "end": 299.682,
+      "lineId": 0,
+      "confidence": 0.634
+    },
+    {
+      "text": "I",
+      "start": 299.842,
+      "end": 299.882,
+      "lineId": 0,
+      "confidence": 0.491
+    },
+    {
+      "text": "love",
+      "start": 299.922,
+      "end": 300.182,
+      "lineId": 0,
+      "confidence": 0.494
+    },
+    {
+      "text": "Brooklyn,",
+      "start": 300.242,
+      "end": 301.203,
+      "lineId": 0,
+      "confidence": 0.519
+    },
+    {
+      "text": "baby",
+      "start": 301.303,
+      "end": 302.923,
+      "lineId": 0,
+      "confidence": 0.909
+    },
+    {
+      "text": "I",
+      "start": 303.104,
+      "end": 303.224,
+      "lineId": 0,
+      "confidence": 0.708
+    },
+    {
+      "text": "love",
+      "start": 304.064,
+      "end": 304.644,
+      "lineId": 0,
+      "confidence": 0.812
+    },
+    {
+      "text": "Brooklyn,",
+      "start": 304.704,
+      "end": 305.785,
+      "lineId": 0,
+      "confidence": 0.651
+    },
+    {
+      "text": "baby",
+      "start": 306.085,
+      "end": 306.825,
+      "lineId": 0,
+      "confidence": 0.503
+    },
+    {
+      "text": "But",
+      "start": 306.905,
+      "end": 307.866,
+      "lineId": 0,
+      "confidence": 0.861
+    },
+    {
+      "text": "that",
+      "start": 309.426,
+      "end": 309.546,
+      "lineId": 0,
+      "confidence": 0.328
+    },
+    {
+      "text": "little,",
+      "start": 309.686,
+      "end": 311.347,
+      "lineId": 0,
+      "confidence": 0.545
+    },
+    {
+      "text": "little,",
+      "start": 311.727,
+      "end": 312.288,
+      "lineId": 0,
+      "confidence": 0.598
+    },
+    {
+      "text": "little",
+      "start": 312.308,
+      "end": 313.028,
+      "lineId": 0,
+      "confidence": 0.514
+    },
+    {
+      "text": "baby",
+      "start": 313.088,
+      "end": 313.628,
+      "lineId": 0,
+      "confidence": 0.768
+    },
+    {
+      "text": "But",
+      "start": 313.928,
+      "end": 314.108,
+      "lineId": 0,
+      "confidence": 0.484
+    },
+    {
+      "text": "that",
+      "start": 314.208,
+      "end": 314.749,
+      "lineId": 0,
+      "confidence": 0.521
+    },
+    {
+      "text": "little,",
+      "start": 314.769,
+      "end": 315.889,
+      "lineId": 0,
+      "confidence": 0.482
+    },
+    {
+      "text": "little,",
+      "start": 316.209,
+      "end": 317.05,
+      "lineId": 0,
+      "confidence": 0.701
+    },
+    {
+      "text": "little",
+      "start": 317.13,
+      "end": 317.49,
+      "lineId": 0,
+      "confidence": 0.554
+    },
+    {
+      "text": "baby",
+      "start": 317.55,
+      "end": 317.73,
+      "lineId": 0,
+      "confidence": 0.37
+    },
+    {
+      "text": "the",
+      "start": 324.574,
+      "end": 329.4,
+      "lineId": 0,
+      "confidence": 0.735
+    },
+    {
+      "text": "world.",
+      "start": 331.383,
+      "end": 333.806,
+      "lineId": 0,
+      "confidence": 0.79
+    }
+  ]
+}

@@ -73,6 +73,11 @@ const lyricsSchema = new mongoose.Schema(
       type: [wordSchema],
       default: [],
     },
+
+    validation: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
   },
   {
     timestamps: true,
