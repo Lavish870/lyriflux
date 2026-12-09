@@ -11,61 +11,233 @@ import {
   useState,
 } from "react";
 
+import { musicLibrary } from "@/lib/mockData";
+
 const AudioPlayerContext = createContext(null);
+
+const EQ_DEFAULTS = {
+  bass: true,
+  mid: true,
+  treble: false,
+};
+
+const EQ_GAINS = {
+  bass: 9,
+  mid: 7,
+  treble: 9,
+};
 
 export function AudioPlayerProvider({ children }) {
   const audioRef = useRef(null);
+  const audioContextRef = useRef(null);
+  const analyserRef = useRef(null);
+  const pannerRef = useRef(null);
+  const filtersRef = useRef({});
+  const animationFrameRef = useRef(null);
+  const onEndedRef = useRef(null);
 
   const [currentTrack, setCurrentTrack] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolumeState] = useState(0.7);
 
+  const [volume, setVolumeState] = useState(0.7);
+  const [audioLevel, setAudioLevel] = useState(0);
+  const [balance, setBalanceState] = useState(50);
+
+  const [equalizer, setEqualizer] = useState(EQ_DEFAULTS);
+
+  const [isShuffleOn, setIsShuffleOn] = useState(false);
+  const [repeatMode, setRepeatMode] = useState("off");
+
+  // AUDIO INITIALIZATION
   useEffect(() => {
     const audio = new Audio();
+
+    audio.preload = "metadata";
     audio.volume = volume;
+
     audioRef.current = audio;
 
-    const updateTime = () => setCurrentTime(audio.currentTime);
-    const updateDuration = () => setDuration(audio.duration || 0);
+    const updateTime = () => {
+      setCurrentTime(audio.currentTime);
+    };
+
+    const updateDuration = () => {
+      setDuration(
+        Number.isFinite(audio.duration) ? audio.duration : 0
+      );
+    };
 
     const handleEnded = () => {
-      setIsPlaying(false);
-      setCurrentTime(0);
+      onEndedRef.current?.();
     };
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
 
     audio.addEventListener("timeupdate", updateTime);
     audio.addEventListener("loadedmetadata", updateDuration);
+    audio.addEventListener("durationchange", updateDuration);
     audio.addEventListener("ended", handleEnded);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
 
     return () => {
       audio.pause();
+
       audio.removeEventListener("timeupdate", updateTime);
       audio.removeEventListener("loadedmetadata", updateDuration);
+      audio.removeEventListener("durationchange", updateDuration);
       audio.removeEventListener("ended", handleEnded);
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+
+      audioContextRef.current?.close();
+
       audioRef.current = null;
     };
   }, []);
 
+  // WEB AUDIO API + EQUALIZER
+  const setupAnalyser = useCallback(async () => {
+    if (audioContextRef.current) {
+      if (audioContextRef.current.state === "suspended") {
+        await audioContextRef.current.resume();
+      }
+
+      return;
+    }
+
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      console.error("Web Audio API is not supported.");
+      return;
+    }
+
+    const audioContext = new AudioContextClass();
+
+    const source = audioContext.createMediaElementSource(audio);
+
+    const bass = audioContext.createBiquadFilter();
+    bass.type = "lowshelf";
+    bass.frequency.value = 140;
+
+    const mid = audioContext.createBiquadFilter();
+    mid.type = "peaking";
+    mid.frequency.value = 1000;
+    mid.Q.value = 0.8;
+
+    const treble = audioContext.createBiquadFilter();
+    treble.type = "highshelf";
+    treble.frequency.value = 7500;
+
+    const panner = audioContext.createStereoPanner();
+
+    const analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.8;
+
+    bass.gain.value = equalizer.bass ? EQ_GAINS.bass : 0;
+    mid.gain.value = equalizer.mid ? EQ_GAINS.mid : 0;
+    treble.gain.value = equalizer.treble ? EQ_GAINS.treble : 0;
+
+    panner.pan.value = (balance - 50) / 50;
+
+    source.connect(bass);
+    bass.connect(mid);
+    mid.connect(treble);
+    treble.connect(panner);
+    panner.connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    audioContextRef.current = audioContext;
+    analyserRef.current = analyser;
+    pannerRef.current = panner;
+
+    filtersRef.current = {
+      bass,
+      mid,
+      treble,
+    };
+
+    await audioContext.resume();
+  }, [balance, equalizer]);
+
+  // LIVE AUDIO METER
+  const startMeter = useCallback(() => {
+    const analyser = analyserRef.current;
+    if (!analyser) return;
+
+    const data = new Uint8Array(analyser.fftSize);
+
+    const updateMeter = () => {
+      analyser.getByteTimeDomainData(data);
+
+      let sum = 0;
+
+      for (let i = 0; i < data.length; i++) {
+        const sample = (data[i] - 128) / 128;
+        sum += sample * sample;
+      }
+
+      const rms = Math.sqrt(sum / data.length);
+      const level = Math.min(100, Math.round(rms * 250));
+
+      setAudioLevel(level);
+
+      animationFrameRef.current =
+        requestAnimationFrame(updateMeter);
+    };
+
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
+
+    updateMeter();
+  }, []);
+
+  const stopMeter = useCallback(() => {
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
+
+    setAudioLevel(0);
+  }, []);
+
+  // PLAY
   const play = useCallback(async () => {
     const audio = audioRef.current;
+
     if (!audio || !audio.src) return;
 
     try {
+      await setupAnalyser();
       await audio.play();
-      setIsPlaying(true);
+      startMeter();
     } catch (error) {
       console.error("Audio playback failed:", error);
       setIsPlaying(false);
     }
-  }, []);
+  }, [setupAnalyser, startMeter]);
 
+  // PAUSE
   const pause = useCallback(() => {
     audioRef.current?.pause();
-    setIsPlaying(false);
-  }, []);
+    stopMeter();
+  }, [stopMeter]);
 
+  // PLAY / PAUSE TOGGLE
   const togglePlay = useCallback(() => {
     if (audioRef.current?.paused) {
       play();
@@ -74,40 +246,66 @@ export function AudioPlayerProvider({ children }) {
     }
   }, [play, pause]);
 
-  const playTrack = useCallback(async (track) => {
+  // SELECT TRACK WITHOUT PLAYING
+  const selectTrack = useCallback((track) => {
     const audio = audioRef.current;
 
-    if (!audio || !track?.audioSrc) {
-      console.warn("This track does not have an audio file.");
-      return;
-    }
+    if (!audio || !track?.audioSrc) return;
 
     audio.pause();
     audio.src = track.audioSrc;
     audio.load();
+
+    stopMeter();
+
+    setCurrentTrack(track);
+    setCurrentTime(0);
+    setDuration(0);
+    setIsPlaying(false);
+  }, [stopMeter]);
+
+  // SELECT AND PLAY TRACK
+  const playTrack = useCallback(async (track) => {
+    const audio = audioRef.current;
+
+    if (!audio || !track?.audioSrc) return;
+
+    audio.pause();
+    audio.src = track.audioSrc;
+    audio.load();
+
+    stopMeter();
 
     setCurrentTrack(track);
     setCurrentTime(0);
     setDuration(0);
 
     try {
+      await setupAnalyser();
       await audio.play();
-      setIsPlaying(true);
+      startMeter();
     } catch (error) {
       console.error("Audio playback failed:", error);
       setIsPlaying(false);
     }
-  }, []);
+  }, [setupAnalyser, startMeter, stopMeter]);
 
+  // SEEK
   const seek = useCallback((time) => {
     const audio = audioRef.current;
+
     if (!audio || !Number.isFinite(audio.duration)) return;
 
-    const safeTime = Math.max(0, Math.min(time, audio.duration));
+    const safeTime = Math.max(
+      0,
+      Math.min(time, audio.duration)
+    );
+
     audio.currentTime = safeTime;
     setCurrentTime(safeTime);
   }, []);
 
+  // VOLUME
   const setVolume = useCallback((value) => {
     const safeVolume = Math.max(0, Math.min(1, value));
 
@@ -118,30 +316,194 @@ export function AudioPlayerProvider({ children }) {
     setVolumeState(safeVolume);
   }, []);
 
+  // LEFT / RIGHT BALANCE
+  const setBalance = useCallback((value) => {
+    const safeValue = Math.max(0, Math.min(100, value));
+
+    setBalanceState(safeValue);
+
+    if (pannerRef.current) {
+      pannerRef.current.pan.value =
+        (safeValue - 50) / 50;
+    }
+  }, []);
+
+  // EQUALIZER CONTROLS
+  const setEqBand = useCallback((band, enabled) => {
+    if (!Object.hasOwn(EQ_GAINS, band)) return;
+
+    setEqualizer((previous) => ({
+      ...previous,
+      [band]: enabled,
+    }));
+
+    const filter = filtersRef.current[band];
+
+    if (filter && audioContextRef.current) {
+      filter.gain.setTargetAtTime(
+        enabled ? EQ_GAINS[band] : 0,
+        audioContextRef.current.currentTime,
+        0.04
+      );
+    }
+  }, []);
+
+  // SHUFFLE
+  const toggleShuffle = useCallback(() => {
+    setIsShuffleOn((previous) => !previous);
+  }, []);
+
+  // REPEAT: OFF -> ALL -> ONE -> OFF
+  const toggleRepeat = useCallback(() => {
+    setRepeatMode((previous) => {
+      if (previous === "off") return "all";
+      if (previous === "all") return "one";
+      return "off";
+    });
+  }, []);
+
+  // NEXT TRACK
+  const nextTrack = useCallback(() => {
+    if (!currentTrack || musicLibrary.length === 0) return;
+
+    const currentIndex = musicLibrary.findIndex(
+      (song) => song.id === currentTrack.id
+    );
+
+    let nextIndex;
+
+    if (isShuffleOn && musicLibrary.length > 1) {
+      const availableIndexes = musicLibrary
+        .map((_, index) => index)
+        .filter((index) => index !== currentIndex);
+
+      nextIndex =
+        availableIndexes[
+          Math.floor(Math.random() * availableIndexes.length)
+        ];
+    } else {
+      nextIndex =
+        (currentIndex + 1) % musicLibrary.length;
+    }
+
+    playTrack(musicLibrary[nextIndex]);
+  }, [currentTrack, isShuffleOn, playTrack]);
+
+  // PREVIOUS TRACK
+  const previousTrack = useCallback(() => {
+    if (!currentTrack || musicLibrary.length === 0) return;
+
+    if (
+      audioRef.current &&
+      audioRef.current.currentTime > 3
+    ) {
+      seek(0);
+      return;
+    }
+
+    const currentIndex = musicLibrary.findIndex(
+      (song) => song.id === currentTrack.id
+    );
+
+    const previousIndex =
+      (currentIndex - 1 + musicLibrary.length) %
+      musicLibrary.length;
+
+    playTrack(musicLibrary[previousIndex]);
+  }, [currentTrack, playTrack, seek]);
+
+  // HANDLE SONG END
+  const handleTrackEnded = useCallback(() => {
+    if (repeatMode === "one") {
+      if (currentTrack) {
+        playTrack(currentTrack);
+      }
+      return;
+    }
+
+    const currentIndex = musicLibrary.findIndex(
+      (song) => song.id === currentTrack?.id
+    );
+
+    const isLastTrack =
+      currentIndex === musicLibrary.length - 1;
+
+    if (
+      repeatMode === "off" &&
+      !isShuffleOn &&
+      isLastTrack
+    ) {
+      setIsPlaying(false);
+      setCurrentTime(0);
+      return;
+    }
+
+    nextTrack();
+  }, [
+    repeatMode,
+    currentTrack,
+    isShuffleOn,
+    nextTrack,
+    playTrack,
+  ]);
+
+  onEndedRef.current = handleTrackEnded;
+
+  // SHARED PLAYER STATE
   const value = useMemo(() => ({
     currentTrack,
     isPlaying,
     currentTime,
     duration,
     volume,
+    audioLevel,
+    balance,
+    equalizer,
+
+    isShuffleOn,
+    repeatMode,
+
     play,
     pause,
     togglePlay,
+    selectTrack,
     playTrack,
     seek,
     setVolume,
+    setBalance,
+    setEqBand,
+
+    toggleShuffle,
+    toggleRepeat,
+    nextTrack,
+    previousTrack,
   }), [
     currentTrack,
     isPlaying,
     currentTime,
     duration,
     volume,
+    audioLevel,
+    balance,
+    equalizer,
+
+    isShuffleOn,
+    repeatMode,
+
     play,
     pause,
     togglePlay,
+    selectTrack,
     playTrack,
     seek,
     setVolume,
+    setBalance,
+    setEqBand,
+
+    toggleShuffle,
+    toggleRepeat,
+    nextTrack,
+    previousTrack,
   ]);
 
   return (
@@ -151,6 +513,7 @@ export function AudioPlayerProvider({ children }) {
   );
 }
 
+// CUSTOM HOOK
 export function useAudioPlayer() {
   const context = useContext(AudioPlayerContext);
 

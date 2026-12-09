@@ -2,6 +2,7 @@
 import RotaryKnob from "./RotaryKnob";
 import EqualizerSwitch from "./EqualizerSwitch";
 import LyricsStyleSelector from "./LyricsStyleSelector";
+import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import {
     Settings2,
     Volume2,
@@ -10,9 +11,21 @@ import {
     ChevronRight,
 } from "lucide-react";
 
+
 export default function StudioPanel() {
+    const { volume, setVolume } = useAudioPlayer();
+    const { audioLevel, isPlaying } = useAudioPlayer();
+    const {
+        balance,
+        setBalance,
+        setEqBand,
+    } = useAudioPlayer();
+
+
+
     return (
         <div className="studio-panel">
+
 
             {/* Panel Header */}
             <div className="studio-header">
@@ -30,60 +43,98 @@ export default function StudioPanel() {
             </div>
 
             {/* VU Meter */}
+
             <section className="vu-section">
                 <div className="vu-meter">
                     <div className="vu-meter-label">
                         <AudioLines size={15} />
                         <span>MASTER OUTPUT</span>
+                        <span className="vu-live-value">
+                            {isPlaying ? `${audioLevel}%` : "IDLE"}
+                        </span>
                     </div>
 
                     <div className="vu-scale">
-                        <span>-20</span>
-                        <span>-10</span>
-                        <span>-5</span>
                         <span>0</span>
-                        <span>+3</span>
+                        <span>25</span>
+                        <span>50</span>
+                        <span>75</span>
+                        <span>100</span>
                     </div>
 
-                    <div className="vu-needle">
-                        <div className="needle-arm" />
-                        <div className="needle-pivot" />
+                    <div className="vu-level-track">
+                        <div
+                            className="vu-level-fill"
+                            style={{ width: `${audioLevel}%` }}
+                        />
+                    </div>
+
+                    <div className="vu-level-segments">
+                        {Array.from({ length: 20 }, (_, index) => (
+                            <span
+                                key={index}
+                                className={
+                                    audioLevel >= (index + 1) * 5 ? "active" : ""
+                                }
+                            />
+                        ))}
                     </div>
 
                     <span className="vu-brand">LYRIFLUX</span>
                 </div>
             </section>
 
+
             {/* Rotary Controls */}
+
+
 
             <section className="studio-controls">
                 <RotaryKnob
                     label="VOLUME"
-                    initial={70}
                     min={0}
                     max={100}
+                    value={Math.round(volume * 100)}
                     unit="%"
-                    onChange={(value) => console.log("Volume:", value)}
+                    onChange={(value) => setVolume(value / 100)}
                 />
 
                 <RotaryKnob
                     label="BALANCE"
-                    initial={50}
                     min={0}
                     max={100}
+                    value={balance}
                     unit="%"
-                    onChange={(value) => console.log("Balance:", value)}
+                    onChange={setBalance}
                 />
             </section>
 
 
+
+
             {/* Equalizer */}
 
+
             <section className="equalizer-section">
-                <EqualizerSwitch label="BASS" defaultOn={true} />
-                <EqualizerSwitch label="MID" defaultOn={true} />
-                <EqualizerSwitch label="TREBLE" defaultOn={false} />
+                <EqualizerSwitch
+                    label="BASS"
+                    defaultOn={true}
+                    onChange={(enabled) => setEqBand("bass", enabled)}
+                />
+
+                <EqualizerSwitch
+                    label="MID"
+                    defaultOn={true}
+                    onChange={(enabled) => setEqBand("mid", enabled)}
+                />
+
+                <EqualizerSwitch
+                    label="TREBLE"
+                    defaultOn={false}
+                    onChange={(enabled) => setEqBand("treble", enabled)}
+                />
             </section>
+
 
 
             {/* Lyrics Style Selector */}

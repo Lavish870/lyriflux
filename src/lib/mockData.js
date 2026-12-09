@@ -2,10 +2,11 @@
 export const musicLibrary = [
   {
     id: 1,
-    title: "Midnight Dreams",
-    artist: "Luna Waves",
-    image: "/images/midnight.jpg",
-    duration: "3:42",
+    title: "Brooklyn Baby",
+    artist: "Lana Del Rey",
+    image: "/images/Brooklyn baby.jpg",
+    duration: "5:53",
+    audioSrc: "/audio/brooklyn-baby.mp3",
   },
   {
     id: 2,

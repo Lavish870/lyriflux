@@ -1,9 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
 import {
-  Heart,
   Shuffle,
   SkipBack,
   Play,
@@ -13,59 +12,85 @@ import {
   Maximize2,
   Volume2,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { musicLibrary } from "@/lib/mockData";
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
 
 export default function BottomPlayer() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
-  const [isShuffled, setIsShuffled] = useState(false);
-  const [isRepeated, setIsRepeated] = useState(false);
-  const [progress, setProgress] = useState(35);
+  const router = useRouter();
+  const {
+    currentTrack,
+    isPlaying,
+    currentTime,
+    duration,
+    volume,
+    togglePlay,
+    selectTrack,
+    seek,
+    setVolume,
+    isShuffleOn,
+    repeatMode,
+    toggleShuffle,
+    toggleRepeat,
+    nextTrack,
+    previousTrack,
+  } = useAudioPlayer();
+
+  useEffect(() => {
+    if (!currentTrack && musicLibrary.length > 0) {
+      selectTrack(musicLibrary[0]);
+    }
+  }, [currentTrack, selectTrack]);
+
+  if (!currentTrack) return null;
 
   return (
     <div className="bottom-player">
-      {/* TRACK INFORMATION */}
       <div className="player-track">
         <div className="player-artwork">
           <img
-            src="/images/midnight.jpg"
-            alt="Midnight Dreams artwork"
+            src={currentTrack.image}
+            alt={`${currentTrack.title} artwork`}
           />
         </div>
 
         <div className="player-track-details">
-          <strong>Midnight Dreams</strong>
-          <span>Luna Waves</span>
+          <strong>{currentTrack.title}</strong>
+          <span>{currentTrack.artist}</span>
         </div>
-
-        <button
-          className={`player-like ${isLiked ? "liked" : ""}`}
-          onClick={() => setIsLiked(!isLiked)}
-          aria-label="Like song"
-          aria-pressed={isLiked}
-        >
-          <Heart size={18} fill={isLiked ? "currentColor" : "none"} />
-        </button>
       </div>
 
-      {/* PLAYBACK CONTROLS */}
       <div className="player-center">
         <div className="player-controls">
           <button
-            className={isShuffled ? "control-active" : ""}
-            onClick={() => setIsShuffled(!isShuffled)}
-            aria-label="Shuffle"
-            aria-pressed={isShuffled}
+            className={isShuffleOn ? "control-active" : ""}
+            onClick={toggleShuffle}
+            aria-label="Toggle shuffle"
+            title="Shuffle"
           >
             <Shuffle size={17} />
           </button>
 
-          <button aria-label="Previous track">
+          <button
+            onClick={previousTrack}
+            aria-label="Previous track"
+            title="Previous"
+          >
             <SkipBack size={19} />
           </button>
 
           <button
             className="main-play-button"
-            onClick={() => setIsPlaying(!isPlaying)}
+            onClick={togglePlay}
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying ? (
@@ -75,45 +100,63 @@ export default function BottomPlayer() {
             )}
           </button>
 
-          <button aria-label="Next track">
+          <button
+            onClick={nextTrack}
+            aria-label="Next track"
+            title="Next"
+          >
             <SkipForward size={19} />
           </button>
 
           <button
-            className={isRepeated ? "control-active" : ""}
-            onClick={() => setIsRepeated(!isRepeated)}
-            aria-label="Repeat"
-            aria-pressed={isRepeated}
+            className={repeatMode !== "off" ? "control-active" : ""}
+            onClick={toggleRepeat}
+            aria-label={`Repeat ${repeatMode}`}
+            title={`Repeat: ${repeatMode}`}
           >
             <Repeat size={17} />
+            {repeatMode === "one" && (
+              <span className="repeat-one-indicator">1</span>
+            )}
           </button>
         </div>
 
         <div className="player-progress">
-          <span>1:18</span>
+          <span>{formatTime(currentTime)}</span>
 
           <input
             type="range"
             min="0"
-            max="100"
-            value={progress}
-            onChange={(event) => setProgress(Number(event.target.value))}
+            max={duration || 0}
+            step="0.1"
+            value={Math.min(currentTime, duration || 0)}
+            onChange={(event) => seek(Number(event.target.value))}
             aria-label="Song progress"
           />
 
-          <span>3:42</span>
+          <span>{formatTime(duration)}</span>
         </div>
       </div>
 
-      {/* RIGHT CONTROLS */}
       <div className="player-extra">
         <Volume2 size={18} />
 
-        <div className="player-volume-track">
-          <div />
-        </div>
+        <input
+          className="player-volume-input"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value={volume}
+          onChange={(event) => setVolume(Number(event.target.value))}
+          aria-label="Volume"
+        />
 
-        <button aria-label="Open full screen lyrics">
+        <button
+          aria-label="Open full screen lyrics"
+          title="Fullscreen lyrics"
+          onClick={() => router.push("/lyrics")}
+        >
           <Maximize2 size={19} />
         </button>
       </div>

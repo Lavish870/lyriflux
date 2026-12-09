@@ -2,13 +2,15 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-
 import MusicCard from "./MusicCard";
 import { musicLibrary } from "@/lib/mockData";
+import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 
 export default function MusicGrid() {
+  const { playTrack } = useAudioPlayer();
+
   const handlePlay = (song) => {
-    console.log("Selected:", song.title);
+    playTrack(song);
   };
 
   return (
