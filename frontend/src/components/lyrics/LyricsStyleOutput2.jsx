@@ -42,20 +42,19 @@ export default function LyricsStyleOutput2({
 
       <div className="output-two-lyrics">
         {isLoadingLyrics ? (
-          <div className="output-two-active">
-            Loading lyrics...
-          </div>
+          <div className="output-two-active">Loading lyrics...</div>
         ) : lyricsError ? (
           <div className="output-two-active">
             Lyrics could not be loaded
           </div>
         ) : lyrics.length === 0 ? (
-          <div className="output-two-active">
-            No lyrics available
-          </div>
+          <div className="output-two-active">No lyrics available</div>
         ) : (
           <>
-            <div className="output-two-previous" key={`prev-${activeIndex}`}>
+            <div
+              className="output-two-previous"
+              key={`prev-${activeIndex}`}
+            >
               {previousWord}
             </div>
 
@@ -66,7 +65,10 @@ export default function LyricsStyleOutput2({
               {activeWord}
             </div>
 
-            <div className="output-two-next" key={`next-${activeIndex}`}>
+            <div
+              className="output-two-next"
+              key={`next-${activeIndex}`}
+            >
               {nextWord}
             </div>
           </>

@@ -106,8 +106,8 @@
   justify-content: center;
   width: min(90%, 1050px);
   min-height: 220px;
-  text-align: center;
   padding: 30px 15px;
+  text-align: center;
 }
 
 .output-two-active {
@@ -138,12 +138,10 @@
 
 .output-two-previous {
   margin-bottom: 20px;
-  transform: translateY(10px);
 }
 
 .output-two-next {
   margin-top: 20px;
-  transform: translateY(-10px);
   animation-delay: 70ms;
 }
 

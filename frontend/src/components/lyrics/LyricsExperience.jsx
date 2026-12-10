@@ -13,6 +13,7 @@ import {
 
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import { getSongLyrics } from "@/lib/api";
+import LyricsStyleOutput2 from "./LyricsStyleOutput2";
 
 export default function LyricsExperience() {
   const {
@@ -24,6 +25,7 @@ export default function LyricsExperience() {
 
   const [coverColor, setCoverColor] = useState("150, 140, 125");
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [animationStyle, setAnimationStyle] = useState("original");
 
   const [lyrics, setLyrics] = useState([]);
   const [isLoadingLyrics, setIsLoadingLyrics] = useState(false);
@@ -61,9 +63,7 @@ export default function LyricsExperience() {
       } catch (error) {
         if (isCurrentRequest) {
           setLyrics([]);
-          setLyricsError(
-            error.message || "Unable to load lyrics."
-          );
+          setLyricsError(error.message || "Unable to load lyrics.");
         }
       } finally {
         if (isCurrentRequest) {
@@ -99,9 +99,7 @@ export default function LyricsExperience() {
 
         context.drawImage(image, 0, 0, 32, 32);
 
-        const pixels = context.getImageData(
-          0, 0, 32, 32
-        ).data;
+        const pixels = context.getImageData(0, 0, 32, 32).data;
 
         let red = 0;
         let green = 0;
@@ -148,14 +146,10 @@ export default function LyricsExperience() {
   }, [lyrics, currentTime]);
 
   const activeWord =
-    activeIndex >= 0
-      ? lyrics[activeIndex].text
-      : "";
+    activeIndex >= 0 ? lyrics[activeIndex].text : "";
 
   const previousWord =
-    activeIndex > 0
-      ? lyrics[activeIndex - 1].text
-      : "";
+    activeIndex > 0 ? lyrics[activeIndex - 1].text : "";
 
   const nextWord =
     activeIndex >= 0 && activeIndex < lyrics.length - 1
@@ -201,10 +195,14 @@ export default function LyricsExperience() {
 
   return (
     <main
-      className="cinematic-lyrics"
+      className={`cinematic-lyrics ${
+        animationStyle === "output-two"
+          ? "cinematic-lyrics-output-two"
+          : ""
+      }`}
       style={{ "--cover-rgb": coverColor }}
     >
-      {/* FULLSCREEN ARTWORK ATMOSPHERE */}
+      {/* ORIGINAL FULLSCREEN ARTWORK ATMOSPHERE */}
       <div
         className="lyrics-background"
         style={{ backgroundImage: `url("${artwork}")` }}
@@ -230,6 +228,29 @@ export default function LyricsExperience() {
           <small>{currentTrack.artist}</small>
         </div>
 
+        {/* ANIMATION STYLE SELECTOR */}
+        <div className="lyrics-style-switcher" aria-label="Lyrics animation style">
+          <button
+            type="button"
+            className={animationStyle === "original" ? "active" : ""}
+            onClick={() => setAnimationStyle("original")}
+            aria-pressed={animationStyle === "original"}
+          >
+            <span className="style-number">01</span>
+            <span>Original</span>
+          </button>
+
+          <button
+            type="button"
+            className={animationStyle === "output-two" ? "active" : ""}
+            onClick={() => setAnimationStyle("output-two")}
+            aria-pressed={animationStyle === "output-two"}
+          >
+            <span className="style-number">02</span>
+            <span>Cinematic Focus</span>
+          </button>
+        </div>
+
         <button
           className="lyrics-fullscreen-button"
           onClick={toggleFullscreen}
@@ -244,89 +265,100 @@ export default function LyricsExperience() {
         </button>
       </header>
 
-      {/* MAIN VISUAL COMPOSITION */}
-      <section className="lyrics-composition">
-        {/* PORTRAIT ARTWORK */}
-        <aside className="lyrics-artwork-panel">
-          <div className="lyrics-artwork-frame">
-            <img
-              src={artwork}
-              alt={`${currentTrack.title} album artwork`}
-              className="lyrics-artwork-image"
+      {/* ANIMATION EXPERIENCE */}
+      {animationStyle === "original" ? (
+        /* STYLE 01 — ORIGINAL EXPERIENCE (PRESERVED) */
+        <section className="lyrics-composition">
+          <aside className="lyrics-artwork-panel">
+            <div className="lyrics-artwork-frame">
+              <img
+                src={artwork}
+                alt={`${currentTrack.title} album artwork`}
+                className="lyrics-artwork-image"
+              />
+
+              <div className="lyrics-artwork-shards">
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+
+              <div className="lyrics-artwork-glow" />
+              <div className="lyrics-artwork-ribbon" />
+            </div>
+          </aside>
+
+          <div className="lyrics-display-panel">
+            <div
+              className="lyrics-display-art"
+              style={{ backgroundImage: `url("${artwork}")` }}
             />
 
-            <div className="lyrics-artwork-shards">
+            <div className="lyrics-display-shade" />
+
+            <div className="lyrics-display-fractures">
               <span />
               <span />
               <span />
               <span />
             </div>
 
-            <div className="lyrics-artwork-glow" />
-            <div className="lyrics-artwork-ribbon" />
-          </div>
-        </aside>
-
-        {/* WORD-BY-WORD LYRICS DISPLAY */}
-        <div className="lyrics-display-panel">
-          <div
-            className="lyrics-display-art"
-            style={{ backgroundImage: `url("${artwork}")` }}
-          />
-
-          <div className="lyrics-display-shade" />
-
-          <div className="lyrics-display-fractures">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="lyrics-words">
-            {isLoadingLyrics ? (
-              <span className="lyrics-main-word">
-                Loading lyrics...
-              </span>
-            ) : lyricsError ? (
-              <span className="lyrics-main-word">
-                Lyrics could not be loaded
-              </span>
-            ) : lyrics.length === 0 ? (
-              <span className="lyrics-main-word">
-                No lyrics available
-              </span>
-            ) : (
-              <>
-                <span className="lyrics-side-word lyrics-side-left">
-                  {previousWord}
+            <div className="lyrics-words">
+              {isLoadingLyrics ? (
+                <span className="lyrics-main-word">
+                  Loading lyrics...
                 </span>
-
-                <span
-                  className="lyrics-main-word"
-                  key={`${activeIndex}-${activeIndex >= 0 ? lyrics[activeIndex].start : "empty"}`}
-                >
-                  {activeWord}
+              ) : lyricsError ? (
+                <span className="lyrics-main-word">
+                  Lyrics could not be loaded
                 </span>
-
-                <span className="lyrics-side-word lyrics-side-right">
-                  {nextWord}
+              ) : lyrics.length === 0 ? (
+                <span className="lyrics-main-word">
+                  No lyrics available
                 </span>
-              </>
-            )}
-          </div>
+              ) : (
+                <>
+                  <span className="lyrics-side-word lyrics-side-left">
+                    {previousWord}
+                  </span>
 
-          <div className="lyrics-flow-ribbon">
-            <span />
-          </div>
+                  <span
+                    className="lyrics-main-word"
+                    key={`${activeIndex}-${activeIndex >= 0 ? lyrics[activeIndex].start : "empty"}`}
+                  >
+                    {activeWord}
+                  </span>
 
-          <div className="lyrics-display-caption">
-            {currentTrack.artist} · {currentTrack.title}
-          </div>
-        </div>
-      </section>
+                  <span className="lyrics-side-word lyrics-side-right">
+                    {nextWord}
+                  </span>
+                </>
+              )}
+            </div>
 
-      {/* PLAYBACK CONTROLS */}
+            <div className="lyrics-flow-ribbon">
+              <span />
+            </div>
+
+            <div className="lyrics-display-caption">
+              {currentTrack.artist} · {currentTrack.title}
+            </div>
+          </div>
+        </section>
+      ) : (
+        /* STYLE 02 — CINEMATIC FOCUS */
+        <LyricsStyleOutput2
+          currentTrack={currentTrack}
+          currentTime={currentTime}
+          lyrics={lyrics}
+          activeIndex={activeIndex}
+          isLoadingLyrics={isLoadingLyrics}
+          lyricsError={lyricsError}
+        />
+      )}
+
+      {/* PLAYBACK CONTROLS — SHARED BY BOTH STYLES */}
       <footer className="lyrics-bottom-controls">
         <button
           className="lyrics-play-button"
