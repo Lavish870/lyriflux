@@ -25,8 +25,14 @@ export async function apiRequest(endpoint, options = {}) {
   return data;
 }
 
+// Public music library: published songs only
 export function getSongs() {
   return apiRequest("/api/songs");
+}
+
+// Lyrics Editor: published + unpublished songs
+export function getEditorSongs() {
+  return apiRequest("/api/songs/editor");
 }
 
 export function getSongLyrics(songId) {

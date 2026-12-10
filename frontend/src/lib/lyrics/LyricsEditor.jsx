@@ -20,6 +20,7 @@ import {
 
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import {
+  getEditorSongs,
   getSongLyrics,
   updateSongLyrics,
 } from "@/lib/api";
@@ -48,7 +49,6 @@ function makeSnapshot(words, language, source) {
 
 export default function LyricsEditor() {
   const {
-    songs,
     currentTrack,
     isPlaying,
     currentTime,
@@ -60,6 +60,7 @@ export default function LyricsEditor() {
     playTrack,
   } = useAudioPlayer();
 
+  const [editorSongs, setEditorSongs] = useState([]);
   const [selectedSongId, setSelectedSongId] = useState("");
   const [words, setWords] = useState([]);
   const [language, setLanguage] = useState("en");
@@ -72,21 +73,67 @@ export default function LyricsEditor() {
   const [selectedWordIndex, setSelectedWordIndex] = useState(null);
   const [savedSnapshot, setSavedSnapshot] = useState("");
 
+  // LOAD ALL SONGS FOR THE EDITOR
+  // Includes both published songs and unpublished drafts.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadEditorSongs() {
+      try {
+        const data = await getEditorSongs();
+
+        if (cancelled) return;
+
+        const loadedSongs = (data.songs || []).map((song) => ({
+          id: song._id,
+          songId: song._id,
+          title: song.title,
+          artist: song.artist,
+          album: song.album || "",
+          image: song.artworkUrl || "/images/default-cover.jpg",
+          audioSrc: song.audioUrl,
+          duration: song.duration || 0,
+          lyricsId: song.lyricsId || null,
+          isPublished: song.isPublished,
+        }));
+
+        setEditorSongs(loadedSongs);
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || "Failed to load editor songs.");
+        }
+      }
+    }
+
+    loadEditorSongs();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const selectedSong = useMemo(
-    () => songs.find((song) => song.id === selectedSongId),
-    [songs, selectedSongId]
+    () => editorSongs.find((song) => song.id === selectedSongId),
+    [editorSongs, selectedSongId]
   );
 
   const currentSnapshot = makeSnapshot(words, language, source);
+
   const hasUnsavedChanges =
     Boolean(savedSnapshot) && currentSnapshot !== savedSnapshot;
 
+  // SELECT CURRENT TRACK WHEN AVAILABLE
   useEffect(() => {
-    if (!selectedSongId && currentTrack?.id) {
+    if (
+      !selectedSongId &&
+      currentTrack?.id &&
+      editorSongs.some((song) => song.id === currentTrack.id)
+    ) {
       setSelectedSongId(currentTrack.id);
     }
-  }, [currentTrack, selectedSongId]);
+  }, [currentTrack, selectedSongId, editorSongs]);
 
+  // LOAD SELECTED SONG LYRICS
   useEffect(() => {
     if (!selectedSongId) {
       setWords([]);
@@ -112,12 +159,14 @@ export default function LyricsEditor() {
         const loadedWords = (data.words || []).map((word) => ({
           ...word,
         }));
+
         const loadedLanguage = data.language || "en";
         const loadedSource = data.source || "automatic";
 
         setWords(loadedWords);
         setLanguage(loadedLanguage);
         setSource(loadedSource);
+
         setSavedSnapshot(
           makeSnapshot(loadedWords, loadedLanguage, loadedSource)
         );
@@ -126,7 +175,9 @@ export default function LyricsEditor() {
           setError(err.message || "Could not load lyrics.");
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
 
@@ -137,17 +188,19 @@ export default function LyricsEditor() {
     };
   }, [selectedSongId]);
 
+  // CHANGE SELECTED SONG
   function handleSongChange(songId) {
     setSelectedSongId(songId);
     setSearch("");
 
-    const song = songs.find((item) => item.id === songId);
+    const song = editorSongs.find((item) => item.id === songId);
 
     if (song && currentTrack?.id !== songId) {
       selectTrack(song);
     }
   }
 
+  // UPDATE WORD
   function updateWord(index, field, value) {
     setWords((previous) =>
       previous.map((word, wordIndex) =>
@@ -164,6 +217,7 @@ export default function LyricsEditor() {
     setSaveMessage("");
   }
 
+  // PREVIEW WORD
   function previewWord(index) {
     const word = words[index];
 
@@ -179,6 +233,7 @@ export default function LyricsEditor() {
     play();
   }
 
+  // PLAY / PAUSE
   function handlePlayPause() {
     if (!selectedSong) return;
 
@@ -187,23 +242,33 @@ export default function LyricsEditor() {
       return;
     }
 
-    if (isPlaying) pause();
-    else play();
+    if (isPlaying) {
+      pause();
+    } else {
+      play();
+    }
   }
 
+  // SEEK AUDIO
   function handleSeek(event) {
     seek(Number(event.target.value));
   }
 
+  // ADD WORD
   function addWord() {
     if (!selectedSongId) return;
 
     const lastWord = words[words.length - 1];
+
     const start = lastWord
       ? Number(lastWord.end) || 0
       : currentTime;
 
-    const newWord = createWord("New word", start, start + 0.3);
+    const newWord = createWord(
+      "New word",
+      start,
+      start + 0.3
+    );
 
     setWords((previous) => [...previous, newWord]);
     setSelectedWordIndex(words.length);
@@ -211,6 +276,7 @@ export default function LyricsEditor() {
     setSaveMessage("");
   }
 
+  // DELETE WORD
   function deleteWord(index) {
     setWords((previous) =>
       previous.filter((_, wordIndex) => wordIndex !== index)
@@ -220,6 +286,7 @@ export default function LyricsEditor() {
     setSaveMessage("");
   }
 
+  // SAVE LYRICS
   async function handleSave() {
     if (!selectedSongId || saving || loading) return;
 
@@ -277,18 +344,24 @@ export default function LyricsEditor() {
         source: "manual",
       });
 
-      const savedWords = (result.lyrics?.words || payloadWords).map(
-        (word) => ({ ...word })
-      );
-      const savedLanguage = result.lyrics?.language || language;
-      const savedSource = result.lyrics?.source || "manual";
+      const savedWords = (
+        result.lyrics?.words || payloadWords
+      ).map((word) => ({ ...word }));
+
+      const savedLanguage =
+        result.lyrics?.language || language;
+
+      const savedSource =
+        result.lyrics?.source || "manual";
 
       setWords(savedWords);
       setLanguage(savedLanguage);
       setSource(savedSource);
+
       setSavedSnapshot(
         makeSnapshot(savedWords, savedLanguage, savedSource)
       );
+
       setSaveMessage("Lyrics saved successfully.");
     } catch (err) {
       setError(err.message || "Could not save lyrics.");
@@ -297,6 +370,7 @@ export default function LyricsEditor() {
     }
   }
 
+  // SEARCH WORDS
   const filteredWords = words
     .map((word, index) => ({
       ...word,
@@ -329,12 +403,15 @@ export default function LyricsEditor() {
 
         <div className="editor-status">
           <span className="editor-status-dot" />
-          {hasUnsavedChanges ? "Unsaved Changes" : "All Changes Saved"}
+          {hasUnsavedChanges
+            ? "Unsaved Changes"
+            : "All Changes Saved"}
         </div>
       </header>
 
       <section className="editor-layout">
         <div className="editor-main">
+          {/* AUDIO SOURCE */}
           <div className="editor-card">
             <div className="editor-card-heading">
               <div>
@@ -347,23 +424,37 @@ export default function LyricsEditor() {
             <select
               className="editor-song-select"
               value={selectedSongId}
-              onChange={(event) => handleSongChange(event.target.value)}
+              onChange={(event) =>
+                handleSongChange(event.target.value)
+              }
               disabled={saving}
             >
               <option value="">Choose a song...</option>
-              {songs.map((song) => (
+
+              {editorSongs.map((song) => (
                 <option key={song.id} value={song.id}>
                   {song.title} — {song.artist}
+                  {!song.isPublished ? " (Draft)" : ""}
                 </option>
               ))}
             </select>
 
             {selectedSong && (
               <div className="editor-track">
-                <img src={selectedSong.image} alt={selectedSong.title} />
+                <img
+                  src={selectedSong.image}
+                  alt={selectedSong.title}
+                />
+
                 <div className="editor-track-info">
                   <strong>{selectedSong.title}</strong>
                   <span>{selectedSong.artist}</span>
+
+                  {!selectedSong.isPublished && (
+                    <span className="editor-note">
+                      Unpublished draft
+                    </span>
+                  )}
                 </div>
               </div>
             )}
@@ -403,12 +494,14 @@ export default function LyricsEditor() {
             </div>
           </div>
 
+          {/* WORD TRANSCRIPT */}
           <div className="editor-card">
             <div className="editor-card-heading">
               <div>
                 <span className="editor-eyebrow">WORD TRANSCRIPT</span>
                 <h2>Lyrics words</h2>
               </div>
+
               <span className="editor-word-count">
                 {words.length} words
               </span>
@@ -417,9 +510,12 @@ export default function LyricsEditor() {
             <div className="editor-toolbar">
               <div className="editor-search">
                 <Search size={17} />
+
                 <input
                   value={search}
-                  onChange={(event) => setSearch(event.target.value)}
+                  onChange={(event) =>
+                    setSearch(event.target.value)
+                  }
                   placeholder="Search a word..."
                 />
               </div>
@@ -427,7 +523,9 @@ export default function LyricsEditor() {
               <button
                 className="editor-add-button"
                 onClick={addWord}
-                disabled={!selectedSongId || loading || saving}
+                disabled={
+                  !selectedSongId || loading || saving
+                }
               >
                 <Plus size={16} />
                 Add Word
@@ -436,11 +534,16 @@ export default function LyricsEditor() {
 
             {loading ? (
               <div className="editor-message">
-                <LoaderCircle className="editor-spinner" size={24} />
+                <LoaderCircle
+                  className="editor-spinner"
+                  size={24}
+                />
                 Loading lyrics...
               </div>
             ) : error && words.length === 0 ? (
-              <div className="editor-message editor-error">{error}</div>
+              <div className="editor-message editor-error">
+                {error}
+              </div>
             ) : !selectedSongId ? (
               <div className="editor-message">
                 Select a song to load its lyrics.
@@ -450,7 +553,9 @@ export default function LyricsEditor() {
                 No words yet. Add a word to begin editing.
               </div>
             ) : filteredWords.length === 0 ? (
-              <div className="editor-message">No matching words.</div>
+              <div className="editor-message">
+                No matching words.
+              </div>
             ) : (
               <div className="editor-word-list">
                 {filteredWords.map((word) => {
@@ -459,9 +564,13 @@ export default function LyricsEditor() {
 
                   return (
                     <div
-                      className={`editor-word-row ${active ? "selected" : ""}`}
+                      className={`editor-word-row ${
+                        active ? "selected" : ""
+                      }`}
                       key={`${index}-${word.start}`}
-                      onClick={() => setSelectedWordIndex(index)}
+                      onClick={() =>
+                        setSelectedWordIndex(index)
+                      }
                     >
                       <span className="editor-word-number">
                         {index + 1}
@@ -471,39 +580,59 @@ export default function LyricsEditor() {
                         className="editor-word-input"
                         value={word.text}
                         disabled={saving}
-                        onClick={(event) => event.stopPropagation()}
+                        onClick={(event) =>
+                          event.stopPropagation()
+                        }
                         onChange={(event) =>
-                          updateWord(index, "text", event.target.value)
+                          updateWord(
+                            index,
+                            "text",
+                            event.target.value
+                          )
                         }
                         aria-label={`Edit word ${index + 1}`}
                       />
 
                       <label className="editor-time-field">
                         <span>START</span>
+
                         <input
                           type="number"
                           min="0"
                           step="0.01"
                           value={word.start}
                           disabled={saving}
-                          onClick={(event) => event.stopPropagation()}
+                          onClick={(event) =>
+                            event.stopPropagation()
+                          }
                           onChange={(event) =>
-                            updateWord(index, "start", event.target.value)
+                            updateWord(
+                              index,
+                              "start",
+                              event.target.value
+                            )
                           }
                         />
                       </label>
 
                       <label className="editor-time-field">
                         <span>END</span>
+
                         <input
                           type="number"
                           min="0"
                           step="0.01"
                           value={word.end}
                           disabled={saving}
-                          onClick={(event) => event.stopPropagation()}
+                          onClick={(event) =>
+                            event.stopPropagation()
+                          }
                           onChange={(event) =>
-                            updateWord(index, "end", event.target.value)
+                            updateWord(
+                              index,
+                              "end",
+                              event.target.value
+                            )
                           }
                         />
                       </label>
@@ -570,16 +699,21 @@ export default function LyricsEditor() {
                 }
               >
                 {saving ? (
-                  <LoaderCircle className="editor-spinner" size={17} />
+                  <LoaderCircle
+                    className="editor-spinner"
+                    size={17}
+                  />
                 ) : (
                   <Save size={17} />
                 )}
+
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
           </div>
         </div>
 
+        {/* WORKSPACE SIDEBAR */}
         <aside className="editor-sidebar">
           <div className="editor-card">
             <span className="editor-eyebrow">WORKSPACE INFO</span>
@@ -589,14 +723,17 @@ export default function LyricsEditor() {
               <span>Total words</span>
               <strong>{words.length}</strong>
             </div>
+
             <div className="editor-stat">
               <span>Current position</span>
               <strong>{formatTime(currentTime)}</strong>
             </div>
+
             <div className="editor-stat">
               <span>Audio duration</span>
               <strong>{formatTime(duration)}</strong>
             </div>
+
             <div className="editor-stat">
               <span>Save status</span>
               <strong>
@@ -611,17 +748,26 @@ export default function LyricsEditor() {
             {selectedWord ? (
               <>
                 <h3>{selectedWord.text || "Empty word"}</h3>
+
                 <div className="editor-stat">
                   <span>Start</span>
-                  <strong>{formatTime(selectedWord.start)}</strong>
+                  <strong>
+                    {formatTime(selectedWord.start)}
+                  </strong>
                 </div>
+
                 <div className="editor-stat">
                   <span>End</span>
-                  <strong>{formatTime(selectedWord.end)}</strong>
+                  <strong>
+                    {formatTime(selectedWord.end)}
+                  </strong>
                 </div>
+
                 <button
                   className="editor-preview-large"
-                  onClick={() => previewWord(selectedWordIndex)}
+                  onClick={() =>
+                    previewWord(selectedWordIndex)
+                  }
                 >
                   <Play size={15} />
                   Preview Word

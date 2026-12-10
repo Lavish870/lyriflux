@@ -4,7 +4,26 @@ import Song from "../models/Song.js";
 
 const router = express.Router();
 
-// GET: Fetch published songs
+// GET: Fetch all songs for the Lyrics Editor (published + drafts)
+router.get("/editor", async (req, res) => {
+  try {
+    const songs = await Song.find({})
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: songs.length,
+      songs,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch editor songs.",
+    });
+  }
+});
+
+// GET: Fetch published songs for the public music library
 router.get("/", async (req, res) => {
   try {
     const songs = await Song.find({ isPublished: true })
@@ -57,7 +76,7 @@ router.post("/", async (req, res) => {
   }
 });
 
- // PATCH: Publish a song
+// PATCH: Publish a song
 router.patch("/:id/publish", async (req, res) => {
   try {
     const song = await Song.findByIdAndUpdate(
