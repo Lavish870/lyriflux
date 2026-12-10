@@ -18,6 +18,7 @@ const workerDispatcher = new Agent({
   bodyTimeout: 30 * 60 * 1000,
 });
 
+// Audio upload configuration
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
@@ -31,6 +32,25 @@ const upload = multer({
 
     if (!allowedExtensions.includes(extension)) {
       return callback(new Error("Unsupported audio format."));
+    }
+
+    callback(null, true);
+  },
+});
+
+// Lyrics JSON upload configuration
+const lyricsUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 10 * 1024 * 1024,
+  },
+  fileFilter: (req, file, callback) => {
+    const extension = file.originalname
+      .slice(file.originalname.lastIndexOf("."))
+      .toLowerCase();
+
+    if (extension !== ".json") {
+      return callback(new Error("Please upload a .json file."));
     }
 
     callback(null, true);
@@ -139,6 +159,155 @@ router.post(
 
       return res.status(500).json({
         message: "Failed to process song lyrics.",
+        error: error.message,
+      });
+    }
+  }
+);
+
+// IMPORT WORD-SYNCED LYRICS FROM A JSON FILE
+router.post(
+  "/import/:songId",
+  lyricsUpload.single("lyrics"),
+  async (req, res) => {
+    try {
+      const { songId } = req.params;
+
+      if (!mongoose.Types.ObjectId.isValid(songId)) {
+        return res.status(400).json({
+          message: "Invalid song ID.",
+        });
+      }
+
+      if (!req.file) {
+        return res.status(400).json({
+          message: "Please upload a lyrics JSON file using the 'lyrics' field.",
+        });
+      }
+
+      const song = await Song.findById(songId);
+
+      if (!song) {
+        return res.status(404).json({
+          message: "Song not found.",
+        });
+      }
+
+      let importedData;
+
+      try {
+        const jsonText = req.file.buffer
+          .toString("utf8")
+          .replace(/^\uFEFF/, "");
+
+        importedData = JSON.parse(jsonText);
+      } catch {
+        return res.status(400).json({
+          message: "The uploaded file contains invalid JSON.",
+        });
+      }
+
+      if (
+        !importedData ||
+        !Array.isArray(importedData.words) ||
+        importedData.words.length === 0
+      ) {
+        return res.status(400).json({
+          message: "The JSON file must contain a non-empty words array.",
+        });
+      }
+
+      const words = [];
+
+      for (let i = 0; i < importedData.words.length; i++) {
+        const word = importedData.words[i];
+
+        const text = String(word.text ?? "").trim();
+        const start = Number(word.start);
+        const end = Number(word.end);
+        const lineId = Number(word.lineId ?? 0);
+
+        const confidence =
+          word.confidence == null
+            ? null
+            : Number(word.confidence);
+
+        if (
+          !text ||
+          !Number.isFinite(start) ||
+          !Number.isFinite(end) ||
+          !Number.isInteger(lineId) ||
+          start < 0 ||
+          end <= start ||
+          lineId < 0 ||
+          (
+            confidence !== null &&
+            (
+              !Number.isFinite(confidence) ||
+              confidence < 0 ||
+              confidence > 1
+            )
+          )
+        ) {
+          return res.status(400).json({
+            message: `Invalid word data at index ${i}.`,
+            word,
+          });
+        }
+
+        if (
+          i > 0 &&
+          start < Number(importedData.words[i - 1].start)
+        ) {
+          return res.status(400).json({
+            message: `Words are not sorted by start time at index ${i}.`,
+          });
+        }
+
+        words.push({
+          text,
+          start,
+          end,
+          lineId,
+          confidence,
+        });
+      }
+
+      const lyrics = await Lyrics.findOneAndUpdate(
+        { songId: song._id },
+        {
+          songId: song._id,
+          language: importedData.language || "mixed",
+          source: "manual",
+          status: "completed",
+          words,
+          validation: importedData.validation || {},
+        },
+        {
+          new: true,
+          upsert: true,
+          runValidators: true,
+          setDefaultsOnInsert: true,
+        }
+      );
+
+      song.lyricsId = lyrics._id;
+      await song.save();
+
+      return res.status(200).json({
+        success: true,
+        message: "Lyrics JSON imported successfully.",
+        songId: song._id,
+        lyricsId: lyrics._id,
+        title: song.title,
+        totalWords: lyrics.words.length,
+        language: lyrics.language,
+      });
+    } catch (error) {
+      console.error("Lyrics JSON Import Error:", error);
+
+      return res.status(500).json({
+        message: "Failed to import lyrics JSON.",
         error: error.message,
       });
     }
