@@ -1,51 +1,74 @@
 
 "use client";
 
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, Lock } from "lucide-react";
+import { useLyricsStyle } from "@/context/LyricsStyleContext";
 
 const styles = [
   {
     name: "CINEMATIC FLOW",
-    description: "The primary LYRIFLUX experience.",
+    description: "The original LYRIFLUX cinematic experience.",
+    available: true,
   },
   {
-    name: "STYLE 02",
-    description: "Additional animation style.",
+    name: "CINEMATIC FOCUS",
+    description: "Bold typography with atmospheric blur and focus transitions.",
+    available: true,
   },
   {
     name: "STYLE 03",
-    description: "Additional animation style.",
+    description: "Animation style coming soon.",
+    available: false,
   },
   {
     name: "STYLE 04",
-    description: "Additional animation style.",
+    description: "Animation style coming soon.",
+    available: false,
   },
   {
     name: "STYLE 05",
-    description: "Additional animation style.",
+    description: "Animation style coming soon.",
+    available: false,
   },
 ];
 
-export default function LyricsStyleSelector({ onChange }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+export default function LyricsStyleSelector() {
+  const { lyricsStyleIndex, setLyricsStyleIndex } = useLyricsStyle();
+
+  const activeStyle = styles[lyricsStyleIndex];
 
   const changeStyle = (direction) => {
-    const nextIndex =
-      (activeIndex + direction + styles.length) % styles.length;
+    let nextIndex = lyricsStyleIndex + direction;
 
-    setActiveIndex(nextIndex);
-    onChange?.(styles[nextIndex], nextIndex);
+    while (nextIndex >= 0 && nextIndex < styles.length) {
+      if (styles[nextIndex].available) {
+        setLyricsStyleIndex(nextIndex);
+        return;
+      }
+
+      nextIndex += direction;
+    }
   };
 
-  const activeStyle = styles[activeIndex];
+  const selectStyle = (index) => {
+    if (!styles[index]?.available) return;
+    setLyricsStyleIndex(index);
+  };
+
+  const previousAvailable = styles
+    .slice(0, lyricsStyleIndex)
+    .some((style) => style.available);
+
+  const nextAvailable = styles
+    .slice(lyricsStyleIndex + 1)
+    .some((style) => style.available);
 
   return (
     <section className="lyrics-style-section">
       <div className="lyrics-style-heading">
         <span>LYRICS STYLE</span>
         <span>
-          {String(activeIndex + 1).padStart(2, "0")} / 05
+          {String(lyricsStyleIndex + 1).padStart(2, "0")} / 05
         </span>
       </div>
 
@@ -53,6 +76,7 @@ export default function LyricsStyleSelector({ onChange }) {
         <button
           type="button"
           onClick={() => changeStyle(-1)}
+          disabled={!previousAvailable}
           aria-label="Previous lyrics style"
         >
           <ChevronLeft size={22} />
@@ -66,6 +90,7 @@ export default function LyricsStyleSelector({ onChange }) {
         <button
           type="button"
           onClick={() => changeStyle(1)}
+          disabled={!nextAvailable}
           aria-label="Next lyrics style"
         >
           <ChevronRight size={22} />
@@ -81,14 +106,22 @@ export default function LyricsStyleSelector({ onChange }) {
           <button
             key={style.name}
             type="button"
-            className={index === activeIndex ? "active" : ""}
-            onClick={() => {
-              setActiveIndex(index);
-              onChange?.(styles[index], index);
-            }}
-            aria-label={`Select ${style.name}`}
-            aria-pressed={index === activeIndex}
-          />
+            className={[
+              index === lyricsStyleIndex ? "active" : "",
+              !style.available ? "unavailable" : "",
+            ].filter(Boolean).join(" ")}
+            onClick={() => selectStyle(index)}
+            disabled={!style.available}
+            aria-label={
+              style.available
+                ? `Select ${style.name}`
+                : `${style.name}, coming soon`
+            }
+            aria-pressed={index === lyricsStyleIndex}
+            title={style.available ? style.name : "Coming soon"}
+          >
+            {!style.available && <Lock size={8} />}
+          </button>
         ))}
       </div>
     </section>

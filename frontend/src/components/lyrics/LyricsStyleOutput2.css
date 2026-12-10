@@ -261,3 +261,52 @@
     animation: none;
   }
 }
+
+/* CINEMATIC FOCUS — FINAL TYPOGRAPHY POLISH */
+
+.output-two-stage {
+  border: 1px solid rgba(255, 209, 102, .08);
+}
+
+.output-two-background {
+  will-change: transform;
+}
+
+.output-two-lyrics {
+  z-index: 2;
+}
+
+.output-two-active {
+  padding: 5px 12px;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 3px 12px rgba(0, 0, 0, .4),
+    0 0 35px rgba(255, 180, 120, .18);
+}
+
+.output-two-previous,
+.output-two-next {
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.output-two-track-caption {
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 241, 225, .08);
+  border-radius: 30px;
+  background: rgba(15, 8, 14, .22);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 480px) {
+  .output-two-active {
+    font-size: clamp(38px, 13vw, 60px);
+  }
+
+  .output-two-previous,
+  .output-two-next {
+    font-size: 15px;
+  }
+}

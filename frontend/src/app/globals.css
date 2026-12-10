@@ -4405,3 +4405,116 @@ button:active {
     flex: 1;
   }
 }
+
+/* =========================================
+   LYRIFLUX — SHARED ANIMATION EXPERIENCE
+========================================= */
+
+.lyrics-animation-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  animation: lyricsStyleReveal 420ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes lyricsStyleReveal {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(8px) scale(.99);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Studio selection indicator in the experience header */
+
+.lyrics-active-style-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(213, 185, 140, .2);
+  border-radius: 30px;
+  background: rgba(20, 12, 18, .35);
+  color: rgba(255, 241, 225, .72);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+
+.lyrics-active-style-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ff986b;
+  box-shadow: 0 0 10px rgba(255, 152, 107, .8);
+}
+
+/* Style 02 takes the complete animation stage */
+
+.cinematic-lyrics-output-two .output-two-stage {
+  border-radius: 0;
+}
+
+/* Keep the original composition intact */
+
+.lyrics-animation-stage > .lyrics-composition {
+  width: 100%;
+  min-height: 0;
+}
+
+/* Studio selector interaction polish */
+
+.lyrics-style-selector button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.lyrics-style-dots button {
+  transition:
+    width 220ms ease,
+    background 220ms ease,
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.lyrics-style-dots button.active {
+  width: 22px;
+  background: #ff986b;
+  box-shadow: 0 0 12px rgba(255, 152, 107, .35);
+}
+
+.lyrics-style-dots button.unavailable {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .lyrics-active-style-label {
+    order: 4;
+    margin-left: auto;
+    font-size: 8px;
+  }
+
+  .lyrics-animation-stage {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyrics-animation-stage {
+    animation: none;
+  }
+}
