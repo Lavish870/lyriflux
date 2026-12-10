@@ -1,0 +1,488 @@
+
+.output-three-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #100d12;
+}
+
+.output-three-background,
+.output-three-shade,
+.output-three-vignette {
+  position: absolute;
+  inset: -35px;
+  pointer-events: none;
+}
+
+.output-three-background {
+  z-index: -3;
+  background-position: center;
+  background-size: cover;
+  filter: blur(30px) brightness(.25) saturate(1.25);
+  transform: scale(1.12);
+  animation: outputThreeBackground 22s ease-in-out infinite alternate;
+}
+
+.output-three-shade {
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 152, 107, .12),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(10, 8, 14, .68),
+      rgba(15, 9, 17, .78)
+    );
+}
+
+.output-three-vignette {
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    transparent 25%,
+    rgba(0, 0, 0, .62) 100%
+  );
+}
+
+.output-three-universe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 1100px);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  animation: outputThreeTreeAppear 450ms ease both;
+}
+
+.output-three-network {
+  position: absolute;
+  z-index: 1;
+  width: min(100%, 1050px);
+  height: 100%;
+  max-height: 760px;
+  overflow: visible;
+}
+
+/* CENTRAL ATMOSPHERE */
+
+.output-three-core-halo {
+  opacity: .65;
+  animation: outputThreeCorePulse 5s ease-in-out infinite alternate;
+}
+
+/* ===================================
+   TREE CONNECTIONS
+=================================== */
+
+.output-three-connections {
+  pointer-events: none;
+}
+
+.output-three-link {
+  fill: none;
+  stroke: rgba(255, 241, 225, .42);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  animation: outputThreeLineDraw 500ms cubic-bezier(.2, .8, .2, 1) forwards;
+
+  transition:
+    stroke .3s ease,
+    opacity .3s ease,
+    stroke-width .3s ease;
+}
+
+.output-three-link.is-active {
+  stroke: rgba(255, 152, 107, .95);
+  stroke-width: 1.8;
+  filter: drop-shadow(
+    0 0 5px rgba(255, 152, 107, .65)
+  );
+}
+
+/* ===================================
+   TREE NODES
+=================================== */
+
+.output-three-nodes {
+  pointer-events: none;
+}
+
+/*
+ * SVG group position is controlled only by the SVG translate attribute.
+ * Never apply CSS transform to this group.
+ */
+
+.output-three-node {
+  opacity: 1;
+  animation: outputThreeNodeSpawn 550ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.output-three-node-dot {
+  fill: rgba(255, 241, 225, .78);
+  stroke: rgba(255, 241, 225, .2);
+  stroke-width: .8;
+  filter: drop-shadow(
+    0 0 5px rgba(255, 241, 225, .45)
+  );
+
+  transition:
+    fill .3s ease,
+    filter .3s ease;
+}
+
+.output-three-node-label {
+  fill: rgba(255, 241, 225, .58);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .2px;
+
+  paint-order: stroke;
+  stroke: rgba(10, 8, 12, .85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+
+  filter: drop-shadow(
+    0 0 5px rgba(0, 0, 0, .9)
+  );
+
+  transition:
+    fill .3s ease,
+    font-size .3s ease,
+    opacity .3s ease;
+}
+
+/* ACTIVE WORD NODE */
+
+.output-three-node.is-active .output-three-node-dot {
+  fill: #fff1d6;
+  stroke: #fff1d6;
+  stroke-width: 1.5;
+
+  filter:
+    drop-shadow(0 0 7px #fff1d6)
+    drop-shadow(0 0 18px #ff986b);
+
+  animation: outputThreeActivePulse 1.5s ease-in-out infinite;
+}
+
+.output-three-node.is-active .output-three-node-label {
+  fill: #fffaf4;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .1px;
+
+  filter: drop-shadow(
+    0 0 10px rgba(255, 152, 107, .8)
+  );
+}
+
+/* ACTIVE NODE CROSSHAIR */
+
+.output-three-crosshair {
+  pointer-events: none;
+}
+
+.output-three-crosshair-ring {
+  fill: rgba(255, 152, 107, .06);
+  stroke: rgba(255, 152, 107, .85);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+
+  animation: outputThreeCrosshairRotate 14s linear infinite;
+}
+
+.output-three-crosshair-inner {
+  fill: none;
+  stroke: rgba(255, 241, 225, .7);
+  stroke-width: .7;
+}
+
+.output-three-crosshair-lines {
+  fill: none;
+  stroke: rgba(255, 241, 225, .8);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* ===================================
+   ALBUM ARTWORK CORE
+=================================== */
+
+.output-three-album-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(112px, 17vw, 190px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.output-three-album-cover {
+  position: relative;
+  z-index: 3;
+
+  width: 72%;
+  aspect-ratio: 1;
+
+  overflow: hidden;
+  border: 1px solid rgba(255, 241, 225, .55);
+  border-radius: 50%;
+  background: #21191f;
+
+  box-shadow:
+    0 0 25px rgba(255, 152, 107, .25),
+    0 0 70px rgba(255, 152, 107, .16),
+    0 15px 40px rgba(0, 0, 0, .5);
+}
+
+.output-three-album-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.output-three-cover-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff1d6;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* ORBIT RINGS */
+
+.output-three-album-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 241, 225, .38);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.output-three-ring-one {
+  transform: scale(1.12);
+  border-color: rgba(255, 152, 107, .65);
+  animation: outputThreeRingPulse 4s ease-in-out infinite;
+}
+
+.output-three-ring-two {
+  transform: scale(1.32);
+  border-style: dashed;
+  border-color: rgba(255, 241, 225, .2);
+  animation: outputThreeRingRotate 32s linear infinite;
+}
+
+.output-three-album-glow {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: rgba(255, 152, 107, .16);
+  filter: blur(35px);
+  animation: outputThreeCorePulse 5s ease-in-out infinite alternate;
+}
+
+/* STATUS */
+
+.output-three-status {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 13%;
+  max-width: 85%;
+  transform: translateX(-50%);
+
+  color: rgba(255, 241, 225, .8);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* TRACK DETAILS */
+
+.output-three-track-info {
+  position: absolute;
+  z-index: 4;
+  bottom: 6%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  max-width: 85%;
+  transform: translateX(-50%);
+
+  color: rgba(255, 241, 225, .55);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.output-three-track-info i {
+  color: #ff986b;
+  font-style: normal;
+}
+
+/* ===================================
+   ANIMATION KEYFRAMES
+=================================== */
+
+@keyframes outputThreeTreeAppear {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes outputThreeNodeSpawn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes outputThreeLineDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes outputThreeActivePulse {
+  0%, 100% {
+    opacity: .8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes outputThreeCrosshairRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes outputThreeCorePulse {
+  from {
+    opacity: .35;
+  }
+
+  to {
+    opacity: .8;
+  }
+}
+
+@keyframes outputThreeRingPulse {
+  0%, 100% {
+    transform: scale(1.12);
+    opacity: .55;
+  }
+
+  50% {
+    transform: scale(1.19);
+    opacity: 1;
+  }
+}
+
+@keyframes outputThreeRingRotate {
+  from {
+    transform: scale(1.32) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.32) rotate(360deg);
+  }
+}
+
+@keyframes outputThreeBackground {
+  from {
+    transform: scale(1.12) translate3d(-1%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.2) translate3d(1%, -1%, 0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .output-three-network {
+    width: 145%;
+    max-width: none;
+  }
+
+  .output-three-node-label {
+    font-size: 11px;
+  }
+
+  .output-three-node.is-active .output-three-node-label {
+    font-size: 16px;
+  }
+
+  .output-three-track-info {
+    bottom: 8%;
+    font-size: 8px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .output-three-background,
+  .output-three-universe,
+  .output-three-node,
+  .output-three-link,
+  .output-three-crosshair-ring,
+  .output-three-node-dot,
+  .output-three-ring-one,
+  .output-three-ring-two,
+  .output-three-album-glow {
+    animation: none;
+  }
+}

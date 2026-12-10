@@ -16,9 +16,9 @@ const styles = [
     available: true,
   },
   {
-    name: "STYLE 03",
-    description: "Animation style coming soon.",
-    available: false,
+    name: "LYRIC CONSTELLATION",
+    description: "A living constellation of lyrics orbiting the album artwork.",
+    available: true,
   },
   {
     name: "STYLE 04",
@@ -34,7 +34,6 @@ const styles = [
 
 export default function LyricsStyleSelector() {
   const { lyricsStyleIndex, setLyricsStyleIndex } = useLyricsStyle();
-
   const activeStyle = styles[lyricsStyleIndex];
 
   const changeStyle = (direction) => {
@@ -45,7 +44,6 @@ export default function LyricsStyleSelector() {
         setLyricsStyleIndex(nextIndex);
         return;
       }
-
       nextIndex += direction;
     }
   };
@@ -67,9 +65,7 @@ export default function LyricsStyleSelector() {
     <section className="lyrics-style-section">
       <div className="lyrics-style-heading">
         <span>LYRICS STYLE</span>
-        <span>
-          {String(lyricsStyleIndex + 1).padStart(2, "0")} / 05
-        </span>
+        <span>{String(lyricsStyleIndex + 1).padStart(2, "0")} / 05</span>
       </div>
 
       <div className="lyrics-style-selector">
@@ -97,9 +93,7 @@ export default function LyricsStyleSelector() {
         </button>
       </div>
 
-      <p className="lyrics-style-description">
-        {activeStyle.description}
-      </p>
+      <p className="lyrics-style-description">{activeStyle.description}</p>
 
       <div className="lyrics-style-dots">
         {styles.map((style, index) => (

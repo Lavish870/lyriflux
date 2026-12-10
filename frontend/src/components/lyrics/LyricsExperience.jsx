@@ -15,6 +15,7 @@ import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import { useLyricsStyle } from "@/context/LyricsStyleContext";
 import { getSongLyrics } from "@/lib/api";
 import LyricsStyleOutput2 from "./LyricsStyleOutput2";
+import LyricsStyleOutput3 from "./LyricsStyleOutput3";
 
 export default function LyricsExperience() {
   const {
@@ -36,7 +37,6 @@ export default function LyricsExperience() {
   const artwork = currentTrack?.image;
   const songId = currentTrack?.songId || currentTrack?.id;
 
-  // LOAD REAL WORD-TIMED LYRICS
   useEffect(() => {
     let isCurrentRequest = true;
 
@@ -132,7 +132,7 @@ export default function LyricsExperience() {
     };
   }, [artwork]);
 
-  // WORD TIMING — SHARED BY ALL ANIMATION STYLES
+  // SHARED WORD TIMING FOR ALL STYLES
   const activeIndex = useMemo(() => {
     return lyrics.findIndex((item) => {
       const start = Number(item.start);
@@ -195,14 +195,19 @@ export default function LyricsExperience() {
     );
   }
 
+  const styleClass =
+    lyricsStyleIndex === 1
+      ? "cinematic-lyrics-output-two"
+      : lyricsStyleIndex === 2
+        ? "cinematic-lyrics-output-three"
+        : "";
+
   return (
     <main
-      className={`cinematic-lyrics ${
-        lyricsStyleIndex === 1 ? "cinematic-lyrics-output-two" : ""
-      }`}
+      className={`cinematic-lyrics ${styleClass}`}
       style={{ "--cover-rgb": coverColor }}
     >
-      {/* ORIGINAL BACKGROUND ATMOSPHERE */}
+      {/* SHARED ATMOSPHERIC BACKGROUND */}
       <div
         className="lyrics-background"
         style={{ backgroundImage: `url("${artwork}")` }}
@@ -211,7 +216,7 @@ export default function LyricsExperience() {
       <div className="lyrics-background-tint" />
       <div className="lyrics-vignette" />
 
-      {/* HEADER — NO DUPLICATE STYLE SELECTOR */}
+      {/* HEADER */}
       <header className="lyrics-topbar">
         <Link
           href="/"
@@ -230,7 +235,11 @@ export default function LyricsExperience() {
 
         <div className="lyrics-active-style-label">
           <span className="lyrics-active-style-dot" />
-          {lyricsStyleIndex === 1 ? "CINEMATIC FOCUS" : "CINEMATIC FLOW"}
+          {lyricsStyleIndex === 1
+            ? "CINEMATIC FOCUS"
+            : lyricsStyleIndex === 2
+              ? "LYRIC CONSTELLATION"
+              : "CINEMATIC FLOW"}
         </div>
 
         <button
@@ -248,12 +257,9 @@ export default function LyricsExperience() {
       </header>
 
       {/* ANIMATION STAGE */}
-      <div
-        className="lyrics-animation-stage"
-        key={lyricsStyleIndex}
-      >
+      <div className="lyrics-animation-stage" key={lyricsStyleIndex}>
         {lyricsStyleIndex === 0 ? (
-          /* STYLE 01 — ORIGINAL EXPERIENCE */
+          /* STYLE 01 — ORIGINAL CINEMATIC FLOW */
           <section className="lyrics-composition">
             <aside className="lyrics-artwork-panel">
               <div className="lyrics-artwork-frame">
@@ -332,7 +338,7 @@ export default function LyricsExperience() {
               </div>
             </div>
           </section>
-        ) : (
+        ) : lyricsStyleIndex === 1 ? (
           /* STYLE 02 — CINEMATIC FOCUS */
           <LyricsStyleOutput2
             currentTrack={currentTrack}
@@ -342,7 +348,16 @@ export default function LyricsExperience() {
             isLoadingLyrics={isLoadingLyrics}
             lyricsError={lyricsError}
           />
-        )}
+        ) : lyricsStyleIndex === 2 ? (
+          /* STYLE 03 — LYRIC CONSTELLATION */
+          <LyricsStyleOutput3
+            currentTrack={currentTrack}
+            lyrics={lyrics}
+            activeIndex={activeIndex}
+            isLoadingLyrics={isLoadingLyrics}
+            lyricsError={lyricsError}
+          />
+        ) : null}
       </div>
 
       {/* SHARED PLAYBACK CONTROLS */}
