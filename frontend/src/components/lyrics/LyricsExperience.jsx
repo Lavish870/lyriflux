@@ -11,7 +11,7 @@ import {
   Minimize2,
 } from "lucide-react";
 
-import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { useAudioPlayer, useAudioPlayback } from "@/hooks/AudioPlayerContext";
 import { useLyricsStyle } from "@/context/LyricsStyleContext";
 import { getSongLyrics } from "@/lib/api";
 import { findActiveWord } from "@/lib/lyrics/findActiveWord";
@@ -21,11 +21,11 @@ import LyricsStyleOutput3 from "./LyricsStyleOutput3";
 export default function LyricsExperience() {
   const {
     currentTrack,
-    currentTime,
     isPlaying,
     togglePlay,
   } = useAudioPlayer();
 
+  const { currentTime } = useAudioPlayback();
   const { lyricsStyleIndex } = useLyricsStyle();
 
   const [coverColor, setCoverColor] = useState("150, 140, 125");
