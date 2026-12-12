@@ -1,4 +1,3 @@
-
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
 ).replace(/\/+$/, "");
@@ -43,5 +42,25 @@ export function updateSongLyrics(songId, payload) {
   return apiRequest(`/api/lyrics/${songId}`, {
     method: "PUT",
     body: JSON.stringify(payload),
+  });
+}
+
+// Admin: upload audio, word-timed lyrics JSON, and album artwork together.
+export function uploadAdminSong({ token, title, artist, album, duration, audio, lyrics, artwork }) {
+  const formData = new FormData();
+  formData.append("title", title);
+  formData.append("artist", artist);
+  formData.append("album", album || "");
+  formData.append("duration", String(duration || 0));
+  formData.append("audio", audio);
+  formData.append("lyrics", lyrics);
+  formData.append("artwork", artwork);
+
+  return apiRequest("/api/songs/admin-upload", {
+    method: "POST",
+    headers: {
+      "x-admin-upload-token": token,
+    },
+    body: formData,
   });
 }
