@@ -2,7 +2,7 @@
 import RotaryKnob from "./RotaryKnob";
 import EqualizerSwitch from "./EqualizerSwitch";
 import LyricsStyleSelector from "./LyricsStyleSelector";
-import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { useAudioPlayer, useAudioPlayback } from "@/hooks/AudioPlayerContext";
 import {
     Settings2,
     Volume2,
@@ -13,13 +13,15 @@ import {
 
 
 export default function StudioPanel() {
-    const { volume, setVolume } = useAudioPlayer();
-    const { audioLevel, isPlaying } = useAudioPlayer();
     const {
+        volume,
+        setVolume,
+        isPlaying,
         balance,
         setBalance,
         setEqBand,
     } = useAudioPlayer();
+    const { audioLevel } = useAudioPlayback();
 
 
 
