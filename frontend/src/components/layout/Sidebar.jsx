@@ -104,7 +104,11 @@ export default function Sidebar() {
         </button>
       </div>
 
-      <div className="sidebar-bottom">\n        <a className="sidebar-link" href="/admin/upload">\n          <ShieldCheck size={19} />\n          <span>Admin Upload</span>\n        </a>
+      <div className="sidebar-bottom">
+        <a className="sidebar-link" href="/admin/upload">
+          <ShieldCheck size={19} />
+          <span>Admin Upload</span>
+        </a>
         <button className="sidebar-link">
           <CircleHelp size={19} />
           <span>Help & Support</span>
