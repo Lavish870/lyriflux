@@ -5113,3 +5113,50 @@ body {
     gap: 7px;
   }
 }
+
+
+/* Keep the primary animation selector available on mobile */
+@media (max-width: 760px) {
+  .app-shell {
+    grid-template-rows: 68px minmax(0, 1fr) 112px var(--player-height);
+    grid-template-areas:
+      "sidebar"
+      "main"
+      "studio"
+      "player";
+  }
+
+  .studio-slot {
+    display: block;
+    height: 112px;
+    border-radius: 0;
+    border-top: 1px solid var(--line);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .studio-panel {
+    height: auto;
+    min-height: 0;
+    padding: 9px 14px;
+  }
+
+  .studio-header {
+    margin-bottom: 7px;
+  }
+
+  .studio-header h2 {
+    font-size: 15px;
+  }
+
+  .vu-section,
+  .studio-controls,
+  .equalizer-section,
+  .studio-footer {
+    display: none !important;
+  }
+
+  .lyrics-style-selector {
+    margin: 0;
+  }
+}
