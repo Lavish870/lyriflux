@@ -43,6 +43,7 @@ export function AudioPlayerProvider({ children }) {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const currentTimeRef = useRef(0);
   const [duration, setDuration] = useState(0);
 
   const [volume, setVolumeState] = useState(0.7);
@@ -114,7 +115,10 @@ export function AudioPlayerProvider({ children }) {
     audioRef.current = audio;
 
     const updateTime = () => {
-      setCurrentTime(audio.currentTime);
+      const nextTime = audio.currentTime;
+      if (Math.abs(nextTime - currentTimeRef.current) < 0.08) return;
+      currentTimeRef.current = nextTime;
+      setCurrentTime(nextTime);
     };
 
     const updateDuration = () => {
@@ -317,6 +321,7 @@ export function AudioPlayerProvider({ children }) {
     stopMeter();
 
     setCurrentTrack(track);
+    currentTimeRef.current = 0;
     setCurrentTime(0);
     setDuration(0);
     setIsPlaying(false);
@@ -358,6 +363,7 @@ export function AudioPlayerProvider({ children }) {
     const safeTime = Math.max(0, Math.min(time, audio.duration));
 
     audio.currentTime = safeTime;
+    currentTimeRef.current = safeTime;
     setCurrentTime(safeTime);
   }, []);
 
