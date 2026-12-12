@@ -21,10 +21,8 @@ export default function BottomPlayer() {
   const {
     currentTrack,
     isPlaying,
-    duration,
     volume,
     togglePlay,
-    seek,
     setVolume,
     isShuffleOn,
     repeatMode,
