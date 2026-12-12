@@ -2,11 +2,12 @@
 "use client";
 
 import { useMemo } from "react";
-import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { useAudioPlayer, useAudioPlayback } from "@/hooks/AudioPlayerContext";
 import { findActiveWord } from "@/lib/lyrics/findActiveWord";
 
 export function useSyncedLyrics(lyrics) {
-  const { currentTime, currentTrack } = useAudioPlayer();
+  const { currentTrack } = useAudioPlayer();
+  const { currentTime } = useAudioPlayback();
 
   const words = lyrics?.words ?? [];
 

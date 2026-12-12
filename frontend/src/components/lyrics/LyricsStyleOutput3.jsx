@@ -2,6 +2,7 @@
 "use client";
 
 import "./LyricsStyleOutput3.css";
+import { useMemo } from "react";
 
 const MAX_TREE_NODES = 10;
 const PHRASE_GAP = 0.75;
@@ -175,15 +176,12 @@ export default function LyricsStyleOutput3({
 }) {
   const treeStart = getTreeStart(lyrics, activeIndex);
 
-  const nodes = buildTreeNodes(
-    lyrics,
-    treeStart,
-    activeIndex
+  const nodes = useMemo(
+    () => buildTreeNodes(lyrics, treeStart, activeIndex),
+    [lyrics, treeStart, activeIndex]
   );
 
-  const edges = buildTreeEdges(nodes);
-
-  const activeNode = nodes.find((node) => node.isActive);
+  const edges = useMemo(() => buildTreeEdges(nodes), [nodes]);
 
   const statusText = isLoadingLyrics
     ? "Loading lyrics..."

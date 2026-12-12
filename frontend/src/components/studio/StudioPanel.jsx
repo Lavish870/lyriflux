@@ -3,19 +3,14 @@ import RotaryKnob from "./RotaryKnob";
 import EqualizerSwitch from "./EqualizerSwitch";
 import LyricsStyleSelector from "./LyricsStyleSelector";
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
-import {
-    Settings2,
-    Volume2,
-    AudioLines,
-    ChevronLeft,
-    ChevronRight,
-} from "lucide-react";
+import VUMeter from "./VUMeter";
+import { Settings2 } from "lucide-react";
 
 
 export default function StudioPanel() {
-    const { volume, setVolume } = useAudioPlayer();
-    const { audioLevel, isPlaying } = useAudioPlayer();
     const {
+        volume,
+        setVolume,
         balance,
         setBalance,
         setEqBand,
@@ -43,46 +38,7 @@ export default function StudioPanel() {
             </div>
 
             {/* VU Meter */}
-
-            <section className="vu-section">
-                <div className="vu-meter">
-                    <div className="vu-meter-label">
-                        <AudioLines size={15} />
-                        <span>MASTER OUTPUT</span>
-                        <span className="vu-live-value">
-                            {isPlaying ? `${audioLevel}%` : "IDLE"}
-                        </span>
-                    </div>
-
-                    <div className="vu-scale">
-                        <span>0</span>
-                        <span>25</span>
-                        <span>50</span>
-                        <span>75</span>
-                        <span>100</span>
-                    </div>
-
-                    <div className="vu-level-track">
-                        <div
-                            className="vu-level-fill"
-                            style={{ width: `${audioLevel}%` }}
-                        />
-                    </div>
-
-                    <div className="vu-level-segments">
-                        {Array.from({ length: 20 }, (_, index) => (
-                            <span
-                                key={index}
-                                className={
-                                    audioLevel >= (index + 1) * 5 ? "active" : ""
-                                }
-                            />
-                        ))}
-                    </div>
-
-                    <span className="vu-brand">LYRIFLUX</span>
-                </div>
-            </section>
+            <VUMeter />
 
 
             {/* Rotary Controls */}

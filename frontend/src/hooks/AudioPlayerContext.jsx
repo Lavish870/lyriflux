@@ -14,6 +14,7 @@ import {
 import { getSongs } from "@/lib/api";
 
 const AudioPlayerContext = createContext(null);
+const AudioPlaybackContext = createContext(null);
 
 const EQ_DEFAULTS = {
   bass: true,
@@ -43,6 +44,8 @@ export function AudioPlayerProvider({ children }) {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const currentTimeRef = useRef(0);
+  const lastMeterUpdateRef = useRef(0);
   const [duration, setDuration] = useState(0);
 
   const [volume, setVolumeState] = useState(0.7);
@@ -114,7 +117,10 @@ export function AudioPlayerProvider({ children }) {
     audioRef.current = audio;
 
     const updateTime = () => {
-      setCurrentTime(audio.currentTime);
+      const nextTime = audio.currentTime;
+      if (Math.abs(nextTime - currentTimeRef.current) < 0.08) return;
+      currentTimeRef.current = nextTime;
+      setCurrentTime(nextTime);
     };
 
     const updateDuration = () => {
@@ -256,7 +262,12 @@ export function AudioPlayerProvider({ children }) {
 
       const rms = Math.sqrt(sum / data.length);
 
-      setAudioLevel(Math.min(100, Math.round(rms * 250)));
+      // Keep the VU meter responsive without forcing 60 React renders per second.
+      const now = performance.now();
+      if (now - lastMeterUpdateRef.current >= 80) {
+        lastMeterUpdateRef.current = now;
+        setAudioLevel(Math.min(100, Math.round(rms * 250)));
+      }
 
       animationFrameRef.current =
         requestAnimationFrame(updateMeter);
@@ -317,6 +328,7 @@ export function AudioPlayerProvider({ children }) {
     stopMeter();
 
     setCurrentTrack(track);
+    currentTimeRef.current = 0;
     setCurrentTime(0);
     setDuration(0);
     setIsPlaying(false);
@@ -332,6 +344,7 @@ export function AudioPlayerProvider({ children }) {
     stopMeter();
 
     setCurrentTrack(track);
+    currentTimeRef.current = 0;
     setCurrentTime(0);
     setDuration(0);
 
@@ -358,6 +371,7 @@ export function AudioPlayerProvider({ children }) {
     const safeTime = Math.max(0, Math.min(time, audio.duration));
 
     audio.currentTime = safeTime;
+    currentTimeRef.current = safeTime;
     setCurrentTime(safeTime);
   }, []);
 
@@ -486,6 +500,7 @@ export function AudioPlayerProvider({ children }) {
       isLastTrack
     ) {
       setIsPlaying(false);
+      currentTimeRef.current = 0;
       setCurrentTime(0);
       return;
     }
@@ -510,10 +525,8 @@ export function AudioPlayerProvider({ children }) {
     songsError,
 
     isPlaying,
-    currentTime,
     duration,
     volume,
-    audioLevel,
     balance,
     equalizer,
 
@@ -540,10 +553,8 @@ export function AudioPlayerProvider({ children }) {
     isLoadingSongs,
     songsError,
     isPlaying,
-    currentTime,
     duration,
     volume,
-    audioLevel,
     balance,
     equalizer,
     isShuffleOn,
@@ -563,9 +574,16 @@ export function AudioPlayerProvider({ children }) {
     previousTrack,
   ]);
 
+  const playbackValue = useMemo(
+    () => ({ currentTime, audioLevel }),
+    [currentTime, audioLevel]
+  );
+
   return (
     <AudioPlayerContext.Provider value={value}>
-      {children}
+      <AudioPlaybackContext.Provider value={playbackValue}>
+        {children}
+      </AudioPlaybackContext.Provider>
     </AudioPlayerContext.Provider>
   );
 }
@@ -576,6 +594,18 @@ export function useAudioPlayer() {
   if (!context) {
     throw new Error(
       "useAudioPlayer must be used inside AudioPlayerProvider"
+    );
+  }
+
+  return context;
+}
+
+export function useAudioPlayback() {
+  const context = useContext(AudioPlaybackContext);
+
+  if (!context) {
+    throw new Error(
+      "useAudioPlayback must be used inside AudioPlayerProvider"
     );
   }
 
