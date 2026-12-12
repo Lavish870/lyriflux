@@ -4,10 +4,13 @@ import mongoose from "mongoose";
 import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
+import { fileURLToPath } from "url";
 import Song from "../models/Song.js";
 import Lyrics from "../models/lyrics.js";
 
 const router = express.Router();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const AUDIO_EXTENSIONS = new Set([".mp3", ".wav", ".m4a", ".flac"]);
 const ARTWORK_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -227,7 +230,7 @@ router.post(
         });
       }
 
-      const uploadsDirectory = path.resolve(process.cwd(), "uploads");
+      const uploadsDirectory = path.resolve(__dirname, "../../uploads");
       const audioDirectory = path.join(uploadsDirectory, "audio");
       const artworkDirectory = path.join(uploadsDirectory, "artwork");
       await fs.mkdir(audioDirectory, { recursive: true });
@@ -248,7 +251,7 @@ router.post(
         const artworkPath = path.join(artworkDirectory, artworkFilename);
         await fs.writeFile(artworkPath, artworkFile.buffer);
         createdFiles.push(artworkPath);
-        artworkUrl = `/artwork/${artworkFilename}`;
+        artworkUrl = `${publicApiUrl}/artwork/${artworkFilename}`;
       }
 
       const port = process.env.PORT || 4000;
