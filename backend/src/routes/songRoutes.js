@@ -206,10 +206,10 @@ router.post(
         });
       }
 
-      if (!audioFile || !lyricsFile) {
+      if (!audioFile || !lyricsFile || !artworkFile) {
         return res.status(400).json({
           success: false,
-          message: "Both an audio file and a word-synced lyrics JSON file are required.",
+          message: "Audio, lyrics JSON, and album artwork files are all required.",
         });
       }
 
@@ -229,6 +229,11 @@ router.post(
           message: error.message,
         });
       }
+
+      const port = process.env.PORT || 4000;
+      const publicApiUrl = (
+        process.env.PUBLIC_API_URL || `http://localhost:${port}`
+      ).replace(/\/+$/, "");
 
       const uploadsDirectory = path.resolve(__dirname, "../../uploads");
       const audioDirectory = path.join(uploadsDirectory, "audio");
@@ -254,10 +259,6 @@ router.post(
         artworkUrl = `${publicApiUrl}/artwork/${artworkFilename}`;
       }
 
-      const port = process.env.PORT || 4000;
-      const publicApiUrl = (
-        process.env.PUBLIC_API_URL || `http://localhost:${port}`
-      ).replace(/\/+$/, "");
       const audioUrl = `${publicApiUrl}/audio/${audioFilename}`;
 
       song = await Song.create({
