@@ -1,10 +1,10 @@
-
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import songRoutes from "./routes/songRoutes.js";
 import lyricsRoutes from "./routes/lyricsRoutes.js";
+import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -13,7 +13,13 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const audioDirectory = path.resolve(
+const uploadsDirectory = path.resolve(__dirname, "../uploads");
+const audioDirectory = path.join(uploadsDirectory, "audio");
+const artworkDirectory = path.join(uploadsDirectory, "artwork");
+
+// Keep the old audio directory mounted as a fallback so existing catalog
+// entries continue working while legacy files are migrated.
+const legacyAudioDirectory = path.resolve(
   __dirname,
   "../../alignment-worker/uploads"
 );
@@ -27,8 +33,12 @@ app.use(
 
 app.use(express.json());
 
-// AUDIO FILES
+// Persistent uploads for the new admin workflow.
 app.use("/audio", express.static(audioDirectory));
+app.use("/artwork", express.static(artworkDirectory));
+
+// Backward compatibility for audio files uploaded before this migration.
+app.use("/audio", express.static(legacyAudioDirectory));
 
 // API ROUTES
 app.use("/api/songs", songRoutes);
@@ -43,6 +53,8 @@ app.get("/health", (req, res) => {
 });
 
 const startServer = async () => {
+  await fs.mkdir(audioDirectory, { recursive: true });
+  await fs.mkdir(artworkDirectory, { recursive: true });
   await connectDB();
 
   const PORT = process.env.PORT || 4000;
