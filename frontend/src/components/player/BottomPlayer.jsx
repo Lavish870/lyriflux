@@ -12,7 +12,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
+import { useAudioPlayer, useAudioPlayback } from "@/hooks/AudioPlayerContext";
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -29,7 +29,6 @@ export default function BottomPlayer() {
   const {
     currentTrack,
     isPlaying,
-    currentTime,
     duration,
     volume,
     togglePlay,
@@ -42,6 +41,8 @@ export default function BottomPlayer() {
     nextTrack,
     previousTrack,
   } = useAudioPlayer();
+
+  const { currentTime } = useAudioPlayback();
 
   if (!currentTrack) return null;
 
