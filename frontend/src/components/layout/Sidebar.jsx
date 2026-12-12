@@ -11,6 +11,7 @@ import {
   CircleHelp,
   Headphones,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 
 const navigation = [
@@ -103,7 +104,7 @@ export default function Sidebar() {
         </button>
       </div>
 
-      <div className="sidebar-bottom">
+      <div className="sidebar-bottom">\n        <a className="sidebar-link" href="/admin/upload">\n          <ShieldCheck size={19} />\n          <span>Admin Upload</span>\n        </a>
         <button className="sidebar-link">
           <CircleHelp size={19} />
           <span>Help & Support</span>
