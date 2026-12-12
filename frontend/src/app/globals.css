@@ -4754,3 +4754,362 @@ body {
     padding: 14px;
   }
 }
+
+
+/* =========================================
+   LYRIFLUX — RESPONSIVE LAYOUT + CLEAN EDGES
+========================================= */
+html,
+body,
+#__next {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app-shell,
+.sidebar-slot,
+.main-slot,
+.studio-slot,
+.player-slot {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-upload-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.admin-upload-shell {
+  width: min(980px, 100%);
+  margin-inline: auto;
+}
+
+.admin-upload-card,
+.admin-upload-fields,
+.admin-file-grid,
+.admin-upload-submit-row {
+  min-width: 0;
+}
+
+.admin-upload-card input,
+.admin-upload-card button {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-width: 205px;
+    --studio-width: 260px;
+    --app-gap: 9px;
+    --player-height: 88px;
+  }
+
+  .music-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --player-height: 82px;
+    --app-gap: 0px;
+  }
+
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 68px minmax(0, 1fr) var(--player-height);
+    grid-template-areas:
+      "sidebar"
+      "main"
+      "player";
+    gap: 0;
+    padding: 0;
+    height: 100dvh;
+  }
+
+  .sidebar-slot {
+    height: 68px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(68, 48, 57, .12);
+    overflow: hidden;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    height: 68px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .sidebar-brand {
+    flex: 0 0 auto;
+    gap: 8px;
+    padding: 0 8px 0 0;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .sidebar-brand span,
+  .sidebar-section .sidebar-heading,
+  .sidebar-section:nth-of-type(2),
+  .create-playlist,
+  .sidebar-promo {
+    display: none;
+  }
+
+  .sidebar-section {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 5px;
+  }
+
+  .sidebar-link {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 9px 10px;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .sidebar-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sidebar-bottom {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 4px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .sidebar-bottom .sidebar-link {
+    padding: 9px;
+  }
+
+  .sidebar-bottom .sidebar-link span {
+    display: none;
+  }
+
+  .studio-slot {
+    display: none;
+  }
+
+  .main-slot {
+    width: 100%;
+    border-radius: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 12px;
+  }
+
+  .dashboard-content {
+    padding: 0 14px 22px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 0 18px;
+  }
+
+  .topbar-search {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 28px 22px;
+  }
+
+  .hero-visual {
+    min-height: 190px;
+  }
+
+  .hero-section h1 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  .music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .music-section-heading h2,
+  .mix-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .player-slot {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .admin-upload-page {
+    padding: max(20px, env(safe-area-inset-top)) 16px
+      max(26px, env(safe-area-inset-bottom));
+  }
+
+  .admin-upload-header {
+    margin: 26px 0 24px;
+  }
+
+  .admin-upload-card {
+    padding: 18px;
+  }
+
+  .admin-file-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-file-picker {
+    min-height: 140px;
+  }
+
+  .admin-upload-submit-row {
+    align-items: stretch;
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .admin-upload-submit-row p {
+    margin: 0;
+  }
+
+  .admin-upload-submit-row button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+
+  .sidebar-brand {
+    padding-right: 2px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 12px;
+  }
+
+  .sidebar-link {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .hero-section {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .hero-visual {
+    min-height: 165px;
+  }
+
+  .vinyl-record {
+    width: 160px;
+  }
+
+  .music-card {
+    padding: 7px;
+  }
+
+  .music-card-text h3,
+  .mix-info h3 {
+    font-size: 11px;
+  }
+
+  .admin-upload-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-upload-page {
+    padding-inline: 12px;
+  }
+
+  .admin-upload-card {
+    padding: 15px;
+    border-radius: 13px;
+  }
+
+  .admin-upload-header h1 {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar-brand .brand-icon {
+    display: none;
+  }
+
+  .sidebar-link {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .dashboard-content {
+    padding-inline: 10px;
+  }
+
+  .music-grid,
+  .mix-grid {
+    gap: 7px;
+  }
+}
