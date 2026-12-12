@@ -4,20 +4,13 @@ import EqualizerSwitch from "./EqualizerSwitch";
 import LyricsStyleSelector from "./LyricsStyleSelector";
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import VUMeter from "./VUMeter";
-import {
-    Settings2,
-    Volume2,
-    AudioLines,
-    ChevronLeft,
-    ChevronRight,
-} from "lucide-react";
+import { Settings2 } from "lucide-react";
 
 
 export default function StudioPanel() {
     const {
         volume,
         setVolume,
-        isPlaying,
         balance,
         setBalance,
         setEqBand,
