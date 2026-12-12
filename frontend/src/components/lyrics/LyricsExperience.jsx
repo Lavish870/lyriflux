@@ -14,6 +14,7 @@ import {
 import { useAudioPlayer } from "@/hooks/AudioPlayerContext";
 import { useLyricsStyle } from "@/context/LyricsStyleContext";
 import { getSongLyrics } from "@/lib/api";
+import { findActiveWord } from "@/lib/lyrics/findActiveWord";
 import LyricsStyleOutput2 from "./LyricsStyleOutput2";
 import LyricsStyleOutput3 from "./LyricsStyleOutput3";
 
@@ -133,30 +134,16 @@ export default function LyricsExperience() {
   }, [artwork]);
 
   // SHARED WORD TIMING FOR ALL STYLES
-  const activeIndex = useMemo(() => {
-    return lyrics.findIndex((item) => {
-      const start = Number(item.start);
-      const end = Number(item.end);
+  const activeIndex = useMemo(
+    () => findActiveWord(lyrics, currentTime),
+    [lyrics, currentTime]
+  );
 
-      return (
-        Number.isFinite(start) &&
-        Number.isFinite(end) &&
-        currentTime >= start &&
-        currentTime < end
-      );
-    });
-  }, [lyrics, currentTime]);
-
-  const activeWord =
-    activeIndex >= 0 ? lyrics[activeIndex].text : "";
-
-  const previousWord =
-    activeIndex > 0 ? lyrics[activeIndex - 1].text : "";
-
-  const nextWord =
-    activeIndex >= 0 && activeIndex < lyrics.length - 1
-      ? lyrics[activeIndex + 1].text
-      : "";
+  const activeWord = activeIndex >= 0 ? lyrics[activeIndex]?.text || "" : "";
+  const previousWord = activeIndex > 0 ? lyrics[activeIndex - 1]?.text || "" : "";
+  const nextWord = activeIndex >= 0 && activeIndex < lyrics.length - 1
+    ? lyrics[activeIndex + 1]?.text || ""
+    : "";
 
   // FULLSCREEN
   const toggleFullscreen = async () => {
